@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Setota | The Gift of Community</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- VARIABLES & RESET --- */
+        :root {
+            --bg-color: #F9F8F4;      /* Soft Cream */
+            --text-main: #2C362B;     /* Deep Forest Green */
+            --text-light: #5C6655;    /* Sage Grey */
+            --accent: #D68C45;        /* Terracotta */
+            --accent-hover: #B57233;
+            --white: #FFFFFF;
+            --glass: rgba(249, 248, 244, 0.85);
+            --transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 400;
+            line-height: 1.2;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        /* --- UTILITIES --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background-color: var(--text-main);
+            color: var(--white);
+            border: 1px solid var(--text-main);
+        }
+
+        .btn-primary:hover {
+            background-color: transparent;
+            color: var(--text-main);
+            transform: translateY(-3px);
+        }
+
+        .btn-outline {
+            border: 1px solid var(--text-main);
+            color: var(--text-main);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--text-main);
+            color: var(--white);
+        }
+
+        .section-padding {
+            padding: 8rem 0;
+        }
+
+        /* --- ANIMATION CLASSES --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s cubic-bezier(0.5, 0, 0, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 0;
+            z-index: 1000;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            transition: 0.3s ease;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links li a {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            position: relative;
+        }
+
+        .nav-links li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--accent);
+            transition: var(--transition);
+        }
+
+        .nav-links li a:hover {
+            color: var(--text-main);
+        }
+
+        .nav-links li a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            flex: 1;
+            padding-right: 4rem;
+        }
+
+        .hero-image {
+            flex: 1;
+            height: 85vh;
+            border-radius: 200px 200px 0 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            transition: transform 1.5s ease;
+        }
+
+        .hero:hover .hero-image img {
+            transform: scale(1.05);
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-main);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 2.5rem;
+            max-width: 500px;
+        }
+
+        /* --- ABOUT SECTION --- */
+        .about {
+            background-color: #EFECE6;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            color: var(--text-light);
+        }
+
+        .stat-row {
+            display: flex;
+            gap: 3rem;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            color: var(--accent);
+        }
+
+        .stat-item span {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* --- IMPACT/CARDS SECTION --- */
+        .impact-header {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 4rem auto;
+        }
+
+        .impact-header h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 2px;
+            transition: var(--transition);
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-link {
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-main);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* --- DONATE BANNER --- */
+        .donate-banner {
+            background-color: var(--text-main);
+            color: var(--white);
+            text-align: center;
+            border-radius: 20px;
+            margin: 4rem 2rem;
+            padding: 6rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .donate-banner h2 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .donate-banner p {
+            font-size: 1.2rem;
+            opacity: 0.8;
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .btn-white {
+            background-color: var(--white);
+            color: var(--text-main);
+            position: relative;
+            z-index: 2;
+        }
+
+        .btn-white:hover {
+            background-color: var(--accent);
+            color: var(--white);
+        }
+
+        /* Deco circles for banner */
+        .circle-deco {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.05);
+        }
+        .c1 { width: 300px; height: 300px; top: -100px; left: -100px; }
+        .c2 { width: 500px; height: 500px; bottom: -200px; right: -100px; }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 4rem 2rem;
+            border-top: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .footer-brand h4 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 4rem;
+        }
+
+        .link-col h5 {
+            font-family: 'Inter', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-size: 0.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-light);
+        }
+
+        .link-col a {
+            display: block;
+            margin-bottom: 0.8rem;
+            color: var(--text-main);
+            font-size: 0.95rem;
+        }
+
+        .link-col a:hover {
+            color: var(--accent);
+        }
+
+        .copyright {
+            margin-top: 4rem;
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 900px) {
+            .hero {
+                flex-direction: column-reverse;
+                height: auto;
+                padding-bottom: 4rem;
+            }
+            
+            .hero-content {
+                padding-right: 0;
+                text-align: center;
+                margin-top: 2rem;
+            }
+
+            .hero h1 { font-size: 3rem; }
+            
+            .hero-image {
+                width: 100%;
+                height: 50vh;
+                border-radius: 0 0 100px 100px;
+            }
+
+            .nav-links { display: none; }
+            .mobile-toggle { display: block; }
+
+            .about-grid { grid-template-columns: 1fr; }
+            
+            .stat-row { justify-content: center; }
+
+            .donate-banner h2 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="container nav-container">
+            <a href="#" class="logo">Setota<span>.</span></a>
+            <ul class="nav-links">
+                <li><a href="#mission">Our Mission</a></li>
+                <li><a href="#impact">Impact</a></li>
+                <li><a href="#stories">Stories</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="#donate" class="btn btn-primary" style="display: none;">Donate</a> <i class="fas fa-bars mobile-toggle"></i>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero container">
+        <div class="hero-content reveal">
+            <h1>The Gift of <br><em>New Beginnings</em></h1>
+            <p>Setota empowers underserved communities through sustainable education and direct aid. We believe every gift plants a seed for the future.</p>
+            <div class="hero-btns">
+                <a href="#mission" class="btn btn-primary">Our Mission</a>
+                <a href="#impact" class="btn btn-outline" style="margin-left: 1rem; border: none;">Watch Video <i class="fas fa-play-circle" style="margin-left: 5px;"></i></a>
+            </div>
+        </div>
+        <div class="hero-image reveal">
+            <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=1600&auto=format&fit=crop" alt="Hands holding a plant">
+        </div>
+    </section>
+
+    <section id="mission" class="section-padding about">
+        <div class="container about-grid">
+            <div class="about-img reveal">
+                 <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?q=80&w=1000&auto=format&fit=crop" alt="Community gathering" style="border-radius: 4px;">
+            </div>
+            <div class="about-text reveal">
+                <h2>Meaningful change starts with connection.</h2>
+                <p>Named after the Amharic word for "Gift," Setota is built on the philosophy of reciprocal giving. We don't just provide aid; we build infrastructure that allows communities to thrive independently.</p>
+                <p>From clean water initiatives to local school construction, our minimalist approach maximizes impact by cutting administrative bloat.</p>
+                
+                <div class="stat-row">
+                    <div class="stat-item">
+                        <h3>12k+</h3>
+                        <span>Lives Impacted</span>
+                    </div>
+                    <div class="stat-item">
+                        <h3>85</h3>
+                        <span>Projects Completed</span>
+                    </div>
+                    <div class="stat-item">
+                        <h3>100%</h3>
+                        <span>Direct Aid</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="impact" class="section-padding container">
+        <div class="impact-header reveal">
+            <h2>Areas of Focus</h2>
+            <p>We concentrate our efforts where they matter most, ensuring sustainable growth and long-term stability.</p>
+        </div>
+
+        <div class="cards-grid">
+            <div class="card reveal">
+                <div class="card-icon"><i class="fas fa-water"></i></div>
+                <h3>Clean Water</h3>
+                <p>Implementing bio-sand filtration systems and deep wells in arid regions to ensure safe drinking water.</p>
+                <a href="#" class="card-link">Learn More <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <div class="card reveal" style="transition-delay: 0.1s;">
+                <div class="card-icon"><i class="fas fa-graduation-cap"></i></div>
+                <h3>Education</h3>
+                <p>Building eco-friendly classrooms and providing scholarships for higher education in rural areas.</p>
+                <a href="#" class="card-link">Learn More <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <div class="card reveal" style="transition-delay: 0.2s;">
+                <div class="card-icon"><i class="fas fa-seedling"></i></div>
+                <h3>Agriculture</h3>
+                <p>Teaching regenerative farming techniques to increase crop yield and restore soil health.</p>
+                <a href="#" class="card-link">Learn More <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <section id="donate" class="container reveal">
+        <div class="donate-banner">
+            <div class="circle-deco c1"></div>
+            <div class="circle-deco c2"></div>
+            <h2>Be the Gift.</h2>
+            <p>Join our monthly giving circle. 100% of public donations go directly to funding our projects on the ground.</p>
+            <a href="#" class="btn btn-white">Donate Now</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <h4>Setota.</h4>
+                <p style="color: var(--text-light); max-width: 250px;">
+                    Designing a better future, <br>one community at a time.
+                </p>
+            </div>
+            
+            <div class="footer-links">
+                <div class="link-col">
+                    <h5>Organization</h5>
+                    <a href="#">About Us</a>
+                    <a href="#">Financials</a>
+                    <a href="#">Careers</a>
+                </div>
+                <div class="link-col">
+                    <h5>Get Involved</h5>
+                    <a href="#">Volunteer</a>
+                    <a href="#">Partner</a>
+                    <a href="#">Donate</a>
+                </div>
+                <div class="link-col">
+                    <h5>Social</h5>
+                    <a href="#">Instagram</a>
+                    <a href="#">Twitter</a>
+                    <a href="#">LinkedIn</a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2024 Setota Non-Profit. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        // Smooth Reveal Animation on Scroll
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealOnScroll = () => {
+            const windowHeight = window.innerHeight;
+            const elementVisible = 100;
+
+            revealElements.forEach((reveal) => {
+                const elementTop = reveal.getBoundingClientRect().top;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveal.classList.add('active');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        // Trigger once on load
+        revealOnScroll();
+
+        // Navbar scroll effect
+        const nav = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.style.background = "rgba(255, 255, 255, 0.95)";
+                nav.style.boxShadow = "0 5px 20px rgba(0,0,0,0.05)";
+            } else {
+                nav.style.background = "var(--glass)";
+                nav.style.boxShadow = "none";
+            }
+        });
+    </script>
+</body>
+</html>

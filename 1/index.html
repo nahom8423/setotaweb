@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Setota | Empowering Communities</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#1a1a1a',
+                            charcoal: '#2d3436',
+                            cream: '#fcfbf9',
+                            sand: '#e6e2dd',
+                            terracotta: '#c57d56',
+                            sage: '#8da399'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Utilities */
+        body {
+            background-color: #fcfbf9;
+            color: #2d3436;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .glass-nav {
+            background: rgba(252, 251, 249, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        /* Smooth image hover effect */
+        .img-hover-zoom {
+            overflow: hidden;
+        }
+        .img-hover-zoom img {
+            transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .img-hover-zoom:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fcfbf9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e6e2dd;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #c57d56;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-brand-terracotta selection:text-white">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-6">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <a href="#" class="font-serif text-3xl font-semibold tracking-tight text-brand-dark relative group">
+                Setota.
+                <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-brand-terracotta transition-all duration-300 group-hover:w-full"></span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center space-x-12">
+                <a href="#mission" class="text-sm uppercase tracking-widest hover:text-brand-terracotta transition-colors">Mission</a>
+                <a href="#stories" class="text-sm uppercase tracking-widest hover:text-brand-terracotta transition-colors">Stories</a>
+                <a href="#impact" class="text-sm uppercase tracking-widest hover:text-brand-terracotta transition-colors">Impact</a>
+                <a href="#donate" class="bg-brand-dark text-white px-8 py-3 rounded-full text-sm uppercase tracking-widest hover:bg-brand-terracotta transition-all duration-300 transform hover:-translate-y-1 shadow-lg hover:shadow-xl">
+                    Donate
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-brand-dark" onclick="toggleMenu()">
+                <i data-lucide="menu" class="w-8 h-8"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="fixed inset-0 bg-brand-cream z-40 transform translate-x-full transition-transform duration-500 flex flex-col justify-center items-center space-y-8 md:hidden">
+            <button class="absolute top-6 right-6" onclick="toggleMenu()">
+                <i data-lucide="x" class="w-8 h-8"></i>
+            </button>
+            <a href="#mission" onclick="toggleMenu()" class="font-serif text-3xl hover:text-brand-terracotta">Mission</a>
+            <a href="#stories" onclick="toggleMenu()" class="font-serif text-3xl hover:text-brand-terracotta">Stories</a>
+            <a href="#impact" onclick="toggleMenu()" class="font-serif text-3xl hover:text-brand-terracotta">Impact</a>
+            <a href="#donate" onclick="toggleMenu()" class="font-serif text-3xl hover:text-brand-terracotta">Donate</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+        <!-- Abstract Background Shapes -->
+        <div class="absolute top-0 left-0 w-full h-full overflow-hidden -z-10 opacity-30">
+            <div class="absolute top-[-10%] left-[-10%] w-[50vw] h-[50vw] bg-brand-sand rounded-full mix-blend-multiply filter blur-3xl animate-float"></div>
+            <div class="absolute bottom-[-10%] right-[-10%] w-[40vw] h-[40vw] bg-brand-sage rounded-full mix-blend-multiply filter blur-3xl animate-float" style="animation-delay: 2s;"></div>
+        </div>
+
+        <div class="container mx-auto px-6 text-center relative z-10">
+            <span class="inline-block mb-6 text-brand-terracotta text-sm uppercase tracking-[0.3em] reveal">Non-Profit Organization</span>
+            <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl text-brand-dark leading-[1.1] mb-8 reveal" style="transition-delay: 100ms;">
+                The gift of <br>
+                <span class="italic text-brand-terracotta">hope</span> and future.
+            </h1>
+            <p class="max-w-2xl mx-auto text-lg text-gray-600 mb-12 leading-relaxed reveal" style="transition-delay: 200ms;">
+                Setota is dedicated to building sustainable communities through education, healthcare, and unwavering support.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-6 reveal" style="transition-delay: 300ms;">
+                <a href="#donate" class="w-full sm:w-auto px-10 py-4 bg-brand-dark text-white rounded-full hover:bg-brand-terracotta transition-all duration-300 shadow-xl text-sm uppercase tracking-widest">
+                    Make a Gift
+                </a>
+                <a href="#mission" class="w-full sm:w-auto flex items-center justify-center gap-2 text-brand-dark hover:text-brand-terracotta transition-colors group">
+                    <span class="text-sm uppercase tracking-widest">Learn More</span>
+                    <i data-lucide="arrow-down" class="w-4 h-4 transition-transform group-hover:translate-y-1"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce opacity-50">
+            <i data-lucide="chevrons-down" class="w-6 h-6"></i>
+        </div>
+    </header>
+
+    <!-- Image Break -->
+    <section class="w-full h-[60vh] md:h-[80vh] reveal px-4 md:px-12">
+        <div class="w-full h-full rounded-2xl overflow-hidden relative">
+            <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" 
+                 alt="Children smiling" 
+                 class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-black/10"></div>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section id="mission" class="py-24 md:py-32 bg-brand-cream">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row gap-16 md:gap-24">
+                <div class="md:w-1/3 reveal">
+                    <h2 class="font-serif text-4xl md:text-5xl text-brand-dark mb-6">Our Core Pillars</h2>
+                    <p class="text-gray-600 leading-relaxed mb-8">
+                        We don't just provide aid; we build systems of support that empower individuals to rewrite their own stories.
+                    </p>
+                    <a href="#" class="inline-flex items-center text-brand-terracotta hover:text-brand-dark transition-colors border-b border-brand-terracotta pb-1">
+                        Read full manifesto <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i>
+                    </a>
+                </div>
+                
+                <div class="md:w-2/3 grid grid-cols-1 md:grid-cols-2 gap-12">
+                    <!-- Card 1 -->
+                    <div class="group reveal" style="transition-delay: 100ms;">
+                        <div class="mb-6 p-4 bg-brand-sand/30 rounded-full w-16 h-16 flex items-center justify-center text-brand-terracotta group-hover:bg-brand-terracotta group-hover:text-white transition-all duration-500">
+                            <i data-lucide="book-open" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl mb-4">Education</h3>
+                        <p class="text-gray-500 text-sm leading-7">Providing resources, scholarships, and school infrastructure to ensure every child has access to knowledge.</p>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="group reveal" style="transition-delay: 200ms;">
+                        <div class="mb-6 p-4 bg-brand-sand/30 rounded-full w-16 h-16 flex items-center justify-center text-brand-terracotta group-hover:bg-brand-terracotta group-hover:text-white transition-all duration-500">
+                            <i data-lucide="heart-pulse" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl mb-4">Healthcare</h3>
+                        <p class="text-gray-500 text-sm leading-7">Mobile clinics and health education programs bringing vital care to remote and underserved areas.</p>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="group reveal" style="transition-delay: 300ms;">
+                        <div class="mb-6 p-4 bg-brand-sand/30 rounded-full w-16 h-16 flex items-center justify-center text-brand-terracotta group-hover:bg-brand-terracotta group-hover:text-white transition-all duration-500">
+                            <i data-lucide="users" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl mb-4">Community</h3>
+                        <p class="text-gray-500 text-sm leading-7">Strengthening local economies through micro-loans and vocational training for sustainable growth.</p>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="group reveal" style="transition-delay: 400ms;">
+                        <div class="mb-6 p-4 bg-brand-sand/30 rounded-full w-16 h-16 flex items-center justify-center text-brand-terracotta group-hover:bg-brand-terracotta group-hover:text-white transition-all duration-500">
+                            <i data-lucide="sprout" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl mb-4">Sustainability</h3>
+                        <p class="text-gray-500 text-sm leading-7">Implementing clean water projects and agricultural support to ensure long-term resilience.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section id="impact" class="py-20 bg-brand-dark text-white relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-white opacity-5 rounded-full blur-3xl transform translate-x-1/2 -translate-y-1/2"></div>
+        
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="reveal">
+                    <span class="block text-4xl md:text-6xl font-serif mb-2 text-brand-terracotta counter" data-target="150">0</span>
+                    <span class="text-sm uppercase tracking-widest opacity-70">Schools Built</span>
+                </div>
+                <div class="reveal" style="transition-delay: 100ms;">
+                    <span class="block text-4xl md:text-6xl font-serif mb-2 text-brand-terracotta counter" data-target="2000">0</span>
+                    <span class="text-sm uppercase tracking-widest opacity-70">Students</span>
+                </div>
+                <div class="reveal" style="transition-delay: 200ms;">
+                    <span class="block text-4xl md:text-6xl font-serif mb-2 text-brand-terracotta counter" data-target="50">0</span>
+                    <span class="text-sm uppercase tracking-widest opacity-70">Villages</span>
+                </div>
+                <div class="reveal" style="transition-delay: 300ms;">
+                    <span class="block text-4xl md:text-6xl font-serif mb-2 text-brand-terracotta counter" data-target="100">0</span>
+                    <span class="text-sm uppercase tracking-widest opacity-70">% Passion</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stories / Image Grid -->
+    <section id="stories" class="py-24 md:py-32">
+        <div class="container mx-auto px-6 mb-16 flex flex-col md:flex-row justify-between items-end gap-6">
+            <div class="max-w-xl reveal">
+                <h2 class="font-serif text-4xl md:text-5xl text-brand-dark mb-4">Stories of Change</h2>
+                <p class="text-gray-600">Real people, real impact. Witness the transformation brought by your generosity.</p>
+            </div>
+            <a href="#" class="hidden md:inline-flex items-center px-6 py-3 border border-gray-300 rounded-full hover:bg-brand-dark hover:text-white transition-all duration-300 reveal">
+                View all stories
+            </a>
+        </div>
+
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Story 1 -->
+                <article class="group cursor-pointer reveal">
+                    <div class="img-hover-zoom rounded-xl overflow-hidden aspect-[4/5] mb-6 relative">
+                        <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Story 1" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                            <span class="text-white text-sm">Read Amara's Journey</span>
+                        </div>
+                    </div>
+                    <span class="text-xs font-bold text-brand-terracotta uppercase tracking-wider mb-2 block">Education</span>
+                    <h3 class="font-serif text-2xl text-brand-dark group-hover:text-brand-terracotta transition-colors">A future brightened by books.</h3>
+                </article>
+
+                <!-- Story 2 (Offset) -->
+                <article class="group cursor-pointer reveal md:mt-16" style="transition-delay: 150ms;">
+                    <div class="img-hover-zoom rounded-xl overflow-hidden aspect-[4/5] mb-6 relative">
+                        <img src="https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Story 2" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                            <span class="text-white text-sm">Read The Village Project</span>
+                        </div>
+                    </div>
+                    <span class="text-xs font-bold text-brand-terracotta uppercase tracking-wider mb-2 block">Water</span>
+                    <h3 class="font-serif text-2xl text-brand-dark group-hover:text-brand-terracotta transition-colors">Clean water, thriving lives.</h3>
+                </article>
+
+                <!-- Story 3 -->
+                <article class="group cursor-pointer reveal" style="transition-delay: 300ms;">
+                    <div class="img-hover-zoom rounded-xl overflow-hidden aspect-[4/5] mb-6 relative">
+                        <img src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Story 3" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                            <span class="text-white text-sm">Read Healing Hands</span>
+                        </div>
+                    </div>
+                    <span class="text-xs font-bold text-brand-terracotta uppercase tracking-wider mb-2 block">Healthcare</span>
+                    <h3 class="font-serif text-2xl text-brand-dark group-hover:text-brand-terracotta transition-colors">Healthcare for everyone.</h3>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Donation Section -->
+    <section id="donate" class="py-24 relative bg-brand-sand/20">
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="max-w-4xl mx-auto bg-white rounded-3xl p-8 md:p-16 shadow-2xl reveal text-center border border-gray-100">
+                <i data-lucide="heart" class="w-12 h-12 text-brand-terracotta mx-auto mb-6 fill-current"></i>
+                <h2 class="font-serif text-4xl md:text-5xl text-brand-dark mb-6">Be the Reason Someone Smiles</h2>
+                <p class="text-gray-600 mb-10 text-lg">Your contribution goes directly towards sustainable projects. Join us in making a lasting difference today.</p>
+                
+                <div class="flex flex-col md:flex-row justify-center gap-4 mb-10">
+                    <button class="px-8 py-3 border border-gray-300 rounded-full hover:border-brand-terracotta hover:text-brand-terracotta transition-all">$25</button>
+                    <button class="px-8 py-3 border border-brand-terracotta bg-brand-terracotta text-white rounded-full shadow-lg transform scale-105">$50</button>
+                    <button class="px-8 py-3 border border-gray-300 rounded-full hover:border-brand-terracotta hover:text-brand-terracotta transition-all">$100</button>
+                    <button class="px-8 py-3 border border-gray-300 rounded-full hover:border-brand-terracotta hover:text-brand-terracotta transition-all">Custom</button>
+                </div>
+
+                <button class="w-full md:w-auto px-12 py-4 bg-brand-dark text-white rounded-full text-lg hover:bg-brand-terracotta transition-all duration-300 shadow-xl">
+                    Donate Now
+                </button>
+                <p class="mt-6 text-xs text-gray-400">All donations are tax-deductible. Secure payment processing.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-dark text-white pt-20 pb-10">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16 border-b border-gray-800 pb-12">
+                <div class="md:col-span-1">
+                    <a href="#" class="font-serif text-3xl font-bold mb-6 block">Setota.</a>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Empowering communities through sustainable development and compassionate action.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="uppercase text-xs tracking-widest text-gray-500 mb-6 font-bold">Organization</h4>
+                    <ul class="space-y-4 text-sm text-gray-300">
+                        <li><a href="#" class="hover:text-brand-terracotta transition-colors">About Us</a></li>
+                        <li><a href="#" class="hover:text-brand-terracotta transition-colors">Our Team</a></li>
+                        <li><a href="#" class="hover:text-brand-terracotta transition-colors">Financials</a></li>
+                        <li><a href="#" class="hover:text-brand-terracotta transition-colors">Careers</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="uppercase text-xs tracking-widest text-gray-500 mb-6 font-bold">Connect</h4>
+                    <ul class="space-y-4 text-sm text-gray-300">
+                        <li><a href="#" class="hover:text-brand-terracotta transition-colors">Instagram</a></li>
+                        <li><a href="#" class="hover:text-brand-terracotta transition-colors">Twitter</a></li>
+                        <li><a href="#" class="hover:text-brand-terracotta transition-colors">LinkedIn</a></li>
+                        <li><a href="#" class="hover:text-brand-terracotta transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="uppercase text-xs tracking-widest text-gray-500 mb-6 font-bold">Newsletter</h4>
+                    <p class="text-xs text-gray-400 mb-4">Subscribe for updates on our impact.</p>
+                    <form class="flex border-b border-gray-700 pb-2">
+                        <input type="email" placeholder="Email Address" class="bg-transparent w-full focus:outline-none text-sm placeholder-gray-600">
+                        <button type="button" class="text-gray-400 hover:text-white uppercase text-xs tracking-widest">Join</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="flex flex-col md:flex-row justify-between items-center text-xs text-gray-600">
+                <p>&copy; 2024 Setota Non-Profit. All rights reserved.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-white">Privacy Policy</a>
+                    <a href="#" class="hover:text-white">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('glass-nav');
+                navbar.classList.remove('py-6');
+                navbar.classList.add('py-4');
+            } else {
+                navbar.classList.remove('glass-nav');
+                navbar.classList.add('py-6');
+                navbar.classList.remove('py-4');
+            }
+        });
+
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('translate-x-full');
+            
+            // Prevent scrolling when menu is open
+            document.body.classList.toggle('overflow-hidden');
+        }
+
+        // Scroll Reveal Animation
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    
+                    // Trigger counter animation if it's a counter
+                    const counters = entry.target.querySelectorAll('.counter');
+                    counters.forEach(counter => {
+                        const target = +counter.getAttribute('data-target');
+                        const duration = 2000; // 2 seconds
+                        const increment = target / (duration / 16); 
+                        
+                        let current = 0;
+                        const updateCounter = () => {
+                            current += increment;
+                            if (current < target) {
+                                counter.textContent = Math.ceil(current);
+                                requestAnimationFrame(updateCounter);
+                            } else {
+                                counter.textContent = target;
+                                if(target === 2000) counter.textContent = "2,000+"; // Format specific number
+                                if(target === 100) counter.textContent = "100%";
+                            }
+                        };
+                        updateCounter();
+                    });
+
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Add smooth scrolling to all internal links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
