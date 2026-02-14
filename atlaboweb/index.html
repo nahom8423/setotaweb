@@ -158,7 +158,7 @@
             <a href="#about" class="nav-link">OUR HEART</a>
             <a href="#gatherings" class="nav-link">GATHERINGS</a>
             <a href="#sermons" class="nav-link">SERMONS</a>
-            <a href="#journal" class="nav-link">JOURNAL</a>
+            <a href="#blog" class="nav-link">BLOG</a>
             <a href="#services" class="nav-link">SERVICES</a>
             <a href="#contact" class="nav-link">VISIT</a>
         </div>
@@ -184,7 +184,7 @@
             <a href="#about" class="mobile-link hover:text-brand-red transition-colors">Our Heart</a>
             <a href="#gatherings" class="mobile-link hover:text-brand-red transition-colors">Gatherings</a>
             <a href="#sermons" class="mobile-link hover:text-brand-red transition-colors">Sermons</a>
-             <a href="#journal" class="mobile-link hover:text-brand-red transition-colors">Journal</a>
+             <a href="#blog" class="mobile-link hover:text-brand-red transition-colors">Blog</a>
              <a href="#services" class="mobile-link hover:text-brand-red transition-colors">Services</a>
             <a href="#contact" class="mobile-link hover:text-brand-red transition-colors">Visit</a>
         </div>
@@ -543,13 +543,13 @@
         </div>
     </section>
 
-    <!-- Journal/Blog Section (Dark Mode) -->
-    <section id="journal" class="py-24 bg-brand-dark text-brand-cream">
+    <!-- Blog Section (Dark Mode) -->
+    <section id="blog" class="py-24 bg-brand-dark text-brand-cream">
         <div class="max-w-7xl mx-auto px-6 md:px-12">
             <!-- Header -->
             <div class="flex flex-col md:flex-row justify-between items-end mb-16 gsap-fade-up">
                 <div>
-                    <span class="text-brand-red font-bold tracking-widest text-xs uppercase">The Journal</span>
+                    <span class="text-brand-red font-bold tracking-widest text-xs uppercase">The Blog</span>
                     <h2 class="font-serif text-5xl mt-4 text-white">Stories & Insights</h2>
                 </div>
                 <a href="blog/blog.html" class="hidden md:flex items-center gap-2 text-brand-cream font-medium border-b border-brand-cream/30 pb-1 hover:text-brand-red hover:border-brand-red transition-all group">
@@ -561,7 +561,7 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-12">
                 
                 <!-- Article 1 -->
-                <article class="journal-card group cursor-pointer">
+                <article class="blog-card group cursor-pointer">
                     <div class="overflow-hidden rounded-xl mb-6 aspect-[4/3] border border-white/10">
                         <img src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?q=80&w=2068&auto=format&fit=crop" alt="Faith Journey" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
                     </div>
@@ -576,7 +576,7 @@
                 </article>
 
                 <!-- Article 2 -->
-                <article class="journal-card group cursor-pointer">
+                <article class="blog-card group cursor-pointer">
                     <div class="overflow-hidden rounded-xl mb-6 aspect-[4/3] border border-white/10">
                         <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?q=80&w=2070&auto=format&fit=crop" alt="Community gathering" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
                     </div>
@@ -591,7 +591,7 @@
                 </article>
 
                 <!-- Article 3 -->
-                <article class="journal-card group cursor-pointer">
+                <article class="blog-card group cursor-pointer">
                     <div class="overflow-hidden rounded-xl mb-6 aspect-[4/3] border border-white/10">
                         <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?q=80&w=2074&auto=format&fit=crop" alt="Nature" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
                     </div>
@@ -627,8 +627,8 @@
                <p class="text-brand-dark/70 text-lg leading-relaxed mb-8">
                    Beyond our weekly gatherings, we are dedicated to walking with you through every season of life—celebrating the joys and carrying the burdens together.
                </p>
-               <a href="#contact" class="px-8 py-4 bg-brand-dark text-white rounded-full font-sans text-sm font-bold hover:bg-brand-red transition-colors inline-flex items-center group">
-                   Request Information <i data-lucide="arrow-right" class="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform"></i>
+               <a href="services.html" class="px-8 py-4 bg-brand-dark text-white rounded-full font-sans text-sm font-bold hover:bg-brand-red transition-colors inline-flex items-center group">
+                   View Our Services <i data-lucide="arrow-right" class="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform"></i>
                </a>
             </div>
 
@@ -846,10 +846,10 @@
             ease: "power2.out"
         });
 
-        // 9. Journal/Blog Stagger Animation
-        gsap.from(".journal-card", {
+        // 9. Blog Stagger Animation
+        gsap.from(".blog-card", {
             scrollTrigger: {
-                trigger: "#journal",
+                trigger: "#blog",
                 start: "top 75%"
             },
             y: 40,
@@ -895,7 +895,7 @@
         });
 
         // Hover effects for cursor
-        const interactiveElements = document.querySelectorAll('a, button, .gathering-card, .gallery-card, .journal-card, .service-item');
+        const interactiveElements = document.querySelectorAll('a, button, .gathering-card, .gallery-card, .blog-card, .service-item');
         interactiveElements.forEach(el => {
             el.addEventListener('mouseenter', () => {
                 gsap.to(cursorOutline, { scale: 1.5, opacity: 0.5 });
