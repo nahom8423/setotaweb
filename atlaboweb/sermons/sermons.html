@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sermons | MH AGMK EOTC</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- GSAP for Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/Flip.min.js"></script>
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#1a1a1a',
+                            charcoal: '#2D2D2D',
+                            cream: '#F4F2EE',
+                            red: '#85151C',
+                            accent: '#A69B8F'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['DM Sans', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    backgroundImage: {
+                        'grain': "url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22 opacity=%220.05%22/%3E%3C/svg%3E')",
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Smooth Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #1a1a1a; }
+        ::-webkit-scrollbar-thumb { background: #85151C; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #600f14; }
+
+        body { background-color: #F4F2EE; color: #1a1a1a; overflow-x: hidden; }
+
+        /* Custom Cursor */
+        .cursor-dot, .cursor-outline {
+            position: fixed; top: 0; left: 0;
+            transform: translate(-50%, -50%); border-radius: 50%;
+            z-index: 9999; pointer-events: none;
+        }
+        .cursor-dot { width: 8px; height: 8px; background-color: #85151C; }
+        .cursor-outline { width: 40px; height: 40px; border: 1px solid #85151C; transition: width 0.2s, height 0.2s; }
+        
+        .nav-link { position: relative; }
+        .nav-link::after {
+            content: ''; position: absolute; width: 0; height: 1px;
+            bottom: -4px; left: 0; background-color: currentColor;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after { width: 100%; }
+        
+        .active-link::after { width: 100%; }
+
+        /* Filter Animations */
+        .filter-container #filter-buttons { max-width: 500px; opacity: 1; margin-left: 1rem; }
+        .filter-container.collapsed #filter-buttons { max-width: 0; opacity: 0; margin-left: 0; pointer-events: none; }
+        .filter-container #filter-separator { opacity: 1; width: 1px; margin: 0 0.5rem; }
+        .filter-container.collapsed #filter-separator { opacity: 0; width: 0; margin: 0; }
+        .filter-container input { width: 120px; }
+        .filter-container.collapsed input { width: 250px; }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-red selection:text-white relative">
+
+    <!-- Grain Overlay -->
+    <div class="fixed inset-0 pointer-events-none z-50 opacity-40 bg-grain mix-blend-multiply"></div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot hidden md:block"></div>
+    <div class="cursor-outline hidden md:block"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-40 transition-all duration-300 py-6 px-6 md:px-12 flex justify-between items-center text-white" id="navbar">
+        <a href="../index.html" class="text-2xl font-serif font-bold tracking-tighter relative z-50 mix-blend-difference">
+            ATLABO.
+        </a>
+
+        <div class="hidden md:flex gap-8 lg:gap-12 font-sans text-sm tracking-wide font-medium" id="nav-links">
+            <a href="../aboutus.html" class="nav-link hover:text-brand-red transition-colors">OUR HEART</a>
+            <a href="../index.html#gatherings" class="nav-link hover:text-brand-red transition-colors">GATHERINGS</a>
+            <a href="sermons.html" class="nav-link active-link border-b border-brand-red text-brand-red">SERMONS</a>
+            <a href="../blog/blog.html" class="nav-link hover:text-brand-red transition-colors">JOURNAL</a>
+            <a href="../gallery/gallery.html" class="nav-link hover:text-brand-red transition-colors">GALLERY</a>
+            <a href="../services.html" class="nav-link hover:text-brand-red transition-colors">SERVICES</a>
+            <a href="../index.html#contact" class="nav-link hover:text-brand-red transition-colors">VISIT</a>
+        </div>
+
+        <button id="menu-btn" class="z-50 relative group w-8 h-6 flex flex-col justify-between cursor-pointer text-white">
+            <span class="w-full h-[2px] bg-current transition-all duration-300 origin-right group-hover:-translate-x-1"></span>
+            <span class="w-full h-[2px] bg-current transition-all duration-300 group-hover:w-3/4 ml-auto"></span>
+            <span class="w-full h-[2px] bg-current transition-all duration-300 origin-right group-hover:-translate-x-1"></span>
+        </button>
+    </nav>
+
+    <!-- Full Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 bg-brand-cream z-[60] transform translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] flex flex-col justify-center items-center text-brand-dark">
+        <button id="close-menu-btn" class="absolute top-6 right-6 md:top-8 md:right-12 p-2 group cursor-pointer">
+            <i data-lucide="x" class="w-10 h-10 text-brand-dark group-hover:text-brand-red group-hover:rotate-90 transition-all duration-300"></i>
+        </button>
+        <div class="flex flex-col gap-8 text-center font-serif text-4xl md:text-6xl">
+            <a href="../aboutus.html" class="mobile-link hover:text-brand-red transition-colors">Our Heart</a>
+            <a href="../index.html#gatherings" class="mobile-link hover:text-brand-red transition-colors">Gatherings</a>
+            <a href="sermons.html" class="mobile-link text-brand-red">Sermons</a>
+            <a href="../blog/blog.html" class="mobile-link hover:text-brand-red transition-colors">Journal</a>
+            <a href="../gallery/gallery.html" class="mobile-link hover:text-brand-red transition-colors">Gallery</a>
+            <a href="../services.html" class="mobile-link hover:text-brand-red transition-colors">Services</a>
+            <a href="../index.html#contact" class="mobile-link hover:text-brand-red transition-colors">Visit</a>
+        </div>
+    </div>
+
+    <!-- Hero Section (Current Series) -->
+    <header class="relative h-[85vh] min-h-[600px] flex items-center justify-center px-6 md:px-12 bg-brand-dark overflow-hidden">
+        
+        <!-- Hero Background -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1438232992991-995b7058bbb3?q=80&w=2073&auto=format&fit=crop" class="w-full h-full object-cover opacity-40 parallax-img" alt="Worship">
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/20 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-b from-brand-dark/60 to-transparent"></div>
+        </div>
+
+        <!-- Content -->
+        <div class="relative z-10 text-center max-w-4xl w-full gsap-fade-up">
+            <p class="text-brand-red uppercase tracking-[0.3em] text-xs mb-6 font-sans font-medium">Current Series</p>
+            <h1 class="font-serif text-6xl md:text-8xl lg:text-9xl leading-[0.9] text-white mb-8">
+                The Art of <br> <span class="italic text-brand-red">Belonging.</span>
+            </h1>
+            <p class="text-white/70 text-lg md:text-xl leading-relaxed max-w-2xl mx-auto mb-10">
+                In a fractured world, how do we find true connection? Exploring the biblical foundations of community and what it means to be known.
+            </p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center">
+                <a href="#latest" class="px-8 py-4 bg-white text-brand-dark rounded-full font-bold text-sm uppercase tracking-wide hover:bg-brand-red hover:text-white transition-colors duration-300 shadow-lg shadow-white/5">
+                    Watch Latest
+                </a>
+                <a href="#archive" class="px-8 py-4 border border-white/30 text-white rounded-full font-bold text-sm uppercase tracking-wide hover:bg-white hover:text-brand-dark transition-colors duration-300">
+                    Browse Series
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-12 left-1/2 -translate-x-1/2 animate-bounce text-white/30">
+            <i data-lucide="arrow-down" class="w-6 h-6"></i>
+        </div>
+    </header>
+
+    <!-- Latest Sermon Player -->
+    <section id="latest" class="py-24 bg-brand-charcoal text-white border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Video Area -->
+                <div class="lg:col-span-8">
+                    <div class="relative aspect-video bg-black rounded-2xl overflow-hidden shadow-2xl group border border-white/10">
+                        <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover opacity-80 group-hover:opacity-60 transition-opacity duration-500" alt="Sermon Thumbnail">
+                        <a href="#" class="absolute inset-0 flex items-center justify-center">
+                            <div class="w-20 h-20 bg-brand-red/90 backdrop-blur-md rounded-full flex items-center justify-center pl-1 shadow-lg group-hover:scale-110 transition-transform duration-300">
+                                <i data-lucide="play" class="w-8 h-8 text-white fill-white"></i>
+                            </div>
+                        </a>
+                        <div class="absolute bottom-4 right-4 bg-black/60 backdrop-blur px-3 py-1 rounded text-xs font-bold uppercase tracking-wider">
+                            42:15
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Info Area -->
+                <div class="lg:col-span-4 flex flex-col justify-center h-full">
+                    <span class="text-brand-red text-xs font-bold uppercase tracking-widest mb-4">Latest Message</span>
+                    <h2 class="font-serif text-4xl mb-4">Part 3: The Open Door</h2>
+                    <p class="text-white/60 text-lg leading-relaxed mb-6">
+                        Pastor Michael explores Romans 12 and the radical hospitality of the early church.
+                    </p>
+                    
+                    <div class="flex items-center gap-4 text-sm text-white/40 mb-8 border-y border-white/10 py-4">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="calendar" class="w-4 h-4"></i> Feb 12, 2026
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="user" class="w-4 h-4"></i> Michael Rivers
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col gap-3">
+                        <button class="flex items-center justify-between w-full p-4 rounded-xl bg-white/5 hover:bg-white/10 transition-colors border border-white/5 text-left group">
+                            <div class="flex items-center gap-3">
+                                <i data-lucide="file-text" class="w-5 h-5 text-brand-red"></i>
+                                <span class="font-bold text-sm">Sermon Notes</span>
+                            </div>
+                            <i data-lucide="download" class="w-4 h-4 text-white/30 group-hover:text-white transition-colors"></i>
+                        </button>
+                        <button class="flex items-center justify-between w-full p-4 rounded-xl bg-white/5 hover:bg-white/10 transition-colors border border-white/5 text-left group">
+                            <div class="flex items-center gap-3">
+                                <i data-lucide="headphones" class="w-5 h-5 text-brand-red"></i>
+                                <span class="font-bold text-sm">Audio Only</span>
+                            </div>
+                            <i data-lucide="external-link" class="w-4 h-4 text-white/30 group-hover:text-white transition-colors"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Sermon Series (Dark Mode Grid) -->
+    <section id="archive" class="bg-brand-dark relative min-h-screen text-white">
+        
+        <!-- Filter Bar (Dark Mode) -->
+        <div id="filter-bar-container" class="sticky top-28 z-30 px-6 md:px-12 py-8 pointer-events-none transition-all duration-300">
+            <div class="max-w-fit mx-auto pointer-events-auto">
+                <div id="filter-inner" class="flex items-center justify-center bg-brand-charcoal/80 backdrop-blur-xl border border-white/10 shadow-xl shadow-black/20 rounded-full p-2 pr-2 transition-all duration-500 filter-container">
+                    
+                    <!-- Search -->
+                    <div class="relative group flex items-center h-10 transition-all duration-500" id="search-wrapper">
+                        <div class="absolute left-3 text-white/40 group-focus-within:text-brand-red transition-colors">
+                             <i data-lucide="search" class="w-4 h-4"></i>
+                        </div>
+                        <input type="text" id="sermon-search" placeholder="Search series..." 
+                            class="bg-transparent border-none text-sm text-white placeholder-white/40 focus:outline-none pl-9 pr-4 rounded-full h-full transition-all duration-500">
+                    </div>
+
+                    <!-- Separator -->
+                    <div class="h-6 w-px bg-white/10 transition-all duration-300" id="filter-separator"></div>
+
+                    <!-- Filters -->
+                    <div id="filter-buttons" class="flex items-center gap-1 overflow-hidden whitespace-nowrap transition-all duration-500">
+                        <button class="filter-btn active px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wide transition-all bg-white text-brand-dark shadow-sm" data-filter="all">All</button>
+                        <button class="filter-btn px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wide text-white/60 hover:bg-white/10 hover:text-white transition-all" data-filter="old">Old Testament</button>
+                        <button class="filter-btn px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wide text-white/60 hover:bg-white/10 hover:text-white transition-all" data-filter="new">New Testament</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 md:px-12 pb-32">
+            
+            <div class="text-center mb-16">
+                <h2 class="font-serif text-4xl md:text-5xl text-white">Sermon Series</h2>
+            </div>
+
+            <!-- Grid Layout -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="sermon-list">
+                
+                <!-- Series Card 1 -->
+                <div class="sermon-card group bg-brand-charcoal rounded-2xl border border-white/5 overflow-hidden hover:shadow-2xl hover:shadow-brand-red/10 transition-all duration-300 cursor-pointer flex flex-col" data-title="Luke: To Seek and to Save" data-speaker="Michael Rivers">
+                    <div class="aspect-[16/9] overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1507692049790-de58293a469d?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500" alt="Luke">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-charcoal via-transparent to-transparent"></div>
+                    </div>
+                    <div class="p-6 md:p-8 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-2xl text-white mb-2 group-hover:text-brand-red transition-colors">Luke: To Seek and to Save</h3>
+                            <p class="text-white/40 text-xs font-bold uppercase tracking-wider mb-6">February 11, 2026</p>
+                        </div>
+                        <a href="#" class="inline-flex items-center text-xs font-bold uppercase tracking-widest text-white group-hover:text-brand-red transition-colors">
+                            View Series <i data-lucide="arrow-right" class="w-3 h-3 ml-2 group-hover:translate-x-1 transition-transform"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Series Card 2 -->
+                <div class="sermon-card group bg-brand-charcoal rounded-2xl border border-white/5 overflow-hidden hover:shadow-2xl hover:shadow-brand-red/10 transition-all duration-300 cursor-pointer flex flex-col" data-title="The Story of the Bible" data-speaker="Sarah Jenkins">
+                    <div class="aspect-[16/9] overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1491841550275-ad7854e35ca6?q=80&w=1974&auto=format&fit=crop" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500" alt="Bible">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-charcoal via-transparent to-transparent"></div>
+                    </div>
+                    <div class="p-6 md:p-8 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-2xl text-white mb-2 group-hover:text-brand-red transition-colors">The Story of the Bible</h3>
+                            <p class="text-white/40 text-xs font-bold uppercase tracking-wider mb-6">October 23, 2025</p>
+                        </div>
+                        <a href="#" class="inline-flex items-center text-xs font-bold uppercase tracking-widest text-white group-hover:text-brand-red transition-colors">
+                            View Series <i data-lucide="arrow-right" class="w-3 h-3 ml-2 group-hover:translate-x-1 transition-transform"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Series Card 3 -->
+                <div class="sermon-card group bg-brand-charcoal rounded-2xl border border-white/5 overflow-hidden hover:shadow-2xl hover:shadow-brand-red/10 transition-all duration-300 cursor-pointer flex flex-col" data-title="Esther" data-speaker="Michael Rivers">
+                    <div class="aspect-[16/9] overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500" alt="Esther">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-charcoal via-transparent to-transparent"></div>
+                    </div>
+                    <div class="p-6 md:p-8 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-2xl text-white mb-2 group-hover:text-brand-red transition-colors">Esther</h3>
+                            <p class="text-white/40 text-xs font-bold uppercase tracking-wider mb-6">August 26, 2025</p>
+                        </div>
+                        <a href="#" class="inline-flex items-center text-xs font-bold uppercase tracking-widest text-white group-hover:text-brand-red transition-colors">
+                            View Series <i data-lucide="arrow-right" class="w-3 h-3 ml-2 group-hover:translate-x-1 transition-transform"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                 <!-- Series Card 4 -->
+                <div class="sermon-card group bg-brand-charcoal rounded-2xl border border-white/5 overflow-hidden hover:shadow-2xl hover:shadow-brand-red/10 transition-all duration-300 cursor-pointer flex flex-col" data-title="Galatians" data-speaker="David Chen">
+                    <div class="aspect-[16/9] overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1476547714856-11883b28b75f?q=80&w=2072&auto=format&fit=crop" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500" alt="Galatians">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-charcoal via-transparent to-transparent"></div>
+                    </div>
+                    <div class="p-6 md:p-8 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-2xl text-white mb-2 group-hover:text-brand-red transition-colors">Galatians</h3>
+                            <p class="text-white/40 text-xs font-bold uppercase tracking-wider mb-6">June 15, 2025</p>
+                        </div>
+                        <a href="#" class="inline-flex items-center text-xs font-bold uppercase tracking-widest text-white group-hover:text-brand-red transition-colors">
+                            View Series <i data-lucide="arrow-right" class="w-3 h-3 ml-2 group-hover:translate-x-1 transition-transform"></i>
+                        </a>
+                    </div>
+                </div>
+
+                 <!-- Series Card 5 -->
+                <div class="sermon-card group bg-brand-charcoal rounded-2xl border border-white/5 overflow-hidden hover:shadow-2xl hover:shadow-brand-red/10 transition-all duration-300 cursor-pointer flex flex-col" data-title="The Psalms" data-speaker="Sarah Jenkins">
+                    <div class="aspect-[16/9] overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1455642305367-68834a1da7ab?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500" alt="Psalms">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-charcoal via-transparent to-transparent"></div>
+                    </div>
+                    <div class="p-6 md:p-8 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-2xl text-white mb-2 group-hover:text-brand-red transition-colors">The Psalms</h3>
+                            <p class="text-white/40 text-xs font-bold uppercase tracking-wider mb-6">April 02, 2025</p>
+                        </div>
+                        <a href="#" class="inline-flex items-center text-xs font-bold uppercase tracking-widest text-white group-hover:text-brand-red transition-colors">
+                            View Series <i data-lucide="arrow-right" class="w-3 h-3 ml-2 group-hover:translate-x-1 transition-transform"></i>
+                        </a>
+                    </div>
+                </div>
+
+                 <!-- Series Card 6 -->
+                <div class="sermon-card group bg-brand-charcoal rounded-2xl border border-white/5 overflow-hidden hover:shadow-2xl hover:shadow-brand-red/10 transition-all duration-300 cursor-pointer flex flex-col" data-title="House of Prayer" data-speaker="Michael Rivers">
+                    <div class="aspect-[16/9] overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1543854593-3d758b972cb7?q=80&w=2669&auto=format&fit=crop" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500" alt="Prayer">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-charcoal via-transparent to-transparent"></div>
+                    </div>
+                    <div class="p-6 md:p-8 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-2xl text-white mb-2 group-hover:text-brand-red transition-colors">House of Prayer</h3>
+                            <p class="text-white/40 text-xs font-bold uppercase tracking-wider mb-6">January 10, 2025</p>
+                        </div>
+                        <a href="#" class="inline-flex items-center text-xs font-bold uppercase tracking-widest text-white group-hover:text-brand-red transition-colors">
+                            View Series <i data-lucide="arrow-right" class="w-3 h-3 ml-2 group-hover:translate-x-1 transition-transform"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+             <!-- Load More -->
+             <div class="text-center mt-12">
+                <button class="px-8 py-3 border border-white/20 rounded-full text-white font-bold text-xs uppercase tracking-widest hover:bg-white hover:text-brand-dark transition-colors">
+                    Load More Series
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Podcast/Subscribe -->
+    <section class="py-24 bg-brand-red text-white text-center">
+        <div class="max-w-4xl mx-auto px-6">
+            <h2 class="font-serif text-4xl md:text-5xl mb-6">Take the Word with you.</h2>
+            <p class="text-white/80 text-lg mb-10">Subscribe to our podcast and listen to sermons on the go.</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#" class="flex items-center justify-center gap-3 bg-white text-brand-red px-8 py-4 rounded-xl font-bold hover:bg-brand-dark hover:text-white transition-colors shadow-lg">
+                    <i data-lucide="mic" class="w-5 h-5"></i> Apple Podcasts
+                </a>
+                <a href="#" class="flex items-center justify-center gap-3 bg-brand-dark text-white px-8 py-4 rounded-xl font-bold hover:bg-white hover:text-brand-dark transition-colors shadow-lg">
+                    <i data-lucide="music" class="w-5 h-5"></i> Spotify
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-brand-dark text-brand-cream pt-24 pb-12 rounded-t-[3rem] mt-[-2rem] relative z-20">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mb-20">
+                <div>
+                    <h2 class="font-serif text-6xl md:text-7xl mb-6">You belong<br><span class="text-white italic">here.</span></h2>
+                </div>
+                <div class="flex flex-col justify-end items-start md:items-end">
+                    <p class="text-brand-accent mb-6 max-w-sm md:text-right">Sign up for our weekly newsletter to stay updated on events, news, and inspiration.</p>
+                    <form class="flex w-full max-w-sm border-b border-white/20 pb-2">
+                        <input type="email" placeholder="Email Address" class="bg-transparent w-full outline-none placeholder-white/30 text-white">
+                        <button type="button" class="text-sm font-bold uppercase tracking-widest text-brand-red hover:text-white transition-colors">Send</button>
+                    </form>
+                </div>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 border-t border-white/10 pt-12">
+                <div>
+                    <h4 class="font-bold mb-4 text-white">Visit</h4>
+                    <p class="text-white/60 text-sm leading-relaxed">
+                        4575 Stonegate Industrial Blvd,<br>Stone Mountain, GA 30083<br>Sundays @ 10AM
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4 text-white">Connect</h4>
+                    <ul class="text-white/60 text-sm space-y-2">
+                        <li><a href="#" class="hover:text-brand-red transition-colors">Instagram</a></li>
+                        <li><a href="#" class="hover:text-brand-red transition-colors">Facebook</a></li>
+                        <li><a href="#" class="hover:text-brand-red transition-colors">YouTube</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4 text-white">Contact</h4>
+                    <p class="text-white/60 text-sm leading-relaxed">hello@atlabo.church<br>(555) 123-4567</p>
+                </div>
+                <div class="col-span-2 md:col-span-1 flex justify-start md:justify-end items-end">
+                    <p class="text-white/20 text-xs">© 2026 ATLABO Church.</p>
+                </div>
+            </div>
+            
+            <!-- Footer Watermark -->
+            <div class="mt-20 pt-10 border-t border-white/5 flex justify-center items-center gap-0 select-none pointer-events-none">
+                 <span class="text-[12vw] leading-none font-serif font-bold text-white/5 tracking-tighter -mr-[1.8vw]">ATL</span>
+                 
+                 <!-- Cross Styled as Text -->
+                 <div class="w-[15vw] h-[20vw] flex items-center justify-center opacity-5">
+                    <!-- 
+                        CSS Filter Explanation:
+                        grayscale(100%): Removes original color
+                        contrast(1.5) & brightness(200%): Pushes the grey cross to white
+                        mix-blend-screen: Removes the black background
+                    -->
+                    <img src="../cross.png" class="w-full h-full object-contain scale-140 mix-blend-screen grayscale contrast-150 brightness-200" alt="Cross">
+                 </div>
+                 
+                 <span class="text-[12vw] leading-none font-serif font-bold text-white/5 tracking-tighter -ml-[1.8vw]">ABO</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+        gsap.registerPlugin(ScrollTrigger, Flip);
+
+        // --- Navbar Color Logic ---
+        const nav = document.getElementById("navbar");
+        const menuBtn = document.getElementById("menu-btn");
+        
+        function updateNav() {
+            if (!nav || !menuBtn) return;
+            if (window.scrollY > 50) {
+                // Scrolled
+                nav.classList.add("bg-white/80", "backdrop-blur-md", "shadow-sm", "py-4", "text-brand-dark");
+                nav.classList.remove("py-6", "text-white");
+                menuBtn.classList.remove('text-white');
+                menuBtn.classList.add('text-brand-dark');
+            } else {
+                // Top
+                nav.classList.remove("bg-white/80", "backdrop-blur-md", "shadow-sm", "py-4", "text-brand-dark");
+                nav.classList.add("py-6", "text-white");
+                menuBtn.classList.remove('text-brand-dark');
+                menuBtn.classList.add('text-white');
+            }
+        }
+        window.addEventListener("scroll", updateNav);
+        updateNav();
+
+        // --- Animations ---
+        gsap.utils.toArray('.gsap-fade-up').forEach(element => {
+            gsap.from(element, {
+                scrollTrigger: { trigger: element, start: "top 85%" },
+                y: 40, opacity: 0, duration: 1, ease: "power3.out"
+            });
+        });
+        
+        gsap.to(".parallax-img", {
+            scrollTrigger: {
+                trigger: "header",
+                start: "top top",
+                end: "bottom top",
+                scrub: true
+            },
+            y: 50,
+            ease: "none"
+        });
+
+        // --- Sticky Filter Logic (Collapse/Expand) ---
+        const filterBarContainer = document.getElementById('filter-bar-container');
+        const filterInner = document.getElementById('filter-inner');
+        
+        if (filterBarContainer && filterInner) {
+            window.addEventListener('scroll', () => {
+                const rect = filterBarContainer.getBoundingClientRect();
+                const isSticky = rect.top <= 114; 
+                
+                if (isSticky) {
+                    filterInner.classList.add('collapsed');
+                } else {
+                    filterInner.classList.remove('collapsed');
+                }
+            });
+        }
+
+        // --- Search Logic (Simple Filter) ---
+        const searchInput = document.getElementById('sermon-search');
+        const items = document.querySelectorAll('.sermon-card');
+
+        if (searchInput) {
+            searchInput.addEventListener('input', (e) => {
+                const term = e.target.value.toLowerCase();
+                items.forEach(item => {
+                    const title = item.getAttribute('data-title').toLowerCase();
+                    const speaker = item.getAttribute('data-speaker').toLowerCase();
+                    if (title.includes(term) || speaker.includes(term)) {
+                        item.style.display = 'flex';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        }
+
+        // --- Menu Logic ---
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        let isMenuOpen = false;
+
+        function openMenu() {
+            if (!mobileMenu) return;
+            isMenuOpen = true;
+            mobileMenu.classList.remove('translate-x-full');
+            gsap.fromTo(mobileLinks, { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, stagger: 0.1, delay: 0.3 });
+        }
+        function closeMenu() {
+            isMenuOpen = false;
+            mobileMenu.classList.add('translate-x-full');
+            updateNav();
+        }
+        if (menuBtn) menuBtn.addEventListener('click', openMenu);
+        if (closeMenuBtn) closeMenuBtn.addEventListener('click', closeMenu);
+        mobileLinks.forEach(link => link.addEventListener('click', closeMenu));
+
+        // --- Custom Cursor ---
+        const cursorDot = document.querySelector('.cursor-dot');
+        const cursorOutline = document.querySelector('.cursor-outline');
+        if (cursorDot && cursorOutline) {
+            window.addEventListener('mousemove', (e) => {
+                cursorDot.style.left = `${e.clientX}px`; cursorDot.style.top = `${e.clientY}px`;
+                gsap.to(cursorOutline, { x: e.clientX, y: e.clientY, duration: 0.15 });
+            });
+            document.querySelectorAll('a, button, .filter-btn, .sermon-card').forEach(el => {
+                el.addEventListener('mouseenter', () => gsap.to(cursorOutline, { scale: 1.5, opacity: 0.5 }));
+                el.addEventListener('mouseleave', () => gsap.to(cursorOutline, { scale: 1, opacity: 1 }));
+            });
+        }
+
+    </script>
+</body>
+</html>

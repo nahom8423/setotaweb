@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finding Rest in the Noise | The Journal</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- GSAP for Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#1a1a1a',
+                            charcoal: '#2D2D2D',
+                            cream: '#F4F2EE',
+                            red: '#85151C',
+                            accent: '#A69B8F'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['DM Sans', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    backgroundImage: {
+                        'grain': "url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22 opacity=%220.05%22/%3E%3C/svg%3E')",
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Smooth Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #F4F2EE; }
+        ::-webkit-scrollbar-thumb { background: #85151C; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #600f14; }
+
+        body { background-color: #F4F2EE; color: #1a1a1a; overflow-x: hidden; }
+
+        /* Custom Cursor */
+        .cursor-dot, .cursor-outline {
+            position: fixed; top: 0; left: 0;
+            transform: translate(-50%, -50%); border-radius: 50%;
+            z-index: 9999; pointer-events: none;
+        }
+        .cursor-dot { width: 8px; height: 8px; background-color: #85151C; }
+        .cursor-outline { width: 40px; height: 40px; border: 1px solid #85151C; transition: width 0.2s, height 0.2s; }
+        
+        .nav-link { position: relative; }
+        .nav-link::after {
+            content: ''; position: absolute; width: 0; height: 1px;
+            bottom: -4px; left: 0; background-color: currentColor;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after { width: 100%; }
+
+        /* Typography Extras */
+        .drop-cap::first-letter {
+            float: left;
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            line-height: 0.8;
+            padding-right: 0.5rem;
+            padding-top: 0.2rem;
+            color: #85151C;
+        }
+        
+        /* Reading Progress Bar */
+        #progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: #85151C;
+            width: 0%;
+            z-index: 100;
+        }
+
+        /* Hide scrollbar for horizontal scroll */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-red selection:text-white relative">
+
+    <!-- Reading Progress Bar -->
+    <div id="progress-bar"></div>
+
+    <!-- Grain Overlay -->
+    <div class="fixed inset-0 pointer-events-none z-50 opacity-40 bg-grain mix-blend-multiply"></div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot hidden md:block"></div>
+    <div class="cursor-outline hidden md:block"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-40 transition-all duration-300 py-6 px-6 md:px-12 flex justify-between items-center text-brand-dark" id="navbar">
+        <a href="../index.html" class="text-2xl font-serif font-bold tracking-tighter relative z-50 mix-blend-difference">
+            ATLABO.
+        </a>
+
+        <div class="hidden md:flex gap-8 lg:gap-12 font-sans text-sm tracking-wide font-medium" id="nav-links">
+            <a href="../aboutus.html" class="nav-link hover:text-brand-red transition-colors">OUR HEART</a>
+            <a href="../index.html#gatherings" class="nav-link hover:text-brand-red transition-colors">GATHERINGS</a>
+            <a href="../index.html#sermons" class="nav-link hover:text-brand-red transition-colors">SERMONS</a>
+            <a href="blog.html" class="nav-link active-link border-b border-brand-red text-brand-red">JOURNAL</a>
+            <a href="../gallery/gallery.html" class="nav-link hover:text-brand-red transition-colors">GALLERY</a>
+            <a href="../services.html" class="nav-link hover:text-brand-red transition-colors">SERVICES</a>
+            <a href="../index.html#contact" class="nav-link hover:text-brand-red transition-colors">VISIT</a>
+        </div>
+
+        <button id="menu-btn" class="z-50 relative group w-8 h-6 flex flex-col justify-between cursor-pointer text-brand-dark">
+            <span class="w-full h-[2px] bg-current transition-all duration-300 origin-right group-hover:-translate-x-1"></span>
+            <span class="w-full h-[2px] bg-current transition-all duration-300 group-hover:w-3/4 ml-auto"></span>
+            <span class="w-full h-[2px] bg-current transition-all duration-300 origin-right group-hover:-translate-x-1"></span>
+        </button>
+    </nav>
+
+    <!-- Full Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 bg-brand-cream z-[60] transform translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] flex flex-col justify-center items-center text-brand-dark">
+        <button id="close-menu-btn" class="absolute top-6 right-6 md:top-8 md:right-12 p-2 group cursor-pointer">
+            <i data-lucide="x" class="w-10 h-10 text-brand-dark group-hover:text-brand-red group-hover:rotate-90 transition-all duration-300"></i>
+        </button>
+        <div class="flex flex-col gap-8 text-center font-serif text-4xl md:text-6xl">
+            <a href="../aboutus.html" class="mobile-link hover:text-brand-red transition-colors">Our Heart</a>
+            <a href="../index.html#gatherings" class="mobile-link hover:text-brand-red transition-colors">Gatherings</a>
+            <a href="../gallery/gallery.html" class="mobile-link hover:text-brand-red transition-colors">Gallery</a>
+            <a href="blog.html" class="mobile-link text-brand-red">Journal</a>
+            <a href="../services.html" class="mobile-link hover:text-brand-red transition-colors">Services</a>
+            <a href="../index.html#contact" class="mobile-link hover:text-brand-red transition-colors">Visit</a>
+        </div>
+    </div>
+
+    <!-- Article Header -->
+    <header class="pt-48 pb-12 px-6 md:px-12 max-w-4xl mx-auto">
+        <div class="gsap-fade-up">
+            <a href="blog.html" class="inline-flex items-center gap-2 text-brand-dark/40 hover:text-brand-red transition-colors mb-8 text-xs font-bold uppercase tracking-widest">
+                <i data-lucide="arrow-left" class="w-3 h-3"></i> Back to Journal
+            </a>
+            
+            <div class="flex items-center gap-4 mb-6">
+                <span class="bg-brand-red text-white px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide">Faith</span>
+                <span class="text-brand-dark/40 text-xs font-bold uppercase tracking-wide">5 Min Read</span>
+            </div>
+
+            <h1 class="font-serif text-5xl md:text-7xl leading-[1.1] text-brand-dark mb-8">
+                Finding Rest in the Noise
+            </h1>
+
+            <div class="flex items-center gap-4 border-t border-brand-dark/10 pt-6">
+                <div class="w-12 h-12 rounded-full overflow-hidden bg-brand-charcoal">
+                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=1974&auto=format&fit=crop" class="w-full h-full object-cover">
+                </div>
+                <div>
+                    <p class="font-serif text-lg leading-none mb-1">Michael Rivers</p>
+                    <p class="text-brand-dark/40 text-xs font-bold uppercase tracking-wider">May 12, 2026</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Feature Image -->
+    <div class="px-4 md:px-12 max-w-[1600px] mx-auto mb-16 gsap-fade-up">
+        <div class="w-full aspect-[21/9] md:aspect-[2.5/1] rounded-2xl overflow-hidden relative shadow-xl">
+            <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=2574&auto=format&fit=crop" class="w-full h-full object-cover parallax-img" alt="Featured Article">
+        </div>
+    </div>
+
+    <!-- Content -->
+    <article class="px-6 md:px-12 max-w-3xl mx-auto mb-24 font-sans text-brand-dark/80 text-lg leading-relaxed space-y-8">
+        
+        <p class="drop-cap text-xl md:text-2xl font-serif text-brand-dark leading-relaxed mb-8">
+            In a city that never stops moving, silence can feel like a luxury we can't afford. The notifications ping, the traffic hums, and the calendar fills up before the week has even begun. We are wired for connection, but often we find ourselves just wired—anxious, distracted, and running on fumes.
+        </p>
+
+        <p>
+            The ancient practice of stillness isn't about escaping reality; it's about anchoring ourselves in a deeper one. When Elijah sought God, he didn't find Him in the wind, the earthquake, or the fire. He found Him in the gentle whisper. To hear that whisper, we have to lower the volume of our lives.
+        </p>
+
+        <h2 class="font-serif text-3xl text-brand-dark mt-12 mb-4">The Discipline of Pausing</h2>
+        
+        <p>
+            Sabbath is not a suggestion; it's a lifeline. It is the deliberate act of stopping, not because we are finished, but because we trust God enough to let the world spin without our help for a day. It is an act of resistance against the culture of accumulation.
+        </p>
+
+        <!-- Pull Quote -->
+        <blockquote class="my-12 border-l-4 border-brand-red pl-8 italic font-serif text-2xl md:text-3xl text-brand-dark">
+            "We do not rest because our work is done; we rest because God's work is done."
+        </blockquote>
+
+        <p>
+            Creating space for silence requires intention. It might mean leaving your phone in the other room for an hour. It might mean waking up fifteen minutes early to sit with a Psalm before the emails start. It might mean driving to work in silence instead of with a podcast.
+        </p>
+
+        <div class="my-12 rounded-xl overflow-hidden shadow-lg">
+            <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?q=80&w=2074&auto=format&fit=crop" class="w-full h-auto object-cover" alt="Nature and Silence">
+            <p class="text-xs text-brand-dark/40 p-4 bg-white text-center italic">Creation often speaks the loudest when we are quiet.</p>
+        </div>
+
+        <h2 class="font-serif text-3xl text-brand-dark mt-12 mb-4">Practical Steps</h2>
+
+        <p>
+            Start small. Don't try to become a monk overnight. Here are three simple ways to invite rest into your week:
+        </p>
+
+        <ul class="list-disc pl-6 space-y-4 marker:text-brand-red">
+            <li><strong>The First 15:</strong> Give the first 15 minutes of your day to silence and scripture, before technology touches your eyes.</li>
+            <li><strong>Table Fellowship:</strong> Eat one meal this week without screens. Focus entirely on the food and the people around you.</li>
+            <li><strong>Digital Sunset:</strong> Pick a time in the evening to turn off devices and transition to analog rest—reading, talking, or praying.</li>
+        </ul>
+
+        <p>
+            As we learn to quiet the noise, we may just find that the peace we’ve been chasing has been waiting for us all along, right here in the stillness.
+        </p>
+
+        <!-- Tags & Share -->
+        <div class="border-t border-brand-dark/10 mt-16 pt-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex gap-2">
+                <span class="px-3 py-1 bg-brand-cream text-brand-dark/60 text-xs font-bold uppercase tracking-wide rounded-md">Spiritual Formation</span>
+                <span class="px-3 py-1 bg-brand-cream text-brand-dark/60 text-xs font-bold uppercase tracking-wide rounded-md">Mental Health</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <span class="text-xs font-bold uppercase tracking-widest text-brand-dark/40">Share</span>
+                <button class="w-10 h-10 rounded-full border border-brand-dark/10 flex items-center justify-center hover:bg-brand-red hover:text-white hover:border-brand-red transition-all">
+                    <i data-lucide="twitter" class="w-4 h-4"></i>
+                </button>
+                <button class="w-10 h-10 rounded-full border border-brand-dark/10 flex items-center justify-center hover:bg-brand-red hover:text-white hover:border-brand-red transition-all">
+                    <i data-lucide="facebook" class="w-4 h-4"></i>
+                </button>
+                <button class="w-10 h-10 rounded-full border border-brand-dark/10 flex items-center justify-center hover:bg-brand-red hover:text-white hover:border-brand-red transition-all">
+                    <i data-lucide="link" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+
+    </article>
+
+    <!-- Up Next Section (Horizontal Slider) -->
+    <section class="bg-brand-charcoal py-24 px-6 md:px-12 relative overflow-hidden">
+        <div class="max-w-[1600px] mx-auto">
+            <!-- Header with Controls -->
+            <div class="flex justify-between items-end mb-12">
+                <h3 class="text-white/40 font-bold uppercase tracking-widest text-xs">Read This Next</h3>
+                <div class="flex gap-4">
+                    <button id="next-prev" class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center text-white hover:bg-white hover:text-brand-dark transition-colors group">
+                        <i data-lucide="arrow-left" class="w-5 h-5 group-hover:-translate-x-1 transition-transform"></i>
+                    </button>
+                    <button id="next-next" class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center text-white hover:bg-white hover:text-brand-dark transition-colors group">
+                        <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Slider Track -->
+            <div id="next-articles-track" class="flex gap-8 overflow-x-auto pb-8 snap-x snap-mandatory no-scrollbar">
+                
+                <!-- Card 1 -->
+                <a href="#" class="group block min-w-[300px] md:min-w-[400px] snap-center">
+                    <div class="aspect-[16/9] rounded-xl overflow-hidden mb-6 opacity-80 group-hover:opacity-100 transition-opacity">
+                        <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                    </div>
+                    <span class="text-brand-red text-xs font-bold uppercase tracking-widest mb-2 block">Community</span>
+                    <h4 class="font-serif text-3xl text-white group-hover:text-brand-red transition-colors">Why We Gather</h4>
+                </a>
+
+                 <!-- Card 2 -->
+                 <a href="#" class="group block min-w-[300px] md:min-w-[400px] snap-center">
+                    <div class="aspect-[16/9] rounded-xl overflow-hidden mb-6 opacity-80 group-hover:opacity-100 transition-opacity">
+                        <img src="https://images.unsplash.com/photo-1544427920-c49ccfb85579?q=80&w=2200&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                    </div>
+                    <span class="text-brand-red text-xs font-bold uppercase tracking-widest mb-2 block">Faith</span>
+                    <h4 class="font-serif text-3xl text-white group-hover:text-brand-red transition-colors">Waiting Well</h4>
+                </a>
+
+                <!-- Card 3 -->
+                <a href="#" class="group block min-w-[300px] md:min-w-[400px] snap-center">
+                    <div class="aspect-[16/9] rounded-xl overflow-hidden mb-6 opacity-80 group-hover:opacity-100 transition-opacity">
+                        <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?q=80&w=2074&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                    </div>
+                    <span class="text-brand-red text-xs font-bold uppercase tracking-widest mb-2 block">Culture</span>
+                    <h4 class="font-serif text-3xl text-white group-hover:text-brand-red transition-colors">A Letter to Atlanta</h4>
+                </a>
+
+                <!-- Card 4 -->
+                <a href="#" class="group block min-w-[300px] md:min-w-[400px] snap-center">
+                    <div class="aspect-[16/9] rounded-xl overflow-hidden mb-6 opacity-80 group-hover:opacity-100 transition-opacity">
+                        <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?q=80&w=2232&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                    </div>
+                    <span class="text-brand-red text-xs font-bold uppercase tracking-widest mb-2 block">Service</span>
+                    <h4 class="font-serif text-3xl text-white group-hover:text-brand-red transition-colors">Hands & Feet</h4>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-brand-dark text-brand-cream pt-24 pb-12 rounded-t-[3rem] mt-[-2rem] relative z-20">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mb-20">
+                <div>
+                    <h2 class="font-serif text-6xl md:text-7xl mb-6">You belong<br><span class="text-white italic">here.</span></h2>
+                </div>
+                <div class="flex flex-col justify-end items-start md:items-end">
+                    <p class="text-brand-accent mb-6 max-w-sm md:text-right">Sign up for our weekly newsletter to stay updated on events, news, and inspiration.</p>
+                    <form class="flex w-full max-w-sm border-b border-white/20 pb-2">
+                        <input type="email" placeholder="Email Address" class="bg-transparent w-full outline-none placeholder-white/30 text-white">
+                        <button type="button" class="text-sm font-bold uppercase tracking-widest text-brand-red hover:text-white transition-colors">Send</button>
+                    </form>
+                </div>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 border-t border-white/10 pt-12">
+                <div>
+                    <h4 class="font-bold mb-4 text-white">Visit</h4>
+                    <p class="text-white/60 text-sm leading-relaxed">
+                        4575 Stonegate Industrial Blvd,<br>Stone Mountain, GA 30083<br>Sundays @ 10AM
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4 text-white">Connect</h4>
+                    <ul class="text-white/60 text-sm space-y-2">
+                        <li><a href="#" class="hover:text-brand-red transition-colors">Instagram</a></li>
+                        <li><a href="#" class="hover:text-brand-red transition-colors">Facebook</a></li>
+                        <li><a href="#" class="hover:text-brand-red transition-colors">YouTube</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4 text-white">Contact</h4>
+                    <p class="text-white/60 text-sm leading-relaxed">hello@atlabo.church<br>(555) 123-4567</p>
+                </div>
+                <div class="col-span-2 md:col-span-1 flex justify-start md:justify-end items-end">
+                    <p class="text-white/20 text-xs">© 2026 ATLABO Church.</p>
+                </div>
+            </div>
+            
+            <!-- Footer Watermark -->
+            <div class="mt-20 pt-10 border-t border-white/5 flex justify-center items-center gap-0 select-none pointer-events-none">
+                 <span class="text-[12vw] leading-none font-serif font-bold text-white/5 tracking-tighter -mr-[1.8vw]">ATL</span>
+                 
+                 <!-- Cross Styled as Text -->
+                 <div class="w-[15vw] h-[20vw] flex items-center justify-center opacity-5">
+                    <!-- 
+                        CSS Filter Explanation:
+                        grayscale(100%): Removes original color
+                        contrast(1.5) & brightness(200%): Pushes the grey cross to white
+                        mix-blend-screen: Removes the black background
+                    -->
+                    <img src="../cross.png" class="w-full h-full object-contain scale-140 mix-blend-screen grayscale contrast-150 brightness-200" alt="Cross">
+                 </div>
+                 
+                 <span class="text-[12vw] leading-none font-serif font-bold text-white/5 tracking-tighter -ml-[1.8vw]">ABO</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+        gsap.registerPlugin(ScrollTrigger);
+
+        // --- Navbar Color Logic ---
+        const nav = document.getElementById("navbar");
+        const menuBtn = document.getElementById("menu-btn");
+        
+        function updateNav() {
+            if (!nav || !menuBtn) return;
+            if (window.scrollY > 50) {
+                // Scrolled
+                nav.classList.add("bg-white/80", "backdrop-blur-md", "shadow-sm", "py-4", "text-brand-dark");
+                nav.classList.remove("py-6", "text-brand-dark");
+                menuBtn.classList.remove('text-brand-dark'); 
+            } else {
+                // Top
+                nav.classList.remove("bg-white/80", "backdrop-blur-md", "shadow-sm", "py-4", "text-brand-dark");
+                nav.classList.add("py-6", "text-brand-dark");
+            }
+        }
+        window.addEventListener("scroll", updateNav);
+        updateNav();
+
+        // --- Animations ---
+        gsap.utils.toArray('.gsap-fade-up').forEach(element => {
+            gsap.from(element, {
+                scrollTrigger: { trigger: element, start: "top 85%" },
+                y: 40, opacity: 0, duration: 1, ease: "power3.out"
+            });
+        });
+        
+        gsap.to(".parallax-img", {
+            scrollTrigger: {
+                trigger: "header",
+                start: "top top",
+                end: "bottom top",
+                scrub: true
+            },
+            y: 50,
+            ease: "none"
+        });
+
+        // --- Scroll Progress Bar ---
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("progress-bar").style.width = scrolled + "%";
+            
+            // Also call navbar logic
+            updateNav();
+        };
+
+        // --- Slider Logic (Up Next) ---
+        const nextTrack = document.getElementById('next-articles-track');
+        const nextPrevBtn = document.getElementById('next-prev');
+        const nextNextBtn = document.getElementById('next-next');
+
+        if (nextTrack && nextPrevBtn && nextNextBtn) {
+            nextNextBtn.addEventListener('click', () => {
+                nextTrack.scrollBy({ left: 400, behavior: 'smooth' });
+            });
+            nextPrevBtn.addEventListener('click', () => {
+                nextTrack.scrollBy({ left: -400, behavior: 'smooth' });
+            });
+        }
+
+        // --- Menu Logic ---
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        let isMenuOpen = false;
+
+        function openMenu() {
+            if (!mobileMenu) return;
+            isMenuOpen = true;
+            mobileMenu.classList.remove('translate-x-full');
+            gsap.fromTo(mobileLinks, { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, stagger: 0.1, delay: 0.3 });
+        }
+        function closeMenu() {
+            isMenuOpen = false;
+            mobileMenu.classList.add('translate-x-full');
+            updateNav();
+        }
+        if (menuBtn) menuBtn.addEventListener('click', openMenu);
+        if (closeMenuBtn) closeMenuBtn.addEventListener('click', closeMenu);
+        mobileLinks.forEach(link => link.addEventListener('click', closeMenu));
+
+        // --- Custom Cursor ---
+        const cursorDot = document.querySelector('.cursor-dot');
+        const cursorOutline = document.querySelector('.cursor-outline');
+        if (cursorDot && cursorOutline) {
+            window.addEventListener('mousemove', (e) => {
+                cursorDot.style.left = `${e.clientX}px`; cursorDot.style.top = `${e.clientY}px`;
+                gsap.to(cursorOutline, { x: e.clientX, y: e.clientY, duration: 0.15 });
+            });
+            document.querySelectorAll('a, button').forEach(el => {
+                el.addEventListener('mouseenter', () => gsap.to(cursorOutline, { scale: 1.5, opacity: 0.5 }));
+                el.addEventListener('mouseleave', () => gsap.to(cursorOutline, { scale: 1, opacity: 1 }));
+            });
+        }
+    </script>
+</body>
+</html>

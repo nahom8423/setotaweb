@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Give | MH AGMK EOTC</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- GSAP for Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#1a1a1a',
+                            charcoal: '#2D2D2D',
+                            cream: '#F4F2EE',
+                            red: '#85151C',
+                            accent: '#A69B8F'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['DM Sans', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    backgroundImage: {
+                        'grain': "url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22 opacity=%220.05%22/%3E%3C/svg%3E')",
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Smooth Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #1a1a1a; }
+        ::-webkit-scrollbar-thumb { background: #85151C; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #600f14; }
+
+        body { background-color: #1a1a1a; color: white; overflow-x: hidden; }
+
+        /* Custom Cursor */
+        .cursor-dot, .cursor-outline {
+            position: fixed; top: 0; left: 0;
+            transform: translate(-50%, -50%); border-radius: 50%;
+            z-index: 9999; pointer-events: none;
+        }
+        .cursor-dot { width: 8px; height: 8px; background-color: #85151C; }
+        .cursor-outline { width: 40px; height: 40px; border: 1px solid #85151C; transition: width 0.2s, height 0.2s; }
+        
+        .nav-link { position: relative; }
+        .nav-link::after {
+            content: ''; position: absolute; width: 0; height: 1px;
+            bottom: -4px; left: 0; background-color: currentColor;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after { width: 100%; }
+
+        /* Form Styling */
+        .form-input {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 1rem;
+            border-radius: 0.75rem;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: #85151C;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        .form-input::placeholder { color: rgba(255, 255, 255, 0.3); }
+        
+        .give-btn.active {
+            background-color: #85151C;
+            border-color: #85151C;
+            color: white;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-red selection:text-white relative">
+
+    <!-- Grain Overlay -->
+    <div class="fixed inset-0 pointer-events-none z-50 opacity-40 bg-grain mix-blend-multiply"></div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot hidden md:block"></div>
+    <div class="cursor-outline hidden md:block"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-40 transition-all duration-300 py-6 px-6 md:px-12 flex justify-between items-center text-white" id="navbar">
+        <a href="index.html" class="text-2xl font-serif font-bold tracking-tighter relative z-50 mix-blend-difference">
+            ATLABO.
+        </a>
+
+        <div class="hidden md:flex gap-8 lg:gap-12 font-sans text-sm tracking-wide font-medium" id="nav-links">
+            <a href="aboutus.html" class="nav-link hover:text-brand-red transition-colors">OUR HEART</a>
+            <a href="index.html#gatherings" class="nav-link hover:text-brand-red transition-colors">GATHERINGS</a>
+            <a href="sermons/sermons.html" class="nav-link hover:text-brand-red transition-colors">SERMONS</a>
+            <a href="blog/blog.html" class="nav-link hover:text-brand-red transition-colors">JOURNAL</a>
+            <a href="gallery/gallery.html" class="nav-link hover:text-brand-red transition-colors">GALLERY</a>
+            <a href="services.html" class="nav-link hover:text-brand-red transition-colors">SERVICES</a>
+            <a href="index.html#contact" class="nav-link hover:text-brand-red transition-colors">VISIT</a>
+        </div>
+
+        <div class="flex items-center gap-4">
+            <a href="donate.html" class="hidden md:block px-6 py-2 bg-brand-red text-white text-xs font-bold uppercase tracking-widest rounded-full hover:bg-white hover:text-brand-red transition-colors shadow-lg shadow-brand-red/20">
+                Give
+            </a>
+            <button id="menu-btn" class="z-50 relative group w-8 h-6 flex flex-col justify-between cursor-pointer text-white">
+                <span class="w-full h-[2px] bg-current transition-all duration-300 origin-right group-hover:-translate-x-1"></span>
+                <span class="w-full h-[2px] bg-current transition-all duration-300 group-hover:w-3/4 ml-auto"></span>
+                <span class="w-full h-[2px] bg-current transition-all duration-300 origin-right group-hover:-translate-x-1"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Full Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 bg-brand-cream z-[60] transform translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] flex flex-col justify-center items-center text-brand-dark">
+        <button id="close-menu-btn" class="absolute top-6 right-6 md:top-8 md:right-12 p-2 group cursor-pointer">
+            <i data-lucide="x" class="w-10 h-10 text-brand-dark group-hover:text-brand-red group-hover:rotate-90 transition-all duration-300"></i>
+        </button>
+        <div class="flex flex-col gap-8 text-center font-serif text-4xl md:text-6xl">
+            <a href="aboutus.html" class="mobile-link hover:text-brand-red transition-colors">Our Heart</a>
+            <a href="index.html#gatherings" class="mobile-link hover:text-brand-red transition-colors">Gatherings</a>
+            <a href="sermons/sermons.html" class="mobile-link hover:text-brand-red transition-colors">Sermons</a>
+            <a href="donate.html" class="mobile-link text-brand-red">Give</a>
+            <a href="index.html#contact" class="mobile-link hover:text-brand-red transition-colors">Visit</a>
+        </div>
+    </div>
+
+    <!-- Main Content: Split Layout -->
+    <main class="relative min-h-screen pt-32 pb-24 px-6 md:px-12 max-w-[1800px] mx-auto">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-32 items-start">
+            
+            <!-- Left Column: Vision & Trust -->
+            <div class="lg:sticky lg:top-32 gsap-fade-up">
+                <p class="text-brand-red uppercase tracking-[0.3em] text-xs mb-8 font-sans font-medium">Stewardship</p>
+                <h1 class="font-serif text-6xl md:text-7xl lg:text-8xl leading-[0.95] mb-8">
+                    A Heart for <br> <span class="italic text-brand-red">Giving.</span>
+                </h1>
+                
+                <p class="text-white/60 text-lg leading-relaxed mb-12 max-w-xl">
+                    "Each of you should give what you have decided in your heart to give, not reluctantly or under compulsion, for God loves a cheerful giver." <br>
+                    <span class="text-white/40 text-sm mt-2 block">— 2 Corinthians 9:7</span>
+                </p>
+
+                <!-- Impact Stats / Visuals -->
+                <div class="grid grid-cols-2 gap-4 mb-12">
+                    <div class="bg-brand-charcoal p-6 rounded-2xl border border-white/5">
+                        <i data-lucide="home" class="w-8 h-8 text-brand-red mb-4"></i>
+                        <h3 class="font-serif text-2xl mb-1">Building</h3>
+                        <p class="text-xs text-white/50 uppercase tracking-widest">Finishing Work</p>
+                    </div>
+                    <div class="bg-brand-charcoal p-6 rounded-2xl border border-white/5">
+                        <i data-lucide="globe" class="w-8 h-8 text-brand-red mb-4"></i>
+                        <h3 class="font-serif text-2xl mb-1">Mission</h3>
+                        <p class="text-xs text-white/50 uppercase tracking-widest">Global Outreach</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-6 text-sm text-white/40">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="lock" class="w-4 h-4 text-brand-red"></i> 256-bit SSL Secure
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="shield-check" class="w-4 h-4 text-brand-red"></i> Verified
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: The Payment Card -->
+            <div class="gsap-fade-left">
+                <div class="bg-brand-charcoal rounded-3xl p-6 md:p-10 border border-white/10 shadow-2xl relative overflow-hidden">
+                    
+                    <!-- Decorative BG -->
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-brand-red/5 rounded-full blur-3xl -mr-32 -mt-32 pointer-events-none"></div>
+
+                    <form class="relative z-10 space-y-8">
+                        
+                        <!-- Header -->
+                        <div class="flex justify-between items-center border-b border-white/10 pb-6">
+                            <h3 class="font-serif text-2xl">Secure Donation</h3>
+                            <div class="flex gap-2">
+                                <i data-lucide="credit-card" class="w-5 h-5 text-white/50"></i>
+                            </div>
+                        </div>
+
+                        <!-- 1. Purpose Selection -->
+                        <div>
+                            <label class="text-xs font-bold uppercase tracking-widest text-brand-red mb-3 block">Purpose of Payment</label>
+                            <div class="relative">
+                                <select class="form-input appearance-none cursor-pointer">
+                                    <option value="tithe">Tithe (አስራት)</option>
+                                    <option value="building">Building Finishing Work (የህንጻ የመጨረሻ ምዕራፍ ስራ)</option>
+                                    <option value="monthly">Monthly Contribution Due (ወርሀዊ አስተዋጽዖ)</option>
+                                    <option value="oblation">Oblation (መባዕ)</option>
+                                    <option value="pledge">Pledge Fulfillment (ቃል የተገባ)</option>
+                                    <option value="vow">Vow (ስዕለት)</option>
+                                    <option value="wake">Wake (ፍትሀት)</option>
+                                </select>
+                                <i data-lucide="chevron-down" class="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-white/50 pointer-events-none"></i>
+                            </div>
+                        </div>
+
+                        <!-- 2. Amount -->
+                        <div>
+                            <label class="text-xs font-bold uppercase tracking-widest text-brand-red mb-3 block">Donation Amount</label>
+                            <div class="grid grid-cols-4 gap-2 mb-4">
+                                <button type="button" class="give-btn py-3 rounded-lg border border-white/10 text-sm font-bold hover:bg-white/5 transition-colors">$50</button>
+                                <button type="button" class="give-btn py-3 rounded-lg border border-white/10 text-sm font-bold hover:bg-white/5 transition-colors active">$100</button>
+                                <button type="button" class="give-btn py-3 rounded-lg border border-white/10 text-sm font-bold hover:bg-white/5 transition-colors">$250</button>
+                                <button type="button" class="give-btn py-3 rounded-lg border border-white/10 text-sm font-bold hover:bg-white/5 transition-colors">$500</button>
+                            </div>
+                            <div class="relative">
+                                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-white/50 font-serif">$</span>
+                                <input type="number" placeholder="Other Amount" class="form-input pl-8">
+                            </div>
+                            <p class="text-[10px] text-white/30 mt-2 uppercase tracking-wide">*Do not include currency symbol</p>
+                        </div>
+
+                        <!-- 3. Billing Info -->
+                        <div>
+                            <label class="text-xs font-bold uppercase tracking-widest text-brand-red mb-3 block">Billing Information</label>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                                <input type="text" placeholder="First Name" class="form-input">
+                                <input type="text" placeholder="Last Name" class="form-input">
+                            </div>
+                            <input type="text" placeholder="Street Address" class="form-input mb-4">
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="relative">
+                                    <select class="form-input appearance-none">
+                                        <option value="" disabled selected>Select State</option>
+                                        <option>Alabama</option>
+                                        <option>Alaska</option>
+                                        <option>Georgia</option>
+                                        <option>New York</option>
+                                        <!-- Add other states as needed -->
+                                    </select>
+                                    <i data-lucide="chevron-down" class="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-white/50 pointer-events-none"></i>
+                                </div>
+                                <input type="text" placeholder="Zip Code" class="form-input">
+                            </div>
+                        </div>
+
+                        <!-- 4. Payment Details -->
+                        <div>
+                            <label class="text-xs font-bold uppercase tracking-widest text-brand-red mb-3 block">Credit Card Details</label>
+                            <div class="space-y-4">
+                                <div class="relative">
+                                    <input type="text" placeholder="Card Number" class="form-input pl-12">
+                                    <i data-lucide="credit-card" class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-white/50"></i>
+                                </div>
+                                <div class="grid grid-cols-3 gap-4">
+                                    <div class="relative col-span-1">
+                                         <select class="form-input appearance-none text-sm">
+                                            <option value="" disabled selected>Month</option>
+                                            <option>01 - Jan</option>
+                                            <option>02 - Feb</option>
+                                            <option>03 - Mar</option>
+                                            <option>04 - Apr</option>
+                                            <option>05 - May</option>
+                                            <option>06 - Jun</option>
+                                            <option>07 - Jul</option>
+                                            <option>08 - Aug</option>
+                                            <option>09 - Sep</option>
+                                            <option>10 - Oct</option>
+                                            <option>11 - Nov</option>
+                                            <option>12 - Dec</option>
+                                        </select>
+                                    </div>
+                                    <div class="relative col-span-1">
+                                         <select class="form-input appearance-none text-sm">
+                                            <option value="" disabled selected>Year</option>
+                                            <option>2025</option>
+                                            <option>2026</option>
+                                            <option>2027</option>
+                                            <option>2028</option>
+                                            <option>2029</option>
+                                            <option>2030</option>
+                                        </select>
+                                    </div>
+                                    <div class="relative col-span-1">
+                                        <input type="text" placeholder="CVV" class="form-input text-center">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Submit -->
+                        <button type="button" class="w-full bg-brand-red text-white py-5 rounded-xl font-bold uppercase tracking-widest hover:bg-white hover:text-brand-dark transition-all duration-300 shadow-lg shadow-brand-red/20 group">
+                            Complete Donation <i data-lucide="arrow-right" class="w-4 h-4 ml-2 inline-block group-hover:translate-x-1 transition-transform"></i>
+                        </button>
+
+                    </form>
+                </div>
+
+                <!-- Footer Note -->
+                <p class="text-center text-xs text-white/30 mt-8 leading-relaxed max-w-md mx-auto">
+                    MH AGMK EOTC is a non-profit organization. Your donation is tax-deductible. A receipt will be sent to the email address provided.
+                </p>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-brand-dark text-brand-cream pt-24 pb-12 rounded-t-[3rem] mt-[-2rem] relative z-20">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mb-20">
+                <div>
+                    <h2 class="font-serif text-6xl md:text-7xl mb-6">You belong<br><span class="text-white italic">here.</span></h2>
+                </div>
+                <div class="flex flex-col justify-end items-start md:items-end">
+                    <p class="text-brand-accent mb-6 max-w-sm md:text-right">Sign up for our weekly newsletter to stay updated on events, news, and inspiration.</p>
+                    <form class="flex w-full max-w-sm border-b border-white/20 pb-2">
+                        <input type="email" placeholder="Email Address" class="bg-transparent w-full outline-none placeholder-white/30 text-white">
+                        <button type="button" class="text-sm font-bold uppercase tracking-widest text-brand-red hover:text-white transition-colors">Send</button>
+                    </form>
+                </div>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 border-t border-white/10 pt-12">
+                <div>
+                    <h4 class="font-bold mb-4 text-white">Visit</h4>
+                    <p class="text-white/60 text-sm leading-relaxed">
+                        4575 Stonegate Industrial Blvd,<br>Stone Mountain, GA 30083<br>Sundays @ 10AM
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4 text-white">Connect</h4>
+                    <ul class="text-white/60 text-sm space-y-2">
+                        <li><a href="#" class="hover:text-brand-red transition-colors">Instagram</a></li>
+                        <li><a href="#" class="hover:text-brand-red transition-colors">Facebook</a></li>
+                        <li><a href="#" class="hover:text-brand-red transition-colors">YouTube</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4 text-white">Contact</h4>
+                    <p class="text-white/60 text-sm leading-relaxed">hello@atlabo.church<br>(555) 123-4567</p>
+                </div>
+                <div class="col-span-2 md:col-span-1 flex justify-start md:justify-end items-end">
+                    <p class="text-white/20 text-xs">© 2026 ATLABO Church.</p>
+                </div>
+            </div>
+            
+            <!-- Footer Watermark -->
+            <div class="mt-20 pt-10 border-t border-white/5 flex justify-center items-center gap-0 select-none pointer-events-none">
+                 <span class="text-[12vw] leading-none font-serif font-bold text-white/5 tracking-tighter -mr-[1.8vw]">ATL</span>
+                 
+                 <!-- Cross Styled as Text -->
+                 <div class="w-[15vw] h-[20vw] flex items-center justify-center opacity-5">
+                    <!-- 
+                        CSS Filter Explanation:
+                        grayscale(100%): Removes original color
+                        contrast(1.5) & brightness(200%): Pushes the grey cross to white
+                        mix-blend-screen: Removes the black background
+                    -->
+                    <img src="cross.png" class="w-full h-full object-contain scale-140 mix-blend-screen grayscale contrast-150 brightness-200" alt="Cross">
+                 </div>
+                 
+                 <span class="text-[12vw] leading-none font-serif font-bold text-white/5 tracking-tighter -ml-[1.8vw]">ABO</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+        gsap.registerPlugin(ScrollTrigger);
+
+        // --- Navbar Color Logic ---
+        const nav = document.getElementById("navbar");
+        const menuBtn = document.getElementById("menu-btn");
+        
+        function updateNav() {
+            if (!nav || !menuBtn) return;
+            if (window.scrollY > 50) {
+                nav.classList.add("bg-brand-dark/90", "backdrop-blur-md", "shadow-lg", "py-4");
+                nav.classList.remove("py-6");
+            } else {
+                nav.classList.remove("bg-brand-dark/90", "backdrop-blur-md", "shadow-lg", "py-4");
+                nav.classList.add("py-6");
+            }
+        }
+        window.addEventListener("scroll", updateNav);
+        updateNav();
+
+        // --- Animations ---
+        gsap.utils.toArray('.gsap-fade-up').forEach(element => {
+            gsap.from(element, {
+                scrollTrigger: { trigger: element, start: "top 85%" },
+                y: 40, opacity: 0, duration: 1, ease: "power3.out"
+            });
+        });
+        
+        gsap.from(".gsap-fade-left", {
+             scrollTrigger: { trigger: ".gsap-fade-left", start: "top 85%" },
+             x: 50, opacity: 0, duration: 1, ease: "power3.out", delay: 0.2
+        });
+
+        // --- Giving Widget Logic ---
+        const giveBtns = document.querySelectorAll('.give-btn');
+        giveBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                giveBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            });
+        });
+
+        // --- Menu Logic ---
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        let isMenuOpen = false;
+
+        function openMenu() {
+            if (!mobileMenu) return;
+            isMenuOpen = true;
+            mobileMenu.classList.remove('translate-x-full');
+            gsap.fromTo(mobileLinks, { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, stagger: 0.1, delay: 0.3 });
+        }
+        function closeMenu() {
+            isMenuOpen = false;
+            mobileMenu.classList.add('translate-x-full');
+            updateNav();
+        }
+        if (menuBtn) menuBtn.addEventListener('click', openMenu);
+        if (closeMenuBtn) closeMenuBtn.addEventListener('click', closeMenu);
+        mobileLinks.forEach(link => link.addEventListener('click', closeMenu));
+
+        // --- Custom Cursor ---
+        const cursorDot = document.querySelector('.cursor-dot');
+        const cursorOutline = document.querySelector('.cursor-outline');
+        if (cursorDot && cursorOutline) {
+            window.addEventListener('mousemove', (e) => {
+                cursorDot.style.left = `${e.clientX}px`; cursorDot.style.top = `${e.clientY}px`;
+                gsap.to(cursorOutline, { x: e.clientX, y: e.clientY, duration: 0.15 });
+            });
+            document.querySelectorAll('a, button, input, select').forEach(el => {
+                el.addEventListener('mouseenter', () => gsap.to(cursorOutline, { scale: 1.5, opacity: 0.5 }));
+                el.addEventListener('mouseleave', () => gsap.to(cursorOutline, { scale: 1, opacity: 1 }));
+            });
+        }
+
+    </script>
+</body>
+</html>
