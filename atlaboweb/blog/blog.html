@@ -103,12 +103,13 @@
         </a>
 
         <div class="hidden md:flex gap-8 lg:gap-12 font-sans text-sm tracking-wide font-medium" id="nav-links">
-            <a href="../aboutus.html" class="nav-link hover:text-brand-red transition-colors">OUR HEART</a>
-            <a href="../index.html#gatherings" class="nav-link hover:text-brand-red transition-colors">GATHERINGS</a>
+            <a href="../aboutus.html" class="nav-link hover:text-brand-red transition-colors">ABOUT</a>
+            <a href="../index.html#gatherings" class="nav-link hover:text-brand-red transition-colors">LIVE</a>
             <a href="../index.html#sermons" class="nav-link hover:text-brand-red transition-colors">SERMONS</a>
             <a href="blog.html" class="nav-link active-link border-b border-brand-red text-brand-red">BLOG</a>
             <a href="../gallery/gallery.html" class="nav-link hover:text-brand-red transition-colors">GALLERY</a>
             <a href="../services.html" class="nav-link hover:text-brand-red transition-colors">SERVICES</a>
+            <a href="../donate.html" class="nav-link hover:text-brand-red transition-colors hidden lg:block">DONATE</a>
             <a href="../index.html#contact" class="nav-link hover:text-brand-red transition-colors">VISIT</a>
         </div>
 
@@ -125,11 +126,12 @@
             <i data-lucide="x" class="w-10 h-10 text-brand-dark group-hover:text-brand-red group-hover:rotate-90 transition-all duration-300"></i>
         </button>
         <div class="flex flex-col gap-8 text-center font-serif text-4xl md:text-6xl">
-            <a href="../aboutus.html" class="mobile-link hover:text-brand-red transition-colors">Our Heart</a>
-            <a href="../index.html#gatherings" class="mobile-link hover:text-brand-red transition-colors">Gatherings</a>
+            <a href="../aboutus.html" class="mobile-link hover:text-brand-red transition-colors">About</a>
+            <a href="../index.html#gatherings" class="mobile-link hover:text-brand-red transition-colors">Live</a>
             <a href="../gallery/gallery.html" class="mobile-link hover:text-brand-red transition-colors">Gallery</a>
             <a href="blog.html" class="mobile-link text-brand-red">Blog</a>
             <a href="../services.html" class="mobile-link hover:text-brand-red transition-colors">Services</a>
+            <a href="../donate.html" class="mobile-link hover:text-brand-red transition-colors">Donate</a>
             <a href="../index.html#contact" class="mobile-link hover:text-brand-red transition-colors">Visit</a>
         </div>
     </div>
@@ -137,11 +139,15 @@
     <!-- Header Section -->
     <header class="pt-48 pb-12 px-6 md:px-12 max-w-7xl mx-auto">
         <div class="gsap-fade-up">
-            <p class="text-brand-red uppercase tracking-[0.3em] text-xs mb-6 font-sans font-medium">The Blog</p>
+            <p id="blog-kicker" class="text-brand-red uppercase tracking-[0.3em] text-xs mb-6 font-sans font-medium">The Blog</p>
             <h1 class="font-serif text-6xl md:text-8xl leading-[0.9] text-brand-dark max-w-4xl">
-                Words of <br>
-                <span class="italic text-brand-red">Life.</span>
+                <span id="blog-heading-prefix">Words of</span> <br>
+                <span id="blog-heading-accent" class="italic text-brand-red">Life.</span>
             </h1>
+            <div class="mt-8 inline-flex items-center rounded-full border border-brand-dark/10 bg-white/80 p-1 shadow-sm">
+                <button id="lang-en-btn" data-lang="en" class="px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-colors">English</button>
+                <button id="lang-am-btn" data-lang="am" class="px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-colors">Amharic</button>
+            </div>
         </div>
     </header>
 
@@ -156,7 +162,7 @@
             <div class="absolute bottom-0 left-0 w-full p-8 md:p-16 flex flex-col md:flex-row justify-between items-end gap-6 text-white">
                 <div class="max-w-3xl">
                     <div class="flex items-center gap-3 mb-4">
-                        <span class="bg-brand-red px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide">Featured</span>
+                        <span id="featured-badge" class="bg-brand-red px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide">Featured</span>
                         <span id="featured-date" class="text-white/60 text-sm font-medium tracking-wide uppercase"></span>
                     </div>
                     <h2 id="featured-title" class="font-serif text-4xl md:text-6xl leading-tight mb-4 group-hover:text-brand-cream transition-colors"></h2>
@@ -190,10 +196,10 @@
 
                 <!-- Filter Buttons -->
                 <div id="filter-buttons" class="flex items-center gap-1 overflow-hidden whitespace-nowrap transition-all duration-500">
-                    <button class="filter-btn active px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wide transition-all bg-brand-dark text-white shadow-sm hover:shadow-md" data-filter="all">Latest</button>
-                    <button class="filter-btn px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wide text-brand-dark/60 hover:bg-white hover:text-brand-dark transition-all" data-filter="faith">Faith</button>
-                    <button class="filter-btn px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wide text-brand-dark/60 hover:bg-white hover:text-brand-dark transition-all" data-filter="community">Community</button>
-                    <button class="filter-btn px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wide text-brand-dark/60 hover:bg-white hover:text-brand-dark transition-all" data-filter="culture">Culture</button>
+                    <button id="filter-all-btn" class="filter-btn active px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wide transition-all bg-brand-dark text-white shadow-sm hover:shadow-md" data-filter="all">Latest</button>
+                    <button id="filter-faith-btn" class="filter-btn px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wide text-brand-dark/60 hover:bg-white hover:text-brand-dark transition-all" data-filter="faith">Faith</button>
+                    <button id="filter-community-btn" class="filter-btn px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wide text-brand-dark/60 hover:bg-white hover:text-brand-dark transition-all" data-filter="community">Community</button>
+                    <button id="filter-culture-btn" class="filter-btn px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wide text-brand-dark/60 hover:bg-white hover:text-brand-dark transition-all" data-filter="culture">Culture</button>
                 </div>
             </div>
         </div>
@@ -208,13 +214,13 @@
             <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-dark/5 text-brand-dark/30 mb-4">
                 <i data-lucide="file-x" class="w-8 h-8"></i>
             </div>
-            <h3 class="font-serif text-2xl text-brand-dark mb-2">No stories found</h3>
-            <p class="text-brand-dark/50">Try searching for a different topic.</p>
+            <h3 id="no-results-title" class="font-serif text-2xl text-brand-dark mb-2">No stories found</h3>
+            <p id="no-results-body" class="text-brand-dark/50">Try searching for a different topic.</p>
         </div>
     </section>
 
     <!-- Newsletter Section -->
-    <section class="bg-brand-charcoal text-brand-cream py-24 px-6 md:px-12 relative overflow-hidden">
+    <section class="bg-brand-charcoal text-brand-cream pt-24 pb-36 px-6 md:px-12 relative overflow-hidden -mb-12">
         <div class="absolute top-0 right-0 w-1/2 h-full bg-brand-dark opacity-50 transform skew-x-12 translate-x-20"></div>
         
         <div class="max-w-4xl mx-auto text-center relative z-10">
@@ -236,7 +242,7 @@
     </section>
 
     <!-- Footer -->
-    <footer id="contact" class="bg-brand-dark text-brand-cream pt-24 pb-12 rounded-t-[3rem] mt-[-2rem] relative z-20">
+    <footer id="contact" class="bg-brand-dark text-brand-cream pt-24 pb-12 rounded-t-[3rem] mt-[-3rem] relative z-20">
         <div class="max-w-7xl mx-auto px-6 md:px-12">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mb-20">
                 <div>
@@ -263,6 +269,7 @@
                         <li><a href="#" class="hover:text-brand-red transition-colors">Instagram</a></li>
                         <li><a href="#" class="hover:text-brand-red transition-colors">Facebook</a></li>
                         <li><a href="#" class="hover:text-brand-red transition-colors">YouTube</a></li>
+                        <li><a href="../donate.html" class="hover:text-brand-red transition-colors">Donate</a></li>
                     </ul>
                 </div>
                 <div>
@@ -295,6 +302,7 @@
     </footer>
 
     <script src="posts-data.js"></script>
+    <script src="blog-i18n.js"></script>
     <script>
         lucide.createIcons();
         gsap.registerPlugin(ScrollTrigger, Flip);
@@ -345,27 +353,164 @@
             });
         }
 
+        const BLOG_LANG_STORAGE_KEY = 'atlabo_blog_lang';
         const posts = Array.isArray(window.BLOG_POSTS) ? window.BLOG_POSTS : [];
+        const postTranslations = window.BLOG_TRANSLATIONS || {};
         const articleGrid = document.getElementById('article-grid');
         const featuredLink = document.getElementById('featured-link');
         const featuredImage = document.getElementById('featured-image');
+        const featuredBadge = document.getElementById('featured-badge');
         const featuredDate = document.getElementById('featured-date');
         const featuredTitle = document.getElementById('featured-title');
         const featuredExcerpt = document.getElementById('featured-excerpt');
+        const blogKicker = document.getElementById('blog-kicker');
+        const blogHeadingPrefix = document.getElementById('blog-heading-prefix');
+        const blogHeadingAccent = document.getElementById('blog-heading-accent');
+        const noResultsTitle = document.getElementById('no-results-title');
+        const noResultsBody = document.getElementById('no-results-body');
+        const langButtons = Array.from(document.querySelectorAll('[data-lang]'));
+        const searchInput = document.getElementById('blog-search-input');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const noResults = document.getElementById('no-results');
+        const filterAllBtn = document.getElementById('filter-all-btn');
+        const filterFaithBtn = document.getElementById('filter-faith-btn');
+        const filterCommunityBtn = document.getElementById('filter-community-btn');
+        const filterCultureBtn = document.getElementById('filter-culture-btn');
+
+        const UI_TEXT = {
+            en: {
+                pageTitle: 'The Blog | MH AGMK EOTC',
+                kicker: 'The Blog',
+                headingPrefix: 'Words of',
+                headingAccent: 'Life.',
+                featured: 'Featured',
+                searchPlaceholder: 'Search topics...',
+                filterAll: 'Latest',
+                filterFaith: 'Faith',
+                filterCommunity: 'Community',
+                filterCulture: 'Culture',
+                readArticle: 'Read Article',
+                noResultsTitle: 'No stories found',
+                noResultsBody: 'Try searching for a different topic.'
+            },
+            am: {
+                pageTitle: 'ብሎግ | MH AGMK EOTC',
+                kicker: 'ብሎግ',
+                headingPrefix: 'የሕይወት',
+                headingAccent: 'ቃላት',
+                featured: 'ተለይቶ የቀረበ',
+                searchPlaceholder: 'ርዕሶችን ፈልግ...',
+                filterAll: 'አዲስ',
+                filterFaith: 'እምነት',
+                filterCommunity: 'ማህበረሰብ',
+                filterCulture: 'ባህል',
+                readArticle: 'ሙሉ ጽሁፉን አንብብ',
+                noResultsTitle: 'ምንም ጽሁፍ አልተገኘም',
+                noResultsBody: 'ሌላ ቃል በመጠቀም እንደገና ይፈልጉ።'
+            }
+        };
+
+        const CATEGORY_LABELS = {
+            faith: { en: 'Faith', am: 'እምነት' },
+            community: { en: 'Community', am: 'ማህበረሰብ' },
+            culture: { en: 'Culture', am: 'ባህል' }
+        };
+
+        function getInitialLanguage() {
+            const params = new URLSearchParams(window.location.search);
+            const paramLang = params.get('lang');
+            if (paramLang === 'en' || paramLang === 'am') {
+                localStorage.setItem(BLOG_LANG_STORAGE_KEY, paramLang);
+                return paramLang;
+            }
+            const storedLang = localStorage.getItem(BLOG_LANG_STORAGE_KEY);
+            return storedLang === 'am' ? 'am' : 'en';
+        }
+
+        let currentLanguage = getInitialLanguage();
+        let currentFilter = 'all';
+        let currentSearch = '';
+
+        function languageText(key) {
+            return UI_TEXT[currentLanguage][key] || UI_TEXT.en[key] || '';
+        }
+
+        function getCategoryLabel(category) {
+            const labels = CATEGORY_LABELS[category];
+            if (!labels) return category;
+            return labels[currentLanguage] || labels.en;
+        }
+
+        function normalizeAuthor(meta) {
+            if (!meta) return 'Church Team';
+            const m = meta.match(/by\s+(.+)$/i);
+            if (!m) return 'Church Team';
+            const author = m[1].trim();
+            if (!author || /enter author/i.test(author) || /author name/i.test(author)) return 'Church Team';
+            return author;
+        }
+
+        function getLocalizedPost(post) {
+            const translation = postTranslations[post.id] || {};
+            if (currentLanguage === 'en') {
+                return {
+                    title: translation.title_en || post.title,
+                    excerpt: translation.excerpt_en || post.excerpt,
+                    date: translation.date_en || post.date,
+                    readTime: translation.readTime_en || post.readTime,
+                    author: translation.author_en || 'Church Team',
+                    content: Array.isArray(translation.content_en) && translation.content_en.length ? translation.content_en : post.content
+                };
+            }
+            return {
+                title: post.title,
+                excerpt: post.excerpt,
+                date: post.date,
+                readTime: post.readTime,
+                author: normalizeAuthor(post.meta),
+                content: post.content
+            };
+        }
+
+        function applyStaticText() {
+            document.title = languageText('pageTitle');
+            if (blogKicker) blogKicker.textContent = languageText('kicker');
+            if (blogHeadingPrefix) blogHeadingPrefix.textContent = languageText('headingPrefix');
+            if (blogHeadingAccent) blogHeadingAccent.textContent = languageText('headingAccent');
+            if (featuredBadge) featuredBadge.textContent = languageText('featured');
+            if (searchInput) searchInput.placeholder = languageText('searchPlaceholder');
+            if (filterAllBtn) filterAllBtn.textContent = languageText('filterAll');
+            if (filterFaithBtn) filterFaithBtn.textContent = languageText('filterFaith');
+            if (filterCommunityBtn) filterCommunityBtn.textContent = languageText('filterCommunity');
+            if (filterCultureBtn) filterCultureBtn.textContent = languageText('filterCulture');
+            if (noResultsTitle) noResultsTitle.textContent = languageText('noResultsTitle');
+            if (noResultsBody) noResultsBody.textContent = languageText('noResultsBody');
+        }
+
+        function updateLanguageButtons() {
+            langButtons.forEach((btn) => {
+                const isActive = btn.dataset.lang === currentLanguage;
+                btn.classList.toggle('bg-brand-dark', isActive);
+                btn.classList.toggle('text-white', isActive);
+                btn.classList.toggle('text-brand-dark/60', !isActive);
+                btn.classList.toggle('hover:text-brand-dark', !isActive);
+            });
+        }
 
         function createArticleCard(post) {
-            const href = `blogpagetemp.html?post=${encodeURIComponent(post.id)}`;
+            const localized = getLocalizedPost(post);
+            const href = `blogpagetemp.html?post=${encodeURIComponent(post.id)}&lang=${encodeURIComponent(currentLanguage)}`;
             return `
-                <a href="${href}" class="article-card group cursor-pointer block" data-category="${post.category}" data-title="${post.title}">
+                <a href="${href}" class="article-card group cursor-pointer block" data-category="${post.category}" data-title="${localized.title}">
                     <div class="overflow-hidden rounded-2xl mb-6 aspect-[4/3] relative">
-                        <img src="${post.image}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="${post.title}">
-                        <div class="absolute top-4 left-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide text-brand-dark">${post.category}</div>
+                        <img src="${post.image}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="${localized.title}">
+                        <div class="absolute top-4 left-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide text-brand-dark">${getCategoryLabel(post.category)}</div>
                     </div>
                     <div class="pr-4">
-                        <span class="text-brand-red text-xs font-bold uppercase tracking-widest mb-2 block">${post.date}</span>
-                        <h3 class="font-serif text-3xl mb-3 group-hover:text-brand-red transition-colors leading-tight">${post.title}</h3>
-                        <p class="text-brand-dark/60 text-base leading-relaxed mb-4 line-clamp-3">${post.excerpt}</p>
-                        <span class="inline-flex items-center text-xs font-bold uppercase tracking-widest border-b border-brand-dark/20 pb-1 group-hover:border-brand-red group-hover:text-brand-red transition-all">Read Article <i data-lucide="arrow-up-right" class="w-3 h-3 ml-1"></i></span>
+                        <span class="text-brand-red text-xs font-bold uppercase tracking-widest mb-2 block">${localized.date}</span>
+                        <h3 class="font-serif text-3xl mb-3 group-hover:text-brand-red transition-colors leading-tight">${localized.title}</h3>
+                        <p class="text-brand-dark/60 text-base leading-relaxed mb-4 line-clamp-3">${localized.excerpt}</p>
+                        <span class="inline-flex items-center text-xs font-bold uppercase tracking-widest border-b border-brand-dark/20 pb-1 group-hover:border-brand-red group-hover:text-brand-red transition-all">${languageText('readArticle')} <i data-lucide="arrow-up-right" class="w-3 h-3 ml-1"></i></span>
                     </div>
                 </a>
             `;
@@ -374,12 +519,13 @@
         function renderFeaturedPost() {
             if (!posts.length || !featuredLink) return;
             const featured = posts[0];
-            featuredLink.href = `blogpagetemp.html?post=${encodeURIComponent(featured.id)}`;
+            const localized = getLocalizedPost(featured);
+            featuredLink.href = `blogpagetemp.html?post=${encodeURIComponent(featured.id)}&lang=${encodeURIComponent(currentLanguage)}`;
             featuredImage.src = featured.image;
-            featuredImage.alt = featured.title;
-            featuredDate.textContent = featured.date;
-            featuredTitle.textContent = featured.title;
-            featuredExcerpt.textContent = featured.excerpt;
+            featuredImage.alt = localized.title;
+            featuredDate.textContent = localized.date;
+            featuredTitle.textContent = localized.title;
+            featuredExcerpt.textContent = localized.excerpt;
         }
 
         function renderArticleGrid() {
@@ -388,15 +534,16 @@
             lucide.createIcons();
         }
 
-        renderFeaturedPost();
-        renderArticleGrid();
-
-        // --- Search & Filter Logic ---
-        const searchInput = document.getElementById('blog-search-input');
-        const filterBtns = document.querySelectorAll('.filter-btn');
-        const noResults = document.getElementById('no-results');
-        let currentFilter = 'all';
-        let currentSearch = '';
+        function setLanguage(lang) {
+            if (lang !== 'en' && lang !== 'am') return;
+            currentLanguage = lang;
+            localStorage.setItem(BLOG_LANG_STORAGE_KEY, lang);
+            updateLanguageButtons();
+            applyStaticText();
+            renderFeaturedPost();
+            renderArticleGrid();
+            updateGrid();
+        }
 
         function updateGrid() {
             const items = Array.from(document.querySelectorAll('.article-card'));
@@ -454,6 +601,14 @@
                 updateGrid();
             });
         }
+
+        langButtons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                setLanguage(btn.dataset.lang);
+            });
+        });
+
+        setLanguage(currentLanguage);
 
         // --- Menu Logic ---
         const closeMenuBtn = document.getElementById('close-menu-btn');

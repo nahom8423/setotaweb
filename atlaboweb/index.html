@@ -155,11 +155,12 @@
 
         <!-- Desktop Quick Jumpers (Restored) -->
         <div class="hidden md:flex gap-8 lg:gap-12 font-sans text-sm tracking-wide font-medium mix-blend-difference" id="nav-links">
-            <a href="#about" class="nav-link">OUR HEART</a>
-            <a href="#gatherings" class="nav-link">GATHERINGS</a>
+            <a href="#about" class="nav-link">ABOUT</a>
+            <a href="#gatherings" class="nav-link">LIVE</a>
             <a href="#sermons" class="nav-link">SERMONS</a>
             <a href="#blog" class="nav-link">BLOG</a>
             <a href="#services" class="nav-link">SERVICES</a>
+            <a href="donate.html" class="nav-link hidden lg:block">DONATE</a>
             <a href="#contact" class="nav-link">VISIT</a>
         </div>
 
@@ -181,11 +182,12 @@
 
         <!-- Menu Content -->
         <div class="flex flex-col gap-8 text-center font-serif text-4xl md:text-6xl">
-            <a href="#about" class="mobile-link hover:text-brand-red transition-colors">Our Heart</a>
-            <a href="#gatherings" class="mobile-link hover:text-brand-red transition-colors">Gatherings</a>
+            <a href="#about" class="mobile-link hover:text-brand-red transition-colors">About</a>
+            <a href="#gatherings" class="mobile-link hover:text-brand-red transition-colors">Live</a>
             <a href="#sermons" class="mobile-link hover:text-brand-red transition-colors">Sermons</a>
              <a href="#blog" class="mobile-link hover:text-brand-red transition-colors">Blog</a>
              <a href="#services" class="mobile-link hover:text-brand-red transition-colors">Services</a>
+            <a href="donate.html" class="mobile-link hover:text-brand-red transition-colors">Donate</a>
             <a href="#contact" class="mobile-link hover:text-brand-red transition-colors">Visit</a>
         </div>
         
@@ -558,54 +560,8 @@
             </div>
 
             <!-- Articles Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-12">
-                
-                <!-- Article 1 -->
-                <article class="blog-card group cursor-pointer">
-                    <div class="overflow-hidden rounded-xl mb-6 aspect-[4/3] border border-white/10">
-                        <img src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?q=80&w=2068&auto=format&fit=crop" alt="Faith Journey" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
-                    </div>
-                    <div class="flex items-center gap-3 text-xs font-bold tracking-widest uppercase mb-3 text-brand-cream/40">
-                        <span class="text-brand-red">Faith</span>
-                        <span>•</span>
-                        <span>Oct 12</span>
-                    </div>
-                    <h3 class="font-serif text-2xl mb-3 text-white group-hover:text-brand-red transition-colors leading-tight">Finding Rest in the Noise</h3>
-                    <p class="text-brand-cream/60 text-sm leading-relaxed mb-4">How to cultivate silence and purpose in a city that never stops moving.</p>
-                    <span class="text-xs font-bold underline decoration-brand-cream/20 underline-offset-4 group-hover:decoration-brand-red transition-all text-brand-cream">Read Story</span>
-                </article>
-
-                <!-- Article 2 -->
-                <article class="blog-card group cursor-pointer">
-                    <div class="overflow-hidden rounded-xl mb-6 aspect-[4/3] border border-white/10">
-                        <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?q=80&w=2070&auto=format&fit=crop" alt="Community gathering" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
-                    </div>
-                    <div class="flex items-center gap-3 text-xs font-bold tracking-widest uppercase mb-3 text-brand-cream/40">
-                        <span class="text-brand-red">Community</span>
-                        <span>•</span>
-                        <span>Sep 28</span>
-                    </div>
-                    <h3 class="font-serif text-2xl mb-3 text-white group-hover:text-brand-red transition-colors leading-tight">Why We Gather</h3>
-                    <p class="text-brand-cream/60 text-sm leading-relaxed mb-4">Rediscovering the ancient practice of hospitality in the modern age.</p>
-                    <span class="text-xs font-bold underline decoration-brand-cream/20 underline-offset-4 group-hover:decoration-brand-red transition-all text-brand-cream">Read Story</span>
-                </article>
-
-                <!-- Article 3 -->
-                <article class="blog-card group cursor-pointer">
-                    <div class="overflow-hidden rounded-xl mb-6 aspect-[4/3] border border-white/10">
-                        <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?q=80&w=2074&auto=format&fit=crop" alt="Nature" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
-                    </div>
-                    <div class="flex items-center gap-3 text-xs font-bold tracking-widest uppercase mb-3 text-brand-cream/40">
-                        <span class="text-brand-red">Culture</span>
-                        <span>•</span>
-                        <span>Sep 15</span>
-                    </div>
-                    <h3 class="font-serif text-2xl mb-3 text-white group-hover:text-brand-red transition-colors leading-tight">A Letter to Atlanta</h3>
-                    <p class="text-brand-cream/60 text-sm leading-relaxed mb-4">Our vision for loving, serving, and praying for the city we call home.</p>
-                    <span class="text-xs font-bold underline decoration-brand-cream/20 underline-offset-4 group-hover:decoration-brand-red transition-all text-brand-cream">Read Story</span>
-                </article>
-
-            </div>
+            <div id="home-blog-grid" class="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-12"></div>
+            <div id="home-blog-empty" class="hidden text-center text-brand-cream/60 py-6">No blog posts available yet.</div>
             
             <!-- Mobile View All Link -->
             <div class="mt-12 flex md:hidden justify-center">
@@ -704,6 +660,7 @@
                         <li><a href="#" class="hover:text-brand-red transition-colors">Instagram</a></li>
                         <li><a href="#" class="hover:text-brand-red transition-colors">Facebook</a></li>
                         <li><a href="#" class="hover:text-brand-red transition-colors">YouTube</a></li>
+                        <li><a href="donate.html" class="hover:text-brand-red transition-colors">Donate</a></li>
                     </ul>
                 </div>
                 <div>
@@ -729,12 +686,87 @@
         </div>
     </footer>
 
+    <script src="blog/posts-data.js"></script>
+    <script src="blog/blog-i18n.js"></script>
     <script>
         // Initialize Icons
         lucide.createIcons();
 
         // Register GSAP Plugin
         gsap.registerPlugin(ScrollTrigger);
+
+        // Home Blog Preview (real data, not template cards)
+        const homeBlogGrid = document.getElementById('home-blog-grid');
+        const homeBlogEmpty = document.getElementById('home-blog-empty');
+        const homePosts = Array.isArray(window.BLOG_POSTS) ? window.BLOG_POSTS : [];
+        const homeTranslations = window.BLOG_TRANSLATIONS || {};
+        const homeLanguage = 'en';
+
+        const homeCategoryLabels = {
+            faith: { en: 'Faith', am: 'እምነት' },
+            community: { en: 'Community', am: 'ማህበረሰብ' },
+            culture: { en: 'Culture', am: 'ባህል' }
+        };
+
+        function getHomeCategoryLabel(category) {
+            const labels = homeCategoryLabels[category];
+            if (!labels) return category;
+            return labels[homeLanguage] || labels.en;
+        }
+
+        function getHomeLocalizedPost(post) {
+            const tr = homeTranslations[post.id] || {};
+            if (homeLanguage === 'en') {
+                return {
+                    title: tr.title_en || post.title,
+                    excerpt: tr.excerpt_en || post.excerpt,
+                    date: tr.date_en || post.date
+                };
+            }
+            return {
+                title: post.title,
+                excerpt: post.excerpt,
+                date: post.date
+            };
+        }
+
+        function renderHomeBlogCards() {
+            if (!homeBlogGrid) return;
+            if (!homePosts.length) {
+                homeBlogGrid.innerHTML = '';
+                if (homeBlogEmpty) homeBlogEmpty.classList.remove('hidden');
+                return;
+            }
+
+            if (homeBlogEmpty) homeBlogEmpty.classList.add('hidden');
+            const cards = homePosts.slice(0, 3).map((post) => {
+                const localized = getHomeLocalizedPost(post);
+                const category = getHomeCategoryLabel(post.category);
+                const imageSrc = `blog/${post.image}`;
+                const href = `blog/blogpagetemp.html?post=${encodeURIComponent(post.id)}&lang=${encodeURIComponent(homeLanguage)}`;
+                const readLabel = homeLanguage === 'am' ? 'ተጨማሪ ያንብቡ' : 'Read Story';
+
+                return `
+                    <a href="${href}" class="blog-card group cursor-pointer block">
+                        <div class="overflow-hidden rounded-xl mb-6 aspect-[4/3] border border-white/10">
+                            <img src="${imageSrc}" alt="${localized.title}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        </div>
+                        <div class="flex items-center gap-3 text-xs font-bold tracking-widest uppercase mb-3 text-brand-cream/40">
+                            <span class="text-brand-red">${category}</span>
+                            <span>•</span>
+                            <span>${localized.date}</span>
+                        </div>
+                        <h3 class="font-serif text-2xl mb-3 text-white group-hover:text-brand-red transition-colors leading-tight">${localized.title}</h3>
+                        <p class="text-brand-cream/60 text-sm leading-relaxed mb-4">${localized.excerpt}</p>
+                        <span class="text-xs font-bold underline decoration-brand-cream/20 underline-offset-4 group-hover:decoration-brand-red transition-all text-brand-cream">${readLabel}</span>
+                    </a>
+                `;
+            });
+
+            homeBlogGrid.innerHTML = cards.join('');
+        }
+
+        renderHomeBlogCards();
 
         // --- Animations ---
 
