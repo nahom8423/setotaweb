@@ -174,7 +174,7 @@
     </nav>
 
     <!-- Mobile/Full Menu Overlay -->
-        <div id="mobile-menu" class="fixed inset-0 bg-brand-cream z-[60] transform translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] overflow-y-auto lg:overflow-y-hidden flex flex-col">
+        <div id="mobile-menu" class="fixed inset-0 bg-brand-cream z-[60] transform translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] overflow-y-auto lg:overflow-y-hidden flex flex-col  invisible">
         <div class="flex justify-between items-center p-6 md:p-12 sticky top-0 bg-brand-cream/95 backdrop-blur-sm z-10">
             <a href="index.html" class="text-2xl font-serif font-bold tracking-tighter text-brand-dark">ATLABO.</a>
             <button id="close-menu-btn" class="p-2 group cursor-pointer">
@@ -928,11 +928,49 @@
             });
         }
 
+        function shuffleArray(list) {
+            const arr = [...list];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function getHeroSelectionOrder(paths) {
+            const unique = [...new Set(paths)].filter(Boolean);
+            if (unique.length <= 1) return unique;
+
+            const signature = [...unique].sort().join('|');
+            let queue = [];
+
+            try {
+                const raw = localStorage.getItem('atlabo_hero_queue_v1');
+                const saved = raw ? JSON.parse(raw) : null;
+                if (saved && saved.signature === signature && Array.isArray(saved.queue)) {
+                    const savedSet = new Set(saved.queue);
+                    const missing = unique.filter((p) => !savedSet.has(p));
+                    queue = [...saved.queue.filter((p) => unique.includes(p)), ...shuffleArray(missing)];
+                }
+            } catch (_) {}
+
+            if (!queue.length) {
+                queue = shuffleArray(unique);
+            }
+
+            const next = queue.shift();
+
+            try {
+                localStorage.setItem('atlabo_hero_queue_v1', JSON.stringify({ signature, queue }));
+            } catch (_) {}
+
+            return [next, ...queue, ...unique.filter((p) => p !== next && !queue.includes(p))];
+        }
+
         async function pickWorkingHeroImage(paths) {
-            const pool = [...paths];
+            const pool = getHeroSelectionOrder(paths);
             while (pool.length) {
-                const index = Math.floor(Math.random() * pool.length);
-                const [candidate] = pool.splice(index, 1);
+                const candidate = pool.shift();
                 const ok = await preloadImage(candidate);
                 if (ok) return candidate;
             }
@@ -1092,17 +1130,19 @@
         });
 
         // 8. Gallery Horizontal Scroll Animation
-        gsap.from(".gallery-card", {
-            scrollTrigger: {
-                trigger: "#gallery",
-                start: "top 70%"
-            },
-            x: 100,
-            opacity: 0,
-            duration: 1,
-            stagger: 0.1,
-            ease: "power2.out"
-        });
+        if (window.innerWidth >= 768) {
+            gsap.from(".gallery-card", {
+                scrollTrigger: {
+                    trigger: "#gallery",
+                    start: "top 70%"
+                },
+                x: 100,
+                opacity: 0,
+                duration: 1,
+                stagger: 0.1,
+                ease: "power2.out"
+            });
+        }
 
         // 9. Blog Stagger Animation
         gsap.from(".blog-card", {
@@ -1169,11 +1209,13 @@
         const mobileMenu = document.getElementById('mobile-menu');
         const mobileLinks = document.querySelectorAll('.mobile-link');
         let isMenuOpen = false;
+        requestAnimationFrame(() => mobileMenu?.classList.remove('invisible'));
 
         // Function to Open Menu
         function openMenu() {
             if (!mobileMenu) return;
             isMenuOpen = true;
+            mobileMenu.classList.remove('invisible');
             mobileMenu.classList.remove('translate-x-full');
             document.body.classList.add('overflow-hidden');
             document.documentElement.classList.add('overflow-hidden');

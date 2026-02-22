@@ -137,7 +137,7 @@
     </nav>
 
     <!-- Full Menu Overlay -->
-    <div id="mobile-menu" class="fixed inset-0 bg-brand-cream z-[60] transform translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] flex flex-col justify-center items-center text-brand-dark">
+    <div id="mobile-menu" class="fixed inset-0 bg-brand-cream z-[60] transform translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] flex flex-col justify-center items-center text-brand-dark invisible">
         <button id="close-menu-btn" class="absolute top-6 right-6 md:top-8 md:right-12 p-2 group cursor-pointer">
             <i data-lucide="x" class="w-10 h-10 text-brand-dark group-hover:text-brand-red group-hover:rotate-90 transition-all duration-300"></i>
         </button>
@@ -489,11 +489,13 @@
         const mobileMenu = document.getElementById('mobile-menu');
         const mobileLinks = document.querySelectorAll('.mobile-link');
         let isMenuOpen = false;
+        requestAnimationFrame(() => mobileMenu?.classList.remove('invisible'));
 
         function openMenu() {
             if (!mobileMenu) return;
             isMenuOpen = true;
-            mobileMenu.classList.remove('translate-x-full');
+mobileMenu.classList.remove('invisible');
+mobileMenu.classList.remove('translate-x-full');
             gsap.fromTo(mobileLinks, { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, stagger: 0.1, delay: 0.3 });
         }
         function closeMenu() {

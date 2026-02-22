@@ -121,7 +121,7 @@
     </nav>
 
     <!-- Full Menu Overlay -->
-        <div id="mobile-menu" class="fixed inset-0 bg-brand-cream z-[60] transform translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] overflow-y-auto lg:overflow-y-hidden flex flex-col">
+        <div id="mobile-menu" class="fixed inset-0 bg-brand-cream z-[60] transform translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] overflow-y-auto lg:overflow-y-hidden flex flex-col invisible">
         <div class="flex justify-between items-center p-6 md:p-12 sticky top-0 bg-brand-cream/95 backdrop-blur-sm z-10">
             <a href="../index.html" class="text-2xl font-serif font-bold tracking-tighter text-brand-dark">ATLABO.</a>
             <button id="close-menu-btn" class="p-2 group cursor-pointer">
@@ -673,11 +673,13 @@
         const mobileMenu = document.getElementById('mobile-menu');
         const mobileLinks = document.querySelectorAll('.mobile-link');
         let isMenuOpen = false;
+        requestAnimationFrame(() => mobileMenu?.classList.remove('invisible'));
 
         function openMenu() {
             if (!mobileMenu) return;
             isMenuOpen = true;
-            mobileMenu.classList.remove('translate-x-full');
+mobileMenu.classList.remove('invisible');
+mobileMenu.classList.remove('translate-x-full');
             document.body.classList.add('overflow-hidden');
             document.documentElement.classList.add('overflow-hidden');
 
