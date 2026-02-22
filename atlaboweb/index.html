@@ -997,6 +997,14 @@
             if (!randomImage) return;
             heroBg.src = randomImage;
 
+            // Some images need a different crop on small screens.
+            const isMobile = window.matchMedia && window.matchMedia('(max-width: 767px)').matches;
+            if (isMobile && /\/1DBF801D-7ADE-482D-B7ED-518D2D749929\.jpeg$/i.test(randomImage)) {
+                heroBg.style.objectPosition = '30% center';
+            } else {
+                heroBg.style.objectPosition = '';
+            }
+
             // One-time cinematic zoom out on load
             gsap.fromTo(
                 heroBg,
@@ -1022,13 +1030,12 @@
 
         function updateThemeColor() {
             if (!themeColorMeta || !themeSections.length) return;
-            const probeY = window.scrollY + Math.max(80, Math.min(window.innerHeight * 0.2, 180));
+            const probeY = Math.max(64, Math.min(window.innerHeight * 0.14, 140));
             let activeColor = themeSections[0].color;
 
             for (const section of themeSections) {
-                const top = section.el.offsetTop;
-                const bottom = top + section.el.offsetHeight;
-                if (probeY >= top && probeY < bottom) {
+                const rect = section.el.getBoundingClientRect();
+                if (rect.top <= probeY && rect.bottom > probeY) {
                     activeColor = section.color;
                     break;
                 }
@@ -1041,6 +1048,11 @@
 
         window.addEventListener('scroll', updateThemeColor, { passive: true });
         window.addEventListener('resize', updateThemeColor);
+        window.addEventListener('orientationchange', updateThemeColor);
+        if (window.visualViewport) {
+            window.visualViewport.addEventListener('resize', updateThemeColor);
+            window.visualViewport.addEventListener('scroll', updateThemeColor);
+        }
         updateThemeColor();
 
         // --- Animations ---
