@@ -3,6 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* Prevent first-paint menu flash before Tailwind loads */
+        #mobile-menu[data-preload="1"] {
+            visibility: hidden;
+            transform: translateX(100%);
+            transition: none !important;
+            pointer-events: none;
+        }
+    </style>
     <title>The Open Door | MH AGMK EOTC</title>
     
     <!-- Fonts -->
@@ -137,7 +146,7 @@
     </nav>
 
     <!-- Full Menu Overlay -->
-    <div id="mobile-menu" class="fixed inset-0 bg-brand-cream z-[60] transform translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] flex flex-col justify-center items-center text-brand-dark invisible">
+    <div id="mobile-menu" data-preload="1" class="fixed inset-0 bg-brand-cream z-[60] transform translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] flex flex-col justify-center items-center text-brand-dark invisible">
         <button id="close-menu-btn" class="absolute top-6 right-6 md:top-8 md:right-12 p-2 group cursor-pointer">
             <i data-lucide="x" class="w-10 h-10 text-brand-dark group-hover:text-brand-red group-hover:rotate-90 transition-all duration-300"></i>
         </button>
@@ -494,6 +503,10 @@
         function openMenu() {
             if (!mobileMenu) return;
             isMenuOpen = true;
+            mobileMenu.removeAttribute("data-preload");
+            mobileMenu.style.pointerEvents = "auto";
+            mobileMenu.removeAttribute("data-preload");
+            mobileMenu.style.pointerEvents = "auto";
 mobileMenu.classList.remove('invisible');
 mobileMenu.classList.remove('translate-x-full');
             gsap.fromTo(mobileLinks, { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, stagger: 0.1, delay: 0.3 });
