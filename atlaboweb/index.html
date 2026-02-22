@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1a1a1a">
     <title>ATLABO | Faith & Community</title>
     
     <!-- Fonts -->
@@ -917,12 +918,34 @@
             return [...found];
         }
 
+        function preloadImage(src) {
+            return new Promise((resolve) => {
+                if (!src) return resolve(false);
+                const img = new Image();
+                img.onload = () => resolve(true);
+                img.onerror = () => resolve(false);
+                img.src = src;
+            });
+        }
+
+        async function pickWorkingHeroImage(paths) {
+            const pool = [...paths];
+            while (pool.length) {
+                const index = Math.floor(Math.random() * pool.length);
+                const [candidate] = pool.splice(index, 1);
+                const ok = await preloadImage(candidate);
+                if (ok) return candidate;
+            }
+            return "";
+        }
+
         async function initHeroBackground() {
             if (!heroBg) return;
             const heroImages = await resolveHeroImages();
             if (!heroImages.length) return;
 
-            const randomImage = heroImages[Math.floor(Math.random() * heroImages.length)];
+            const randomImage = await pickWorkingHeroImage(heroImages);
+            if (!randomImage) return;
             heroBg.src = randomImage;
 
             // One-time cinematic zoom out on load
@@ -934,6 +957,42 @@
         }
 
         initHeroBackground();
+
+        // Keep the browser UI bars in sync with dark/light sections on mobile.
+        const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+        const themeSections = [
+            { selector: 'header', color: '#1a1a1a' },
+            { selector: '#about', color: '#f4f2ee' },
+            { selector: '#gatherings', color: '#f4f2ee' },
+            { selector: '#gallery', color: '#1a1a1a' },
+            { selector: '#sermons', color: '#f4f2ee' },
+            { selector: '#blog', color: '#1a1a1a' },
+            { selector: '#services', color: '#f4f2ee' },
+            { selector: 'footer', color: '#1a1a1a' }
+        ].map((item) => ({ ...item, el: document.querySelector(item.selector) })).filter((item) => item.el);
+
+        function updateThemeColor() {
+            if (!themeColorMeta || !themeSections.length) return;
+            const probeY = window.scrollY + Math.max(80, Math.min(window.innerHeight * 0.2, 180));
+            let activeColor = themeSections[0].color;
+
+            for (const section of themeSections) {
+                const top = section.el.offsetTop;
+                const bottom = top + section.el.offsetHeight;
+                if (probeY >= top && probeY < bottom) {
+                    activeColor = section.color;
+                    break;
+                }
+            }
+
+            if (themeColorMeta.content !== activeColor) {
+                themeColorMeta.content = activeColor;
+            }
+        }
+
+        window.addEventListener('scroll', updateThemeColor, { passive: true });
+        window.addEventListener('resize', updateThemeColor);
+        updateThemeColor();
 
         // --- Animations ---
 

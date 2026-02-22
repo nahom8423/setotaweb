@@ -248,24 +248,24 @@
         <div class="absolute inset-0 w-[120%] h-[120%] -left-[10%] -top-[10%] opacity-20 pointer-events-none select-none">
             <div class="grid grid-cols-3 md:grid-cols-4 gap-4 transform -rotate-6 scale-110">
                 <div class="space-y-4 pt-12">
-                    <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?q=80&w=2070&auto=format&fit=crop" class="w-full rounded-lg shadow-lg">
-                    <img src="https://images.unsplash.com/photo-1544427920-c49ccfb85579?q=80&w=2200&auto=format&fit=crop" class="w-full rounded-lg shadow-lg">
-                    <img src="https://images.unsplash.com/photo-1529070538774-1843cb3265df?q=80&w=2070&auto=format&fit=crop" class="w-full rounded-lg shadow-lg">
+                    <img data-collage-slot src="churchgubaye-3125-photo-download-1of1/Highlights/06FFCA09-C084-4CC7-A6FE-6B97E0CE80A6.jpeg" class="w-full rounded-lg shadow-lg object-cover">
+                    <img data-collage-slot src="aboametubeal-31625-photo-download-1of1/Highlights/0063C5C7-82E2-4D0A-9B32-0C1F93AF8F2A.jpeg" class="w-full rounded-lg shadow-lg object-cover">
+                    <img data-collage-slot src="hosanna25mhagmk-photo-download-1of1/Highlights/0135C2E3-131F-4118-B971-D49851EF227A.jpeg" class="w-full rounded-lg shadow-lg object-cover">
                 </div>
                 <div class="space-y-4">
-                    <img src="https://images.unsplash.com/photo-1438232992991-995b7058bbb3?q=80&w=2073&auto=format&fit=crop" class="w-full rounded-lg shadow-lg">
-                    <img src="https://images.unsplash.com/photo-1510590337019-5ef8d3d32116?q=80&w=2070&auto=format&fit=crop" class="w-full rounded-lg shadow-lg">
-                    <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?q=80&w=2070&auto=format&fit=crop" class="w-full rounded-lg shadow-lg">
+                    <img data-collage-slot src="ገና ‘26/1-_DSC0011.jpg" class="w-full rounded-lg shadow-lg object-cover">
+                    <img data-collage-slot src="abochuchbeal-photo-download-1of1/Highlights/0068C056-1307-4A02-9B42-D35C9CE5A9CA.jpeg" class="w-full rounded-lg shadow-lg object-cover">
+                    <img data-collage-slot src="mhagmk-photo-download-1of1/Highlights/02AA45AB-CDF2-4C37-843C-DF44F7F17D90.jpeg" class="w-full rounded-lg shadow-lg object-cover">
                 </div>
                 <div class="space-y-4 pt-24">
-                    <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?q=80&w=2232&auto=format&fit=crop" class="w-full rounded-lg shadow-lg">
-                    <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?q=80&w=2070&auto=format&fit=crop" class="w-full rounded-lg shadow-lg">
-                    <img src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?q=80&w=2070&auto=format&fit=crop" class="w-full rounded-lg shadow-lg">
+                    <img data-collage-slot src="churchgubaye-3125-photo-download-1of1/Highlights/1DBF801D-7ADE-482D-B7ED-518D2D749929.jpeg" class="w-full rounded-lg shadow-lg object-cover">
+                    <img data-collage-slot src="aboametubeal-31625-photo-download-1of1/Highlights/038FD6E4-CC76-447A-9656-BC2F3FE6A9BB.jpeg" class="w-full rounded-lg shadow-lg object-cover">
+                    <img data-collage-slot src="hosanna25mhagmk-photo-download-1of1/Highlights/0F24440F-196B-4B47-AF33-F952F06FFCE1.jpeg" class="w-full rounded-lg shadow-lg object-cover">
                 </div>
                 <div class="space-y-4 hidden md:block">
-                    <img src="https://images.unsplash.com/photo-1601142634808-38923eb7c560?q=80&w=2070&auto=format&fit=crop" class="w-full rounded-lg shadow-lg">
-                    <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?q=80&w=2074&auto=format&fit=crop" class="w-full rounded-lg shadow-lg">
-                    <img src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?q=80&w=2068&auto=format&fit=crop" class="w-full rounded-lg shadow-lg">
+                    <img data-collage-slot src="abochuchbeal-photo-download-1of1/Highlights/0D3C525B-66DE-44F2-8095-4BD2E2A5590C.jpeg" class="w-full rounded-lg shadow-lg object-cover">
+                    <img data-collage-slot src="mhagmk-photo-download-1of1/Highlights/0E95A26B-6087-44DF-A736-B49E4A12A572.jpeg" class="w-full rounded-lg shadow-lg object-cover">
+                    <img data-collage-slot src="ገና ‘26/102-_DSC0334.jpg" class="w-full rounded-lg shadow-lg object-cover">
                 </div>
             </div>
         </div>
@@ -648,6 +648,56 @@
                 updateGallery();
             });
         }
+
+        // --- Header Collage (Real Gallery Photos, Random on Refresh) ---
+        async function initHeaderCollage() {
+            const collageSlots = [...document.querySelectorAll('[data-collage-slot]')];
+            if (!collageSlots.length) return;
+
+            const sources = [
+                { manifest: 'churchgubaye-3125-photo-download-1of1/Highlights/manifest.json', base: 'churchgubaye-3125-photo-download-1of1/Highlights' },
+                { manifest: 'aboametubeal-31625-photo-download-1of1/Highlights/manifest.json', base: 'aboametubeal-31625-photo-download-1of1/Highlights' },
+                { manifest: 'abochuchbeal-photo-download-1of1/Highlights/manifest.json', base: 'abochuchbeal-photo-download-1of1/Highlights' },
+                { manifest: 'hosanna25mhagmk-photo-download-1of1/Highlights/manifest.json', base: 'hosanna25mhagmk-photo-download-1of1/Highlights' },
+                { manifest: 'mhagmk-photo-download-1of1/Highlights/manifest.json', base: 'mhagmk-photo-download-1of1/Highlights' },
+                { manifest: 'ገና ‘26/manifest.json', base: 'ገና ‘26' }
+            ];
+
+            const pool = [];
+            for (const source of sources) {
+                try {
+                    const res = await fetch(source.manifest, { cache: 'no-store' });
+                    if (!res.ok) continue;
+                    const manifest = await res.json();
+                    const images = Array.isArray(manifest?.images) ? manifest.images : [];
+                    images.forEach((name) => {
+                        if (typeof name !== 'string') return;
+                        if (!/\.(avif|webp|png|jpe?g|gif)$/i.test(name)) return;
+                        pool.push(`${source.base}/${name}`);
+                    });
+                } catch (_) {}
+            }
+
+            if (!pool.length) return;
+
+            const used = new Set();
+            collageSlots.forEach((slot) => {
+                let nextSrc = '';
+                let tries = 0;
+                while (tries < 20 && !nextSrc) {
+                    tries += 1;
+                    const candidate = pool[Math.floor(Math.random() * pool.length)];
+                    if (!candidate || used.has(candidate)) continue;
+                    nextSrc = candidate;
+                }
+                if (nextSrc) {
+                    used.add(nextSrc);
+                    slot.src = nextSrc;
+                }
+            });
+        }
+
+        initHeaderCollage();
 
         // --- Lightbox Logic (Enhanced) ---
         const lightbox = document.getElementById('lightbox');
