@@ -169,17 +169,75 @@
     </nav>
 
     <!-- Full Menu Overlay -->
-    <div id="mobile-menu" class="fixed inset-0 bg-brand-cream z-[60] transform translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] flex flex-col justify-center items-center text-brand-dark">
-        <button id="close-menu-btn" class="absolute top-6 right-6 md:top-8 md:right-12 p-2 group cursor-pointer">
-            <i data-lucide="x" class="w-10 h-10 text-brand-dark group-hover:text-brand-red group-hover:rotate-90 transition-all duration-300"></i>
-        </button>
-        <div class="flex flex-col gap-8 text-center font-serif text-4xl md:text-6xl">
-            <a href="../aboutus.html" class="mobile-link hover:text-brand-red transition-colors">About</a>
-            <a href="../index.html#gatherings" class="mobile-link hover:text-brand-red transition-colors">Live</a>
-            <a href="gallery.html" class="mobile-link text-brand-red">Gallery</a>
-            <a href="../services.html" class="mobile-link hover:text-brand-red transition-colors">Services</a>
-            <a href="../donate.html" class="mobile-link hover:text-brand-red transition-colors">Donate</a>
-            <a href="../index.html#contact" class="mobile-link hover:text-brand-red transition-colors">Visit</a>
+        <div id="mobile-menu" class="fixed inset-0 bg-brand-cream z-[60] transform translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] overflow-y-auto lg:overflow-y-hidden flex flex-col">
+        <div class="flex justify-between items-center p-6 md:p-12 sticky top-0 bg-brand-cream/95 backdrop-blur-sm z-10">
+            <a href="../index.html" class="text-2xl font-serif font-bold tracking-tighter text-brand-dark">ATLABO.</a>
+            <button id="close-menu-btn" class="p-2 group cursor-pointer">
+                <i data-lucide="x" class="w-10 h-10 text-brand-dark group-hover:text-brand-red rotate-0 group-hover:rotate-90 transition-all duration-300"></i>
+            </button>
+        </div>
+
+        <div class="flex-1 px-6 md:px-12 pb-10 md:pb-12 lg:pb-0 max-w-[1600px] w-full mx-auto flex flex-col justify-center lg:justify-start lg:pt-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24">
+                <div class="lg:col-span-5 flex flex-col gap-4 md:gap-6">
+                    <a href="../aboutus.html" class="menu-item-lg mobile-link font-serif text-5xl md:text-6xl xl:text-7xl text-brand-dark hover:text-brand-red transition-colors">About</a>
+                    <a href="../sermons/sermons.html" class="menu-item-lg mobile-link font-serif text-5xl md:text-6xl xl:text-7xl text-brand-dark hover:text-brand-red transition-colors">Sermons</a>
+                    <a href="../blog/blog.html" class="menu-item-lg mobile-link font-serif text-5xl md:text-6xl xl:text-7xl text-brand-dark hover:text-brand-red transition-colors">Blog</a>
+                    <a href="../gallery/gallery.html" class="menu-item-lg mobile-link font-serif text-5xl md:text-6xl xl:text-7xl text-brand-dark hover:text-brand-red transition-colors">Gallery</a>
+                    <a href="../donate.html" class="menu-item-lg mobile-link font-serif text-5xl md:text-6xl xl:text-7xl text-brand-dark hover:text-brand-red transition-colors">Donate</a>
+                    <a href="../contactus.html" class="menu-item-lg mobile-link font-serif text-5xl md:text-6xl xl:text-7xl text-brand-dark hover:text-brand-red transition-colors">Contact</a>
+                </div>
+
+                <div class="lg:col-span-7 pt-4 border-t border-brand-dark/10 lg:border-t-0 lg:pl-12">
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-12">
+                        <div class="space-y-4 menu-col">
+                            <h4 class="font-bold uppercase tracking-widest text-xs text-brand-red mb-2">About</h4>
+                            <a href="../aboutus.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">Our Story</a>
+                            <a href="../aboutus.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">Leadership</a>
+                            <a href="../aboutus.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">Beliefs</a>
+                        </div>
+
+                        <div class="space-y-4 menu-col">
+                            <h4 class="font-bold uppercase tracking-widest text-xs text-brand-red mb-2">Connect</h4>
+                            <a href="../contactus.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">Contact Us</a>
+                            <a href="../services.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">Ministries</a>
+                            <a href="../services.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">Calendar</a>
+                        </div>
+
+                        <div class="space-y-4 menu-col">
+                            <h4 class="font-bold uppercase tracking-widest text-xs text-brand-red mb-2">Resources</h4>
+                            <a href="../sermons/sermons.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">Sermon Archive</a>
+                            <a href="../blog/blog.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">The Blog</a>
+                            <a href="../gallery/gallery.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">Gallery</a>
+                        </div>
+
+                        <div class="col-span-2 md:col-span-3 mt-4 border-t border-brand-dark/10 pt-8 menu-col">
+                             <div class="flex flex-col md:flex-row justify-between gap-8">
+                                 <div>
+                                     <p class="font-bold text-brand-dark mb-1 font-serif text-lg">4575 Stonegate Industrial Blvd</p>
+                                     <p class="text-brand-dark/60 text-sm">Stone Mountain, GA 30083</p>
+                                 </div>
+                                 <div>
+                                     <p class="font-bold text-brand-dark mb-1 font-serif text-lg">Contact</p>
+                                     <p class="text-brand-dark/60 text-sm">hello@atlabo.church</p>
+                                     <p class="text-brand-dark/60 text-sm">(555) 123-4567</p>
+                                 </div>
+                                 <div class="flex gap-4">
+                                     <a href="#" class="w-12 h-12 rounded-full border border-brand-dark/20 flex items-center justify-center text-brand-dark hover:bg-brand-red hover:border-brand-red hover:text-white transition-colors">
+                                         <i data-lucide="instagram" class="w-5 h-5"></i>
+                                     </a>
+                                     <a href="#" class="w-12 h-12 rounded-full border border-brand-dark/20 flex items-center justify-center text-brand-dark hover:bg-brand-red hover:border-brand-red hover:text-white transition-colors">
+                                         <i data-lucide="facebook" class="w-5 h-5"></i>
+                                     </a>
+                                     <a href="#" class="w-12 h-12 rounded-full border border-brand-dark/20 flex items-center justify-center text-brand-dark hover:bg-brand-red hover:border-brand-red hover:text-white transition-colors">
+                                         <i data-lucide="youtube" class="w-5 h-5"></i>
+                                     </a>
+                                 </div>
+                             </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -236,20 +294,28 @@
                     <div class="absolute top-full left-0 w-full mt-4 bg-white rounded-2xl shadow-2xl overflow-hidden hidden peer-focus:block hover:block transition-all duration-300 text-left">
                         <div class="p-2 space-y-1">
                             <p class="px-4 py-2 text-xs font-bold text-gray-400 uppercase tracking-wider">Featured Collections</p>
-                            <a href="#gallery-grid" class="flex items-center justify-between px-4 py-3 hover:bg-brand-cream/50 rounded-xl transition-colors group/item">
-                                <span class="text-brand-dark font-medium">Easter Service 2025</span>
+                            <a href="church-gubaye-3-1-25.html" class="flex items-center justify-between px-4 py-3 hover:bg-brand-cream/50 rounded-xl transition-colors group/item">
+                                <span class="text-brand-dark font-medium">church gubaye - 3.1.25 📝</span>
                                 <i data-lucide="arrow-right" class="w-4 h-4 text-brand-red opacity-0 group-hover/item:opacity-100 transition-opacity"></i>
                             </a>
-                            <a href="#gallery-grid" class="flex items-center justify-between px-4 py-3 hover:bg-brand-cream/50 rounded-xl transition-colors group/item">
-                                <span class="text-brand-dark font-medium">Youth Winter Camp</span>
+                            <a href="abo-ametu-beal-3-16-25.html" class="flex items-center justify-between px-4 py-3 hover:bg-brand-cream/50 rounded-xl transition-colors group/item">
+                                <span class="text-brand-dark font-medium">abo ametu beal - 3.16.25</span>
                                 <i data-lucide="arrow-right" class="w-4 h-4 text-brand-red opacity-0 group-hover/item:opacity-100 transition-opacity"></i>
                             </a>
-                            <a href="#gallery-grid" class="flex items-center justify-between px-4 py-3 hover:bg-brand-cream/50 rounded-xl transition-colors group/item">
-                                <span class="text-brand-dark font-medium">Community Outreach</span>
+                            <a href="abo-chuch-beal.html" class="flex items-center justify-between px-4 py-3 hover:bg-brand-cream/50 rounded-xl transition-colors group/item">
+                                <span class="text-brand-dark font-medium">abo chuch beal</span>
                                 <i data-lucide="arrow-right" class="w-4 h-4 text-brand-red opacity-0 group-hover/item:opacity-100 transition-opacity"></i>
                             </a>
-                            <a href="#gallery-grid" class="flex items-center justify-between px-4 py-3 hover:bg-brand-cream/50 rounded-xl transition-colors group/item">
-                                <span class="text-brand-dark font-medium">Baptism Sunday</span>
+                            <a href="hosanna-2025-mhagmk.html" class="flex items-center justify-between px-4 py-3 hover:bg-brand-cream/50 rounded-xl transition-colors group/item">
+                                <span class="text-brand-dark font-medium">hosanna 2025 - mhagmk</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4 text-brand-red opacity-0 group-hover/item:opacity-100 transition-opacity"></i>
+                            </a>
+                            <a href="mhagmk-gallery.html" class="flex items-center justify-between px-4 py-3 hover:bg-brand-cream/50 rounded-xl transition-colors group/item">
+                                <span class="text-brand-dark font-medium">mhagmk highlights</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4 text-brand-red opacity-0 group-hover/item:opacity-100 transition-opacity"></i>
+                            </a>
+                            <a href="gena-26.html" class="flex items-center justify-between px-4 py-3 hover:bg-brand-cream/50 rounded-xl transition-colors group/item">
+                                <span class="text-brand-dark font-medium">ገና '26</span>
                                 <i data-lucide="arrow-right" class="w-4 h-4 text-brand-red opacity-0 group-hover/item:opacity-100 transition-opacity"></i>
                             </a>
                         </div>
@@ -300,67 +366,63 @@
     <!-- Gallery Grid (Mosaic) -->
     <section class="px-6 md:px-12 pb-32 max-w-[1600px] mx-auto min-h-screen" id="gallery-grid">
         <div class="gallery-grid" id="gallery-container">
-            
-            <!-- Item 1 (Wide - Worship) -->
-            <div class="gallery-item item-wide relative group rounded-2xl overflow-hidden cursor-zoom-in h-[300px] md:h-[400px]" data-category="worship" data-title="Sunday Worship">
-                <img src="https://images.unsplash.com/photo-1510590337019-5ef8d3d32116?q=80&w=2070&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Sunday Worship">
+            <!-- Collection 1 -->
+            <div class="gallery-item item-wide relative group rounded-2xl overflow-hidden cursor-pointer h-[300px] md:h-[400px]" data-category="community" data-title="church gubaye - 3.1.25" data-album-link="church-gubaye-3-1-25.html">
+                <img src="churchgubaye-3125-photo-download-1of1/Highlights/06FFCA09-C084-4CC7-A6FE-6B97E0CE80A6.jpeg" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="church gubaye - 3.1.25">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-8">
-                    <span class="text-brand-red text-xs font-bold uppercase tracking-widest mb-1 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">Worship</span>
-                    <h3 class="font-serif text-3xl text-white translate-y-4 group-hover:translate-y-0 transition-transform duration-500 delay-75">Sunday Service</h3>
+                    <span class="text-brand-red text-xs font-bold uppercase tracking-widest mb-1 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">Gathering</span>
+                    <h3 class="font-serif text-3xl text-white translate-y-4 group-hover:translate-y-0 transition-transform duration-500 delay-75">church gubaye - 3.1.25 📝</h3>
+                    <p class="text-white/70 text-sm mt-2 translate-y-4 group-hover:translate-y-0 transition-transform duration-500 delay-100">126 photos • mareshots</p>
                 </div>
             </div>
 
-            <!-- Item 2 (Standard - Community) -->
-            <div class="gallery-item relative group rounded-2xl overflow-hidden cursor-zoom-in h-[300px] md:h-[400px]" data-category="community" data-title="Fellowship">
-                <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?q=80&w=2232&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Fellowship">
+            <!-- Collection 2 -->
+            <div class="gallery-item relative group rounded-2xl overflow-hidden cursor-pointer h-[300px] md:h-[400px]" data-category="worship" data-title="abo ametu beal - 3.16.25" data-album-link="abo-ametu-beal-3-16-25.html">
+                <img src="aboametubeal-31625-photo-download-1of1/Highlights/0063C5C7-82E2-4D0A-9B32-0C1F93AF8F2A.jpeg" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="abo ametu beal - 3.16.25">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-8">
-                    <span class="text-brand-red text-xs font-bold uppercase tracking-widest mb-1 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">Community</span>
-                    <h3 class="font-serif text-3xl text-white translate-y-4 group-hover:translate-y-0 transition-transform duration-500 delay-75">Fellowship</h3>
+                    <span class="text-brand-red text-xs font-bold uppercase tracking-widest mb-1 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">Feast</span>
+                    <h3 class="font-serif text-3xl text-white translate-y-4 group-hover:translate-y-0 transition-transform duration-500 delay-75">abo ametu beal - 3.16.25</h3>
+                    <p class="text-white/70 text-sm mt-2 translate-y-4 group-hover:translate-y-0 transition-transform duration-500 delay-100">338 photos • mareshots</p>
                 </div>
             </div>
 
-            <!-- Item 3 (Tall - Service) -->
-            <div class="gallery-item item-tall relative group rounded-2xl overflow-hidden cursor-zoom-in h-[400px] md:h-[824px]" data-category="service" data-title="City Outreach">
-                <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?q=80&w=2070&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="City Outreach">
+            <!-- Collection 3 -->
+            <div class="gallery-item item-tall relative group rounded-2xl overflow-hidden cursor-pointer h-[400px] md:h-[824px]" data-category="worship" data-title="abo chuch beal" data-album-link="abo-chuch-beal.html">
+                <img src="abochuchbeal-photo-download-1of1/Highlights/0068C056-1307-4A02-9B42-D35C9CE5A9CA.jpeg" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="abo chuch beal">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-8">
-                    <span class="text-brand-red text-xs font-bold uppercase tracking-widest mb-1 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">Service</span>
-                    <h3 class="font-serif text-3xl text-white translate-y-4 group-hover:translate-y-0 transition-transform duration-500 delay-75">City Outreach</h3>
+                    <span class="text-brand-red text-xs font-bold uppercase tracking-widest mb-1 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">Feast</span>
+                    <h3 class="font-serif text-3xl text-white translate-y-4 group-hover:translate-y-0 transition-transform duration-500 delay-75">abo chuch beal</h3>
+                    <p class="text-white/70 text-sm mt-2 translate-y-4 group-hover:translate-y-0 transition-transform duration-500 delay-100">159 photos • mareshots</p>
                 </div>
             </div>
 
-            <!-- Item 4 (Standard - Worship) -->
-            <div class="gallery-item relative group rounded-2xl overflow-hidden cursor-zoom-in h-[300px] md:h-[400px]" data-category="worship" data-title="Prayer Night">
-                <img src="https://images.unsplash.com/photo-1438232992991-995b7058bbb3?q=80&w=2073&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Prayer Night">
+            <!-- Collection 4 -->
+            <div class="gallery-item relative group rounded-2xl overflow-hidden cursor-pointer h-[300px] md:h-[400px]" data-category="worship" data-title="hosanna 2025 - mhagmk" data-album-link="hosanna-2025-mhagmk.html">
+                <img src="hosanna25mhagmk-photo-download-1of1/Highlights/0135C2E3-131F-4118-B971-D49851EF227A.jpeg" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="hosanna 2025 - mhagmk">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-8">
-                    <span class="text-brand-red text-xs font-bold uppercase tracking-widest mb-1 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">Worship</span>
-                    <h3 class="font-serif text-3xl text-white translate-y-4 group-hover:translate-y-0 transition-transform duration-500 delay-75">Prayer Night</h3>
+                    <span class="text-brand-red text-xs font-bold uppercase tracking-widest mb-1 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">Hosanna</span>
+                    <h3 class="font-serif text-3xl text-white translate-y-4 group-hover:translate-y-0 transition-transform duration-500 delay-75">hosanna 2025 - mhagmk</h3>
+                    <p class="text-white/70 text-sm mt-2 translate-y-4 group-hover:translate-y-0 transition-transform duration-500 delay-100">268 photos • mareshots</p>
                 </div>
             </div>
 
-            <!-- Item 5 (Standard - Community) -->
-            <div class="gallery-item relative group rounded-2xl overflow-hidden cursor-zoom-in h-[300px] md:h-[400px]" data-category="community" data-title="The Table">
-                <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?q=80&w=2070&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="The Table">
+            <!-- Collection 5 -->
+            <div class="gallery-item relative group rounded-2xl overflow-hidden cursor-pointer h-[300px] md:h-[400px]" data-category="service" data-title="mhagmk highlights" data-album-link="mhagmk-gallery.html">
+                <img src="mhagmk-photo-download-1of1/Highlights/02AA45AB-CDF2-4C37-843C-DF44F7F17D90.jpeg" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="mhagmk highlights">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-8">
-                    <span class="text-brand-red text-xs font-bold uppercase tracking-widest mb-1 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">Community</span>
-                    <h3 class="font-serif text-3xl text-white translate-y-4 group-hover:translate-y-0 transition-transform duration-500 delay-75">The Table</h3>
+                    <span class="text-brand-red text-xs font-bold uppercase tracking-widest mb-1 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">Church Life</span>
+                    <h3 class="font-serif text-3xl text-white translate-y-4 group-hover:translate-y-0 transition-transform duration-500 delay-75">mhagmk highlights</h3>
+                    <p class="text-white/70 text-sm mt-2 translate-y-4 group-hover:translate-y-0 transition-transform duration-500 delay-100">203 photos • mareshots</p>
                 </div>
             </div>
 
-            <!-- Item 6 (Wide - Service) -->
-            <div class="gallery-item item-wide relative group rounded-2xl overflow-hidden cursor-zoom-in h-[300px] md:h-[400px]" data-category="service" data-title="Food Drive">
-                <img src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?q=80&w=2070&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Food Drive">
+            <!-- Collection 6 -->
+            <div class="gallery-item item-wide relative group rounded-2xl overflow-hidden cursor-pointer h-[300px] md:h-[400px]" data-category="worship" data-title="ገና '26" data-album-link="gena-26.html">
+                <img src="ገና ‘26/1-_DSC0011.jpg" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="ገና '26">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-8">
-                    <span class="text-brand-red text-xs font-bold uppercase tracking-widest mb-1 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">Service</span>
-                    <h3 class="font-serif text-3xl text-white translate-y-4 group-hover:translate-y-0 transition-transform duration-500 delay-75">Food Drive</h3>
-                </div>
-            </div>
-
-             <!-- Item 7 (Standard - Worship) -->
-            <div class="gallery-item relative group rounded-2xl overflow-hidden cursor-zoom-in h-[300px] md:h-[400px]" data-category="worship" data-title="Baptism">
-                <img src="https://images.unsplash.com/photo-1601142634808-38923eb7c560?q=80&w=2070&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Baptism">
-                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-8">
-                    <span class="text-brand-red text-xs font-bold uppercase tracking-widest mb-1 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">Worship</span>
-                    <h3 class="font-serif text-3xl text-white translate-y-4 group-hover:translate-y-0 transition-transform duration-500 delay-75">Baptism</h3>
+                    <span class="text-brand-red text-xs font-bold uppercase tracking-widest mb-1 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">Gena</span>
+                    <h3 class="font-serif text-3xl text-white translate-y-4 group-hover:translate-y-0 transition-transform duration-500 delay-75">ገና '26</h3>
+                    <p class="text-white/70 text-sm mt-2 translate-y-4 group-hover:translate-y-0 transition-transform duration-500 delay-100">217 photos • mareshots</p>
                 </div>
             </div>
 
@@ -437,6 +499,7 @@
                         <li><a href="#" class="hover:text-brand-red transition-colors">Facebook</a></li>
                         <li><a href="#" class="hover:text-brand-red transition-colors">YouTube</a></li>
                         <li><a href="../donate.html" class="hover:text-brand-red transition-colors">Donate</a></li>
+                        <li><a href="../contactus.html" class="hover:text-brand-red transition-colors">Contact Us</a></li>
                     </ul>
                 </div>
                 <div>
@@ -640,7 +703,14 @@
         }
 
         items.forEach((item, index) => {
-            item.addEventListener('click', () => openLightbox(index));
+            item.addEventListener('click', () => {
+                const albumLink = item.getAttribute('data-album-link');
+                if (albumLink) {
+                    window.location.href = albumLink;
+                    return;
+                }
+                openLightbox(index);
+            });
         });
 
         if (lightboxNext) lightboxNext.addEventListener('click', (e) => { e.stopPropagation(); nextImage(); });
@@ -675,11 +745,25 @@
             if (!mobileMenu) return;
             isMenuOpen = true;
             mobileMenu.classList.remove('translate-x-full');
-            gsap.fromTo(mobileLinks, { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, stagger: 0.1, delay: 0.3 });
+            document.body.classList.add('overflow-hidden');
+            document.documentElement.classList.add('overflow-hidden');
+
+            const bigLinks = mobileMenu.querySelectorAll('.menu-item-lg');
+            const colLinks = mobileMenu.querySelectorAll('.menu-col');
+            const allItems = [...bigLinks, ...colLinks];
+
+            if (typeof gsap !== 'undefined') {
+                gsap.fromTo(allItems.length ? allItems : mobileLinks,
+                    { y: 30, opacity: 0 },
+                    { y: 0, opacity: 1, duration: 0.6, stagger: 0.05, delay: 0.2, ease: "power2.out" }
+                );
+            }
         }
         function closeMenu() {
             isMenuOpen = false;
             mobileMenu.classList.add('translate-x-full');
+            document.body.classList.remove('overflow-hidden');
+            document.documentElement.classList.remove('overflow-hidden');
             updateNav(); 
         }
 

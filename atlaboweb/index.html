@@ -173,27 +173,75 @@
     </nav>
 
     <!-- Mobile/Full Menu Overlay -->
-    <div id="mobile-menu" class="fixed inset-0 bg-brand-cream z-[60] transform translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] flex flex-col justify-center items-center text-brand-dark">
-        
-        <!-- Close Button (X) -->
-        <button id="close-menu-btn" class="absolute top-6 right-6 md:top-8 md:right-12 p-2 group cursor-pointer">
-            <i data-lucide="x" class="w-10 h-10 text-brand-dark group-hover:text-brand-red group-hover:rotate-90 transition-all duration-300"></i>
-        </button>
-
-        <!-- Menu Content -->
-        <div class="flex flex-col gap-8 text-center font-serif text-4xl md:text-6xl">
-            <a href="#about" class="mobile-link hover:text-brand-red transition-colors">About</a>
-            <a href="#gatherings" class="mobile-link hover:text-brand-red transition-colors">Live</a>
-            <a href="#sermons" class="mobile-link hover:text-brand-red transition-colors">Sermons</a>
-             <a href="#blog" class="mobile-link hover:text-brand-red transition-colors">Blog</a>
-             <a href="#services" class="mobile-link hover:text-brand-red transition-colors">Services</a>
-            <a href="donate.html" class="mobile-link hover:text-brand-red transition-colors">Donate</a>
-            <a href="#contact" class="mobile-link hover:text-brand-red transition-colors">Visit</a>
+        <div id="mobile-menu" class="fixed inset-0 bg-brand-cream z-[60] transform translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] overflow-y-auto lg:overflow-y-hidden flex flex-col">
+        <div class="flex justify-between items-center p-6 md:p-12 sticky top-0 bg-brand-cream/95 backdrop-blur-sm z-10">
+            <a href="index.html" class="text-2xl font-serif font-bold tracking-tighter text-brand-dark">ATLABO.</a>
+            <button id="close-menu-btn" class="p-2 group cursor-pointer">
+                <i data-lucide="x" class="w-10 h-10 text-brand-dark group-hover:text-brand-red rotate-0 group-hover:rotate-90 transition-all duration-300"></i>
+            </button>
         </div>
-        
-        <!-- Optional Extra Info in Menu -->
-        <div class="absolute bottom-12 text-center font-sans text-sm tracking-widest uppercase opacity-50">
-            <p>Atlanta, GA &bull; Est. 2024</p>
+
+        <div class="flex-1 px-6 md:px-12 pb-10 md:pb-12 lg:pb-0 max-w-[1600px] w-full mx-auto flex flex-col justify-center lg:justify-start lg:pt-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24">
+                <div class="lg:col-span-5 flex flex-col gap-4 md:gap-6">
+                    <a href="aboutus.html" class="menu-item-lg mobile-link font-serif text-5xl md:text-6xl xl:text-7xl text-brand-dark hover:text-brand-red transition-colors">About</a>
+                    <a href="sermons/sermons.html" class="menu-item-lg mobile-link font-serif text-5xl md:text-6xl xl:text-7xl text-brand-dark hover:text-brand-red transition-colors">Sermons</a>
+                    <a href="blog/blog.html" class="menu-item-lg mobile-link font-serif text-5xl md:text-6xl xl:text-7xl text-brand-dark hover:text-brand-red transition-colors">Blog</a>
+                    <a href="gallery/gallery.html" class="menu-item-lg mobile-link font-serif text-5xl md:text-6xl xl:text-7xl text-brand-dark hover:text-brand-red transition-colors">Gallery</a>
+                    <a href="donate.html" class="menu-item-lg mobile-link font-serif text-5xl md:text-6xl xl:text-7xl text-brand-dark hover:text-brand-red transition-colors">Donate</a>
+                    <a href="contactus.html" class="menu-item-lg mobile-link font-serif text-5xl md:text-6xl xl:text-7xl text-brand-dark hover:text-brand-red transition-colors">Contact</a>
+                </div>
+
+                <div class="lg:col-span-7 pt-4 border-t border-brand-dark/10 lg:border-t-0 lg:pl-12">
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-12">
+                        <div class="space-y-4 menu-col">
+                            <h4 class="font-bold uppercase tracking-widest text-xs text-brand-red mb-2">About</h4>
+                            <a href="aboutus.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">Our Story</a>
+                            <a href="aboutus.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">Leadership</a>
+                            <a href="aboutus.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">Beliefs</a>
+                        </div>
+
+                        <div class="space-y-4 menu-col">
+                            <h4 class="font-bold uppercase tracking-widest text-xs text-brand-red mb-2">Connect</h4>
+                            <a href="contactus.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">Contact Us</a>
+                            <a href="services.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">Ministries</a>
+                            <a href="services.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">Calendar</a>
+                        </div>
+
+                        <div class="space-y-4 menu-col">
+                            <h4 class="font-bold uppercase tracking-widest text-xs text-brand-red mb-2">Resources</h4>
+                            <a href="sermons/sermons.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">Sermon Archive</a>
+                            <a href="blog/blog.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">The Blog</a>
+                            <a href="gallery/gallery.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">Gallery</a>
+                        </div>
+
+                        <div class="col-span-2 md:col-span-3 mt-4 border-t border-brand-dark/10 pt-8 menu-col">
+                             <div class="flex flex-col md:flex-row justify-between gap-8">
+                                 <div>
+                                     <p class="font-bold text-brand-dark mb-1 font-serif text-lg">4575 Stonegate Industrial Blvd</p>
+                                     <p class="text-brand-dark/60 text-sm">Stone Mountain, GA 30083</p>
+                                 </div>
+                                 <div>
+                                     <p class="font-bold text-brand-dark mb-1 font-serif text-lg">Contact</p>
+                                     <p class="text-brand-dark/60 text-sm">hello@atlabo.church</p>
+                                     <p class="text-brand-dark/60 text-sm">(555) 123-4567</p>
+                                 </div>
+                                 <div class="flex gap-4">
+                                     <a href="#" class="w-12 h-12 rounded-full border border-brand-dark/20 flex items-center justify-center text-brand-dark hover:bg-brand-red hover:border-brand-red hover:text-white transition-colors">
+                                         <i data-lucide="instagram" class="w-5 h-5"></i>
+                                     </a>
+                                     <a href="#" class="w-12 h-12 rounded-full border border-brand-dark/20 flex items-center justify-center text-brand-dark hover:bg-brand-red hover:border-brand-red hover:text-white transition-colors">
+                                         <i data-lucide="facebook" class="w-5 h-5"></i>
+                                     </a>
+                                     <a href="#" class="w-12 h-12 rounded-full border border-brand-dark/20 flex items-center justify-center text-brand-dark hover:bg-brand-red hover:border-brand-red hover:text-white transition-colors">
+                                         <i data-lucide="youtube" class="w-5 h-5"></i>
+                                     </a>
+                                 </div>
+                             </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -205,7 +253,7 @@
             <!-- Image -->
             <img 
                 id="hero-bg"
-                src="https://images.unsplash.com/photo-1478147427282-58a87a120781?q=80&w=2670&auto=format&fit=crop" 
+                src="images/toppageimages/book121.jpeg" 
                 class="w-full h-full object-cover object-center scale-110" 
                 alt="Minimalist Architecture"
             >
@@ -216,19 +264,22 @@
         </div>
 
         <div class="z-10 text-center px-4 max-w-5xl relative">
-            <p class="hero-subtitle text-brand-cream/80 uppercase tracking-[0.3em] text-xs mb-6 opacity-0 translate-y-4 font-sans font-medium">Est. 2024 &bull; Atlanta, GA</p>
+            <p class="hero-subtitle text-brand-cream/80 uppercase tracking-[0.3em] text-xs mb-6 opacity-0 translate-y-4 font-sans font-medium">Est. 2010 &bull; Atlanta, GA</p>
             
             <h1 class="hero-title font-serif text-6xl md:text-8xl lg:text-9xl leading-[0.9] text-brand-cream mb-8 opacity-0 translate-y-8">
-                <span class="block">Faith in</span>
+                <span class="block">The fear of the Lord</span>
                 <!-- Updated color for contrast on dark background -->
-                <span class="block italic text-brand-red drop-shadow-2xl brightness-110">Motion.</span>
+                <span class="block italic text-brand-red drop-shadow-2xl brightness-110">is the beginning of wisdom.</span>
             </h1>
+            <p class="hero-verse-ref text-brand-cream/70 text-xs md:text-sm tracking-[0.18em] uppercase mb-2 opacity-0 translate-y-4">
+                Psalm 110(111):10
+            </p>
 
             <div class="hero-cta opacity-0 translate-y-4 mt-8 flex justify-center">
                 <!-- Changed button to new Brand Red with Hover Text Fix -->
-                <a href="#gatherings" class="group relative px-8 py-3 overflow-hidden rounded-full bg-brand-red text-white font-sans text-sm transition-all hover:pr-12 shadow-lg hover:shadow-brand-red/50">
-                    <span class="relative z-10 transition-colors group-hover:text-brand-red">Join us this Sunday</span>
-                    <span class="absolute right-4 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 group-hover:text-brand-red">
+                <a href="aboutus.html" class="group relative px-8 py-3 overflow-hidden rounded-full bg-brand-red text-white font-sans text-sm transition-all hover:pr-12 shadow-lg hover:shadow-brand-red/50">
+                    <span class="relative z-10 transition-colors group-hover:text-brand-red">About Us</span>
+                    <span class="absolute z-10 right-4 top-1/2 -translate-y-1/2 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 group-hover:text-brand-red">
                         <i data-lucide="arrow-right" class="w-4 h-4"></i>
                     </span>
                     <div class="absolute inset-0 bg-white transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300"></div>
@@ -265,7 +316,7 @@
             <div class="md:col-span-6 order-1 md:order-3">
                 <div class="relative overflow-hidden rounded-2xl aspect-[4/5] group">
                     <img 
-                        src="https://images.unsplash.com/photo-1544427920-c49ccfb85579?q=80&w=2200&auto=format&fit=crop" 
+                        src="images/12231img.jpeg" 
                         alt="Community gathering" 
                         class="parallax-img w-full h-[120%] object-cover object-center transition-transform duration-700"
                     >
@@ -320,7 +371,7 @@
                     <svg class="w-full h-full rotate-slow text-brand-dark" viewBox="0 0 100 100">
                         <path id="circlePath" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" fill="transparent" />
                         <text font-size="12" font-family="DM Sans" letter-spacing="2" font-weight="bold" fill="currentColor">
-                            <textPath href="#circlePath">EST. 2024 • WELCOME HOME •</textPath>
+                        <textPath href="#circlePath">EST. 2010 • WELCOME HOME •</textPath>
                         </text>
                     </svg>
                     <i data-lucide="arrow-down-right" class="absolute w-6 h-6 text-brand-red"></i>
@@ -332,7 +383,7 @@
                 
                 <!-- Main Featured Card (Sunday) - Spans 2 cols -->
                 <div class="gathering-card md:col-span-2 relative h-[400px] md:h-[500px] rounded-2xl overflow-hidden group shadow-lg cursor-pointer">
-                    <img src="https://images.unsplash.com/photo-1510915361894-db8b60106cb1?q=80&w=2070&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Sunday Service">
+                    <img src="images/83013A73-F0AB-4C84-9A81-299C61B80E08.jpeg" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Sunday Service">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
                     
                     <div class="absolute top-6 right-6 bg-brand-red/90 backdrop-blur-md px-4 py-1 rounded-full border border-white/10">
@@ -342,14 +393,14 @@
                     <div class="absolute bottom-0 left-0 p-8 w-full">
                         <div class="flex items-center gap-3 mb-2 text-brand-red brightness-125">
                             <i data-lucide="sun" class="w-5 h-5"></i>
-                            <span class="text-sm font-bold uppercase tracking-wider">Sunday Service</span>
+                            <span class="text-sm font-bold uppercase tracking-wider">Sunday Divine Liturgy</span>
                         </div>
-                        <h3 class="font-serif text-3xl md:text-4xl text-white mb-2">Worship & The Word</h3>
-                        <p class="text-white/80 max-w-lg mb-6 line-clamp-2">Start your week with purpose. Join us for a time of authentic worship and practical teaching.</p>
+                        <h3 class="font-serif text-3xl md:text-4xl text-white mb-2">Divine Liturgy & Holy Communion (Qurban)</h3>
+                        <p class="text-white/80 max-w-lg mb-6 line-clamp-2">Join us for the Divine Liturgy, prayers, and the Holy Gospel in the life of the Ethiopian Orthodox Tewahedo Church.</p>
                         
                         <div class="flex items-center justify-between border-t border-white/20 pt-4">
                             <div class="flex flex-col">
-                                <span class="text-white font-bold">10:00 AM</span>
+                                <span class="text-white font-bold">6:00 AM</span>
                                 <span class="text-white/60 text-xs">4575 Stonegate Industrial Blvd, Stone Mountain, GA 30083</span>
                             </div>
                             <span class="w-10 h-10 rounded-full bg-white text-brand-dark flex items-center justify-center group-hover:bg-brand-red group-hover:text-white transition-colors">
@@ -369,8 +420,8 @@
                         </div>
                         <div class="relative z-10 h-full flex flex-col justify-between">
                             <div>
-                                <span class="text-brand-accent text-xs font-bold uppercase tracking-widest block mb-2">Wednesdays • 7PM</span>
-                                <h3 class="font-serif text-2xl">Community Groups</h3>
+                                <span class="text-brand-accent text-xs font-bold uppercase tracking-widest block mb-2">Fridays • 6-8PM</span>
+                                <h3 class="font-serif text-2xl">Friday Gatherings</h3>
                             </div>
                             <div class="flex items-end justify-between">
                                 <p class="text-brand-cream/60 text-sm max-w-[120px]">Life is better together.</p>
@@ -405,7 +456,7 @@
                 </div>
                 <span class="hidden md:block text-brand-dark/40">|</span>
                 <p class="text-brand-dark/70">Stream live every Sunday at 10:15 AM EST</p>
-                <a href="#" class="font-bold text-brand-dark underline decoration-brand-red hover:text-brand-red transition-colors">Watch Online</a>
+                <a href="https://www.youtube.com/@atlabo" target="_blank" rel="noopener noreferrer" class="font-bold text-brand-dark underline decoration-brand-red hover:text-brand-red transition-colors">Watch Online</a>
             </div>
 
         </div>
@@ -416,8 +467,8 @@
         <div class="max-w-7xl mx-auto px-6 md:px-12">
             <div class="flex flex-col md:flex-row justify-between items-end mb-12 gsap-fade-up">
                 <div>
-                    <span class="text-brand-red font-bold tracking-widest text-xs uppercase">Community Life</span>
-                    <h2 class="font-serif text-5xl mt-4">Life at ATLABO</h2>
+                    <span class="text-brand-red font-bold tracking-widest text-xs uppercase">Gallery Collections</span>
+                    <h2 class="font-serif text-5xl mt-4">Recent Moments at ATLABO</h2>
                 </div>
                 <!-- Controls -->
                 <div class="hidden md:flex gap-4">
@@ -435,59 +486,70 @@
         <div id="gallery-track" class="flex gap-6 overflow-x-auto pb-12 px-6 md:px-12 snap-x snap-mandatory scrollbar-hide">
             
             <!-- Card 1 -->
-            <div class="gallery-card flex-none w-[85vw] md:w-[450px] h-[600px] relative rounded-2xl overflow-hidden snap-center group cursor-pointer border border-white/10">
-                <img src="https://images.unsplash.com/photo-1510590337019-5ef8d3d32116?q=80&w=2070&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Worship">
+            <a href="gallery/church-gubaye-3-1-25.html" class="gallery-card flex-none w-[85vw] md:w-[450px] h-[600px] relative rounded-2xl overflow-hidden snap-center group cursor-pointer border border-white/10">
+                <img src="gallery/churchgubaye-3125-photo-download-1of1/Highlights/06FFCA09-C084-4CC7-A6FE-6B97E0CE80A6.jpeg" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="church gubaye - 3.1.25">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
                 <div class="absolute bottom-0 left-0 p-8 w-full transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-                    <span class="text-brand-red text-xs font-bold uppercase tracking-wider mb-2 block opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">Sundays</span>
-                    <h3 class="font-serif text-3xl text-white">Worship Together</h3>
-                    <p class="text-white/60 text-sm mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-150">A safe place to encounter God.</p>
+                    <span class="text-brand-red text-xs font-bold uppercase tracking-wider mb-2 block opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">Gathering</span>
+                    <h3 class="font-serif text-3xl text-white">church gubaye - 3.1.25</h3>
+                    <p class="text-white/60 text-sm mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-150">126 photos • mareshots</p>
                 </div>
-            </div>
+            </a>
 
             <!-- Card 2 -->
-            <div class="gallery-card flex-none w-[85vw] md:w-[450px] h-[600px] relative rounded-2xl overflow-hidden snap-center group cursor-pointer border border-white/10">
-                <img src="https://images.unsplash.com/photo-1529070538774-1843cb3265df?q=80&w=2070&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Community">
+            <a href="gallery/abo-ametu-beal-3-16-25.html" class="gallery-card flex-none w-[85vw] md:w-[450px] h-[600px] relative rounded-2xl overflow-hidden snap-center group cursor-pointer border border-white/10">
+                <img src="gallery/aboametubeal-31625-photo-download-1of1/Highlights/0063C5C7-82E2-4D0A-9B32-0C1F93AF8F2A.jpeg" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="abo ametu beal - 3.16.25">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
                 <div class="absolute bottom-0 left-0 p-8 w-full transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-                    <span class="text-brand-red text-xs font-bold uppercase tracking-wider mb-2 block opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">Community</span>
-                    <h3 class="font-serif text-3xl text-white">Authentic Connection</h3>
-                    <p class="text-white/60 text-sm mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-150">Building friendships that last.</p>
+                    <span class="text-brand-red text-xs font-bold uppercase tracking-wider mb-2 block opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">Feast</span>
+                    <h3 class="font-serif text-3xl text-white">abo ametu beal - 3.16.25</h3>
+                    <p class="text-white/60 text-sm mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-150">338 photos • mareshots</p>
                 </div>
-            </div>
+            </a>
 
             <!-- Card 3 -->
-             <div class="gallery-card flex-none w-[85vw] md:w-[450px] h-[600px] relative rounded-2xl overflow-hidden snap-center group cursor-pointer border border-white/10">
-                <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?q=80&w=2070&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Dinner">
+             <a href="gallery/hosanna-2025-mhagmk.html" class="gallery-card flex-none w-[85vw] md:w-[450px] h-[600px] relative rounded-2xl overflow-hidden snap-center group cursor-pointer border border-white/10">
+                <img src="gallery/hosanna25mhagmk-photo-download-1of1/Highlights/0135C2E3-131F-4118-B971-D49851EF227A.jpeg" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="hosanna 2025 - mhagmk">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
                 <div class="absolute bottom-0 left-0 p-8 w-full transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-                    <span class="text-brand-red text-xs font-bold uppercase tracking-wider mb-2 block opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">Fellowship</span>
-                    <h3 class="font-serif text-3xl text-white">The Table</h3>
-                    <p class="text-white/60 text-sm mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-150">Sharing meals and life.</p>
+                    <span class="text-brand-red text-xs font-bold uppercase tracking-wider mb-2 block opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">Hosanna</span>
+                    <h3 class="font-serif text-3xl text-white">hosanna 2025 - mhagmk</h3>
+                    <p class="text-white/60 text-sm mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-150">268 photos • mareshots</p>
                 </div>
-            </div>
+            </a>
 
             <!-- Card 4 -->
-             <div class="gallery-card flex-none w-[85vw] md:w-[450px] h-[600px] relative rounded-2xl overflow-hidden snap-center group cursor-pointer border border-white/10">
-                <img src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?q=80&w=2070&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Prayer">
+             <a href="gallery/gena-26.html" class="gallery-card flex-none w-[85vw] md:w-[450px] h-[600px] relative rounded-2xl overflow-hidden snap-center group cursor-pointer border border-white/10">
+                <img src="gallery/ገና ‘26/1-_DSC0011.jpg" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="ገና '26">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
                 <div class="absolute bottom-0 left-0 p-8 w-full transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-                    <span class="text-brand-red text-xs font-bold uppercase tracking-wider mb-2 block opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">Prayer</span>
-                    <h3 class="font-serif text-3xl text-white">Seeking First</h3>
-                    <p class="text-white/60 text-sm mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-150">A house of prayer for all nations.</p>
+                    <span class="text-brand-red text-xs font-bold uppercase tracking-wider mb-2 block opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">Gena</span>
+                    <h3 class="font-serif text-3xl text-white">ገና '26</h3>
+                    <p class="text-white/60 text-sm mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-150">217 photos • mareshots</p>
                 </div>
-            </div>
+            </a>
 
              <!-- Card 5 -->
-             <div class="gallery-card flex-none w-[85vw] md:w-[450px] h-[600px] relative rounded-2xl overflow-hidden snap-center group cursor-pointer border border-white/10">
-                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=2073&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Outreach">
+             <a href="gallery/abo-chuch-beal.html" class="gallery-card flex-none w-[85vw] md:w-[450px] h-[600px] relative rounded-2xl overflow-hidden snap-center group cursor-pointer border border-white/10">
+                <img src="gallery/abochuchbeal-photo-download-1of1/Highlights/0068C056-1307-4A02-9B42-D35C9CE5A9CA.jpeg" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="abo chuch beal">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
                 <div class="absolute bottom-0 left-0 p-8 w-full transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-                    <span class="text-brand-red text-xs font-bold uppercase tracking-wider mb-2 block opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">Outreach</span>
-                    <h3 class="font-serif text-3xl text-white">City Love</h3>
-                    <p class="text-white/60 text-sm mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-150">Serving our neighbors with joy.</p>
+                    <span class="text-brand-red text-xs font-bold uppercase tracking-wider mb-2 block opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">Feast</span>
+                    <h3 class="font-serif text-3xl text-white">abo chuch beal</h3>
+                    <p class="text-white/60 text-sm mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-150">159 photos • mareshots</p>
                 </div>
-            </div>
+            </a>
+
+             <!-- Card 6 -->
+             <a href="gallery/mhagmk-gallery.html" class="gallery-card flex-none w-[85vw] md:w-[450px] h-[600px] relative rounded-2xl overflow-hidden snap-center group cursor-pointer border border-white/10">
+                <img src="gallery/mhagmk-photo-download-1of1/Highlights/02AA45AB-CDF2-4C37-843C-DF44F7F17D90.jpeg" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="mhagmk highlights">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
+                <div class="absolute bottom-0 left-0 p-8 w-full transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                    <span class="text-brand-red text-xs font-bold uppercase tracking-wider mb-2 block opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">Church Life</span>
+                    <h3 class="font-serif text-3xl text-white">mhagmk highlights</h3>
+                    <p class="text-white/60 text-sm mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-150">203 photos • mareshots</p>
+                </div>
+            </a>
 
         </div>
 
@@ -502,43 +564,51 @@
     <section id="sermons" class="py-24 px-6 md:px-12 max-w-7xl mx-auto">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
             <div class="relative rounded-2xl overflow-hidden aspect-video shadow-2xl group">
-                 <img 
-                    src="https://images.unsplash.com/photo-1438232992991-995b7058bbb3?q=80&w=2073&auto=format&fit=crop" 
-                    alt="Latest Sermon" 
+                <img
+                    src="https://i.ytimg.com/vi/CIBX8-ZjaFM/hqdefault.jpg"
+                    alt="From Egypt to Nazareth sermon"
                     class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 >
-                <div class="absolute inset-0 bg-black/30 flex items-center justify-center group-hover:bg-black/40 transition-colors">
+                <a href="sermons/2026-01-18-matthew-2-19.html" class="absolute inset-0 bg-black/30 flex items-center justify-center group-hover:bg-black/40 transition-colors" aria-label="Open latest Sunday sermon">
                     <div class="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center border border-white/40 cursor-pointer hover:scale-110 transition-transform group-hover:bg-brand-red/80 group-hover:border-brand-red">
                         <i data-lucide="play" class="w-6 h-6 text-white fill-white ml-1"></i>
                     </div>
-                </div>
+                </a>
             </div>
             
             <div class="gsap-fade-up">
-                <span class="text-brand-red font-bold tracking-widest text-xs uppercase">Latest Series</span>
-                <h2 class="font-serif text-5xl mt-4 mb-6">The Art of Belonging</h2>
+                <span class="text-brand-red font-bold tracking-widest text-xs uppercase">Weekly Sunday Sermons</span>
+                <h2 class="font-serif text-5xl mt-4 mb-6">From Egypt to Nazareth</h2>
                 <p class="text-brand-dark/70 mb-8 leading-relaxed">
-                    In a fractured world, how do we find true connection? Join us as we explore the biblical foundations of community, vulnerability, and what it means to be known.
+                    Deacon Yosef Simgen teaches from Matthew 2:19-23 on the return from Egypt, the fulfillment of prophecy, and Christ being called a Nazarene. Open the sermon page for summary notes and transcript.
                 </p>
                 
                 <div class="space-y-4">
-                    <div class="flex items-center justify-between border-b border-gray-200 pb-4 group cursor-pointer">
+                    <a href="sermons/2026-01-18-matthew-2-19.html" class="flex items-center justify-between border-b border-gray-200 pb-4 group">
                         <div>
-                            <p class="font-serif text-lg group-hover:text-brand-red transition-colors">Part 1: The Open Door</p>
-                            <span class="text-xs text-gray-400">Pastor Michael • 42 min</span>
+                            <p class="font-serif text-lg group-hover:text-brand-red transition-colors">From Egypt to Nazareth</p>
+                            <span class="text-xs text-gray-400">Deacon Yosef Simgen • Jan 18, 2026</span>
                         </div>
-                        <i data-lucide="headphones" class="w-5 h-5 text-gray-300 group-hover:text-brand-red transition-colors"></i>
-                    </div>
-                    <div class="flex items-center justify-between border-b border-gray-200 pb-4 group cursor-pointer">
+                        <i data-lucide="arrow-up-right" class="w-5 h-5 text-gray-300 group-hover:text-brand-red transition-colors"></i>
+                    </a>
+                    <a href="sermons/2026-01-11-the-wise-men-and-the-star.html" class="flex items-center justify-between border-b border-gray-200 pb-4 group">
                         <div>
-                            <p class="font-serif text-lg group-hover:text-brand-red transition-colors">Part 2: Breaking Bread</p>
-                            <span class="text-xs text-gray-400">Pastor Sarah • 38 min</span>
+                            <p class="font-serif text-lg group-hover:text-brand-red transition-colors">The Wise Men and the Star</p>
+                            <span class="text-xs text-gray-400">Deacon Yosef Simgen • Jan 11, 2026</span>
                         </div>
-                        <i data-lucide="headphones" class="w-5 h-5 text-gray-300 group-hover:text-brand-red transition-colors"></i>
-                    </div>
+                        <i data-lucide="arrow-up-right" class="w-5 h-5 text-gray-300 group-hover:text-brand-red transition-colors"></i>
+                    </a>
+                    <a href="sermons/2026-01-04-the-good-shepherd-and-his-sheep.html" class="flex items-center justify-between border-b border-gray-200 pb-4 group">
+                        <div>
+                            <p class="font-serif text-lg group-hover:text-brand-red transition-colors">The Good Shepherd and His Sheep</p>
+                            <span class="text-xs text-gray-400">Deacon Wosen Asfaw • Jan 4, 2026</span>
+                        </div>
+                        <i data-lucide="arrow-up-right" class="w-5 h-5 text-gray-300 group-hover:text-brand-red transition-colors"></i>
+                    </a>
                 </div>
 
-                <div class="mt-8">
+                <div class="mt-8 flex flex-wrap gap-3">
+                    <a href="sermons/2026-01-18-matthew-2-19.html" class="px-6 py-3 bg-brand-dark text-white rounded-full text-sm font-medium hover:bg-brand-red transition-colors">Open Latest Sermon</a>
                     <a href="sermons/sermons.html" class="px-6 py-3 border border-brand-dark rounded-full text-sm font-medium hover:bg-brand-red hover:text-white hover:border-brand-red transition-colors">View Archive</a>
                 </div>
             </div>
@@ -661,6 +731,7 @@
                         <li><a href="#" class="hover:text-brand-red transition-colors">Facebook</a></li>
                         <li><a href="#" class="hover:text-brand-red transition-colors">YouTube</a></li>
                         <li><a href="donate.html" class="hover:text-brand-red transition-colors">Donate</a></li>
+                        <li><a href="contactus.html" class="hover:text-brand-red transition-colors">Contact Us</a></li>
                     </ul>
                 </div>
                 <div>
@@ -768,12 +839,109 @@
 
         renderHomeBlogCards();
 
+        // --- Hero Background (Random Per Refresh, Auto-Discover Files) ---
+        const heroBg = document.getElementById("hero-bg");
+        const isHeroImage = (path) => /\.(avif|webp|png|jpe?g|gif)$/i.test(path);
+        const toLocalHeroPath = (value) => {
+            if (!value || typeof value !== "string") return "";
+            const clean = value.split("?")[0].split("#")[0].trim();
+            if (!clean || !isHeroImage(clean)) return "";
+            if (clean.startsWith("images/toppageimages/")) return clean;
+            if (clean.startsWith("./")) return `images/toppageimages/${clean.slice(2)}`;
+            if (clean.startsWith("/")) return `images/toppageimages/${clean.split("/").pop()}`;
+            return `images/toppageimages/${clean.split("/").pop()}`;
+        };
+
+        async function resolveHeroImages() {
+            const found = new Set();
+
+            // 1) Optional manifest.json support (if you add one)
+            try {
+                const manifestRes = await fetch("images/toppageimages/manifest.json", { cache: "no-store" });
+                if (manifestRes.ok) {
+                    const manifest = await manifestRes.json();
+                    const list = Array.isArray(manifest) ? manifest : (Array.isArray(manifest.images) ? manifest.images : []);
+                    list.forEach((item) => {
+                        const path = toLocalHeroPath(item);
+                        if (path) found.add(path);
+                    });
+                }
+            } catch (_) {}
+
+            // 2) Folder listing parse (works on many static/local servers)
+            if (!found.size) {
+                try {
+                    const dirRes = await fetch("images/toppageimages/", { cache: "no-store" });
+                    if (dirRes.ok) {
+                        const html = await dirRes.text();
+                        const hrefs = [...html.matchAll(/href\s*=\s*["']([^"']+)["']/gi)].map((m) => m[1]);
+                        hrefs.forEach((href) => {
+                            const path = toLocalHeroPath(href);
+                            if (path) found.add(path);
+                        });
+                    }
+                } catch (_) {}
+            }
+
+            // 3) GitHub API fallback (for GitHub Pages deploys)
+            if (!found.size) {
+                try {
+                    const ghRes = await fetch("https://api.github.com/repos/nahom8423/atlaboweb/contents/images/toppageimages", {
+                        headers: { Accept: "application/vnd.github+json" },
+                        cache: "no-store"
+                    });
+                    if (ghRes.ok) {
+                        const items = await ghRes.json();
+                        if (Array.isArray(items)) {
+                            items.forEach((item) => {
+                                if (item?.type !== "file") return;
+                                const path = toLocalHeroPath(item.name || "");
+                                if (path) found.add(path);
+                            });
+                        }
+                    }
+                } catch (_) {}
+            }
+
+            // 4) Safe fallback list
+            if (!found.size) {
+                [
+                    "images/toppageimages/1DBF801D-7ADE-482D-B7ED-518D2D749929.jpeg",
+                    "images/toppageimages/book121.jpeg",
+                    "images/toppageimages/_DSC0415.jpg"
+                ].forEach((path) => {
+                    if (isHeroImage(path)) found.add(path);
+                });
+            }
+
+            return [...found];
+        }
+
+        async function initHeroBackground() {
+            if (!heroBg) return;
+            const heroImages = await resolveHeroImages();
+            if (!heroImages.length) return;
+
+            const randomImage = heroImages[Math.floor(Math.random() * heroImages.length)];
+            heroBg.src = randomImage;
+
+            // One-time cinematic zoom out on load
+            gsap.fromTo(
+                heroBg,
+                { scale: 1.18 },
+                { scale: 1.1, duration: 2.6, ease: "power2.out" }
+            );
+        }
+
+        initHeroBackground();
+
         // --- Animations ---
 
         // 1. Hero Animations (Text & Image)
         const tl = gsap.timeline();
         tl.to(".hero-subtitle", { y: 0, opacity: 1, duration: 1, ease: "power3.out", delay: 0.2 })
           .to(".hero-title", { y: 0, opacity: 1, duration: 1.2, ease: "power3.out" }, "-=0.8")
+          .to(".hero-verse-ref", { y: 0, opacity: 1, duration: 0.8, ease: "power3.out" }, "-=0.75")
           .to(".hero-cta", { y: 0, opacity: 1, duration: 1, ease: "power3.out" }, "-=0.8");
         
         // Hero Image Parallax (New)
@@ -785,7 +953,6 @@
                 scrub: true
             },
             yPercent: 30, // Move image slightly slower than scroll
-            scale: 1.15, // Subtle zoom in
             ease: "none"
         });
 
@@ -946,25 +1113,30 @@
 
         // Function to Open Menu
         function openMenu() {
+            if (!mobileMenu) return;
             isMenuOpen = true;
             mobileMenu.classList.remove('translate-x-full');
-            // Ensure hamburger button is visible against cream background (if we kept it visible)
-            // But since we have a dedicated Close button, we can hide the original hamburger or just keep it.
-            // Let's just switch the Nav Text color for consistency
-            nav.classList.remove('text-brand-cream');
-            nav.classList.add('text-brand-dark');
-            
-            // Animate links in
-            gsap.fromTo(mobileLinks, 
-                { y: 20, opacity: 0 },
-                { y: 0, opacity: 1, duration: 0.5, stagger: 0.1, delay: 0.3 }
-            );
+            document.body.classList.add('overflow-hidden');
+            document.documentElement.classList.add('overflow-hidden');
+
+            const bigLinks = mobileMenu.querySelectorAll('.menu-item-lg');
+            const colLinks = mobileMenu.querySelectorAll('.menu-col');
+            const allItems = [...bigLinks, ...colLinks];
+
+            if (typeof gsap !== 'undefined') {
+                gsap.fromTo(allItems.length ? allItems : mobileLinks,
+                    { y: 30, opacity: 0 },
+                    { y: 0, opacity: 1, duration: 0.6, stagger: 0.05, delay: 0.2, ease: "power2.out" }
+                );
+            }
         }
 
         // Function to Close Menu
         function closeMenu() {
             isMenuOpen = false;
             mobileMenu.classList.add('translate-x-full');
+            document.body.classList.remove('overflow-hidden');
+            document.documentElement.classList.remove('overflow-hidden');
             
             // Revert nav color if at top
             if (window.scrollY <= 50) {
