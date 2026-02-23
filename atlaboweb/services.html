@@ -2,8 +2,8 @@
 <html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#F4F2EE">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#85151C">
     <link rel="icon" type="image/png" href="atlabologo.png">
     <link rel="apple-touch-icon" href="atlabologo.png">
     <style>
@@ -229,7 +229,7 @@
     </div>
 
     <!-- Hero Section (Bold Brand Red) -->
-    <header class="relative w-full h-[70vh] flex flex-col justify-center bg-brand-red text-white px-6 md:px-12 overflow-hidden">
+    <header class="relative w-full min-h-[70svh] md:min-h-[70vh] flex flex-col justify-center bg-brand-red text-white px-6 md:px-12 overflow-hidden pt-28 pb-16 md:pt-0 md:pb-0">
         
         <!-- Subtle Pattern/Texture -->
         <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 40px 40px;"></div>
@@ -237,7 +237,7 @@
         <div class="max-w-7xl mx-auto w-full z-10 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
             <div class="gsap-fade-up">
                 <p class="uppercase tracking-[0.4em] text-xs mb-8 font-sans font-medium text-white/70">Matthew 28:19</p>
-                <h1 class="font-serif text-6xl md:text-7xl lg:text-8xl leading-[0.95] mb-8">
+                <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-8xl leading-[0.95] mb-7 md:mb-8">
                     Church<br>
                     <span class="italic font-light opacity-80">Services.</span>
                 </h1>
@@ -565,28 +565,42 @@
             gsap.registerPlugin(ScrollTrigger);
         }
 
-        // --- JavaScript Logic (Defensive Coding) ---
-        
-        // 1. Navbar Color Logic
-        const nav = document.getElementById("navbar");
-        const menuBtn = document.getElementById("menu-btn");
-        
-	        function updateNav() {
-	            // Guard clause: if elements don't exist, stop.
-	            if (!nav || !menuBtn) return;
-
-	            if (window.scrollY > 50) {
-	                nav.classList.add("bg-brand-red", "text-white", "py-4");
-	                nav.classList.remove("py-6");
-	            } else {
-	                nav.classList.add("bg-brand-red", "text-white", "py-6");
-	                nav.classList.remove("py-4");
-	            }
+	        // --- JavaScript Logic (Defensive Coding) ---
+	        const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+	        const THEME_COLORS = {
+	            hero: '#85151C', // brand.red
+	            menu: '#F4F2EE'  // brand.cream
+	        };
+	        function setThemeColor(color) {
+	            if (!themeColorMeta || !color) return;
+	            if (themeColorMeta.content !== color) themeColorMeta.content = color;
 	        }
-        
-        window.addEventListener("scroll", updateNav);
-        // Run once on load to set initial state
-        updateNav();
+	        
+	        // 1. Navbar Color Logic
+	        const nav = document.getElementById("navbar");
+	        const menuBtn = document.getElementById("menu-btn");
+	        let isMenuOpen = false;
+	        
+		        function updateNav() {
+		            // Guard clause: if elements don't exist, stop.
+		            if (!nav || !menuBtn) return;
+		            // If the menu is open, keep the browser UI bars matching the menu.
+		            if (isMenuOpen) return;
+
+		            if (window.scrollY > 50) {
+		                nav.classList.add("bg-brand-red", "text-white", "py-4");
+		                nav.classList.remove("py-6");
+		                setThemeColor(THEME_COLORS.hero);
+		            } else {
+		                nav.classList.add("bg-brand-red", "text-white", "py-6");
+		                nav.classList.remove("py-4");
+		                setThemeColor(THEME_COLORS.hero);
+		            }
+		        }
+	        
+	        window.addEventListener("scroll", updateNav, { passive: true });
+	        // Run once on load to set initial state
+	        updateNav();
 
         // 2. Animations
         if (typeof gsap !== 'undefined') {
@@ -621,21 +635,21 @@
         }
 
         // 4. Menu Logic
-        const closeMenuBtn = document.getElementById('close-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        const mobileLinks = document.querySelectorAll('.mobile-link');
-        let isMenuOpen = false;
-        requestAnimationFrame(() => mobileMenu?.classList.remove('invisible'));
+	        const closeMenuBtn = document.getElementById('close-menu-btn');
+	        const mobileMenu = document.getElementById('mobile-menu');
+	        const mobileLinks = document.querySelectorAll('.mobile-link');
+	        requestAnimationFrame(() => mobileMenu?.classList.remove('invisible'));
 
-        function openMenu() {
-            if (!mobileMenu) return;
-            isMenuOpen = true;
-            mobileMenu.removeAttribute("data-preload");
-            mobileMenu.style.pointerEvents = "auto";
-            mobileMenu.removeAttribute("data-preload");
-            mobileMenu.style.pointerEvents = "auto";
-mobileMenu.classList.remove('invisible');
-mobileMenu.classList.remove('translate-x-full');
+	        function openMenu() {
+	            if (!mobileMenu) return;
+	            isMenuOpen = true;
+	            setThemeColor(THEME_COLORS.menu);
+	            mobileMenu.removeAttribute("data-preload");
+	            mobileMenu.style.pointerEvents = "auto";
+	            mobileMenu.removeAttribute("data-preload");
+	            mobileMenu.style.pointerEvents = "auto";
+	mobileMenu.classList.remove('invisible');
+	mobileMenu.classList.remove('translate-x-full');
             document.body.classList.add('overflow-hidden');
             document.documentElement.classList.add('overflow-hidden');
 
@@ -652,14 +666,14 @@ mobileMenu.classList.remove('translate-x-full');
         }
 
         
-        function closeMenu() {
-            if (!mobileMenu) return;
-            isMenuOpen = false;
-            mobileMenu.classList.add('translate-x-full');
-            document.body.classList.remove('overflow-hidden');
-            document.documentElement.classList.remove('overflow-hidden');
-            updateNav(); // Reset navbar color
-        }
+	        function closeMenu() {
+	            if (!mobileMenu) return;
+	            isMenuOpen = false;
+	            mobileMenu.classList.add('translate-x-full');
+	            document.body.classList.remove('overflow-hidden');
+	            document.documentElement.classList.remove('overflow-hidden');
+	            updateNav(); // Reset navbar and theme color
+	        }
 
         if (menuBtn) {
             menuBtn.addEventListener('click', openMenu);
