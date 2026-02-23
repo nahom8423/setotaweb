@@ -110,15 +110,20 @@
     <div class="cursor-outline hidden md:block"></div>
 
     <!-- Navigation -->
-    <nav class="fixed w-full z-40 transition-all duration-300 py-6 px-6 md:px-12 flex justify-between items-center text-white bg-brand-cream text-brand-dark" id="navbar">
-        <a href="../index.html" class="text-2xl font-serif font-bold tracking-tighter relative z-50">
-            ATLABO.
+    <nav class="fixed w-full z-40 transition-all duration-300 py-6 px-6 md:px-12 flex justify-between items-center text-brand-cream" id="navbar">
+        <!-- Logo -->
+        <a href="../index.html" class="relative z-50 flex items-center gap-2">
+            <span class="sr-only">ATLABO Home</span>
+            <span class="w-9 h-9 rounded-full border border-white/30 bg-white/10 overflow-hidden flex-shrink-0">
+                <img src="../atlabologo.jpg" alt="ATLABO logo" class="w-full h-full object-cover">
+            </span>
+            <span class="text-2xl leading-none font-serif font-bold tracking-tighter">ATLABO.</span>
         </a>
 
         <div class="hidden md:flex gap-8 lg:gap-12 font-sans text-sm tracking-wide font-medium" id="nav-links">
             <a href="../aboutus.html" class="nav-link hover:text-brand-red transition-colors">ABOUT</a>
             <a href="../index.html#gatherings" class="nav-link hover:text-brand-red transition-colors">LIVE</a>
-            <a href="sermons.html" class="nav-link active-link border-b border-brand-red text-brand-red">SERMONS</a>
+            <a href="sermons.html" class="nav-link active-link text-brand-red">SERMONS</a>
             <a href="../blog/blog.html" class="nav-link hover:text-brand-red transition-colors">BLOG</a>
             <a href="../gallery/gallery.html" class="nav-link hover:text-brand-red transition-colors">GALLERY</a>
             <a href="../services.html" class="nav-link hover:text-brand-red transition-colors">SERVICES</a>
@@ -126,7 +131,7 @@
             <a href="../contactus.html" class="nav-link hover:text-brand-red transition-colors">VISIT</a>
         </div>
 
-        <button id="menu-btn" class="z-50 relative group w-8 h-6 flex flex-col justify-between cursor-pointer text-white">
+        <button id="menu-btn" class="z-50 relative group w-8 h-6 flex flex-col justify-between cursor-pointer">
             <span class="w-full h-[2px] bg-current transition-all duration-300 origin-right group-hover:-translate-x-1"></span>
             <span class="w-full h-[2px] bg-current transition-all duration-300 group-hover:w-3/4 ml-auto"></span>
             <span class="w-full h-[2px] bg-current transition-all duration-300 origin-right group-hover:-translate-x-1"></span>
@@ -518,23 +523,21 @@
         lucide.createIcons();
         gsap.registerPlugin(ScrollTrigger, Flip);
 
-        // --- Navbar Color Logic ---
+        // --- Navbar Color Logic (Index-style: transparent on hero, glass after scroll) ---
         const nav = document.getElementById("navbar");
         const menuBtn = document.getElementById("menu-btn");
         
-                function updateNav() {
-            if (!nav) return;
-            nav.classList.add('bg-brand-cream', 'text-brand-dark');
-            nav.classList.add('border-b', 'border-brand-dark/10');
+        function updateNav() {
+            if (!nav || !menuBtn) return;
             if (window.scrollY > 50) {
-                nav.classList.add('py-4');
-                nav.classList.remove('py-6');
+                nav.classList.add("bg-white/80", "backdrop-blur-md", "py-4", "text-brand-dark");
+                nav.classList.remove("py-6", "text-brand-cream");
             } else {
-                nav.classList.add('py-6');
-                nav.classList.remove('py-4');
+                nav.classList.remove("bg-white/80", "backdrop-blur-md", "py-4", "text-brand-dark");
+                nav.classList.add("py-6", "text-brand-cream");
             }
         }
-        window.addEventListener("scroll", updateNav);
+        window.addEventListener("scroll", updateNav, { passive: true });
         updateNav();
 
         // --- Animations ---
