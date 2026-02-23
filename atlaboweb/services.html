@@ -761,14 +761,21 @@
 
             const monthlyEthiopianDays = new Set([5, 12, 21, 29]);
 
-            const imageMap = {
-                // Prefer a local image; if it isn't present in a deployment, the <img onerror> fallback will kick in.
-                weekly: "images/C9A0BE00-26A7-46E4-9270-D090A8423A66.jpeg",
-                friday: "https://images.unsplash.com/photo-1491841550275-ad7854e35ca6?q=80&w=1974&auto=format&fit=crop",
-                saturday: "https://images.unsplash.com/photo-1438232992991-995b7058bbb3?q=80&w=2073&auto=format&fit=crop",
-                monthly: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?q=80&w=2070&auto=format&fit=crop",
-                quiet: "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?q=80&w=2069&auto=format&fit=crop"
-            };
+	            const imageMap = {
+	                // Prefer a local image; if it isn't present in a deployment, the <img onerror> fallback will kick in.
+	                weekly: "images/C9A0BE00-26A7-46E4-9270-D090A8423A66.jpeg",
+	                friday: "https://images.unsplash.com/photo-1491841550275-ad7854e35ca6?q=80&w=1974&auto=format&fit=crop",
+	                saturday: "https://images.unsplash.com/photo-1438232992991-995b7058bbb3?q=80&w=2073&auto=format&fit=crop",
+	                monthly: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?q=80&w=2070&auto=format&fit=crop",
+	                lent: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?q=80&w=2232&auto=format&fit=crop",
+	                feast: "https://images.unsplash.com/photo-1517935706615-2717063c2225?q=80&w=2232&auto=format&fit=crop",
+	                palm: "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?q=80&w=2069&auto=format&fit=crop",
+	                easter: "https://images.unsplash.com/photo-1526800544336-d04f0cbfd700?q=80&w=2232&auto=format&fit=crop",
+	                holyweek: "https://images.unsplash.com/photo-1491841550275-ad7854e35ca6?q=80&w=1974&auto=format&fit=crop",
+	                ascension: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?q=80&w=2232&auto=format&fit=crop",
+	                pentecost: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?q=80&w=2070&auto=format&fit=crop",
+	                quiet: "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?q=80&w=2069&auto=format&fit=crop"
+	            };
 
             const gregMonthFormatter = new Intl.DateTimeFormat('en-US', {
                 month: 'long',
@@ -843,7 +850,7 @@
                 return convert(value) || String(value);
             }
 
-            function getEthiopianParts(date) {
+	            function getEthiopianParts(date) {
                 if (
                     !ethiopicNumericFormatter ||
                     typeof ethiopicNumericFormatter.formatToParts !== 'function' ||
@@ -863,58 +870,307 @@
                     return null;
                 }
 
-                return {
-                    day: Number(dayPart.value),
-                    month: monthPart.value,
-                    year: Number(yearPart.value),
-                    dayAmharic: toEthiopicNumeral(Number(dayPart.value)),
-                    yearAmharic: toEthiopicNumeral(Number(yearPart.value))
-                };
-            }
+	                return {
+	                    day: Number(dayPart.value),
+	                    month: monthPart.value,
+	                    year: Number(yearPart.value),
+	                    dayAmharic: toEthiopicNumeral(Number(dayPart.value)),
+	                    yearAmharic: toEthiopicNumeral(Number(yearPart.value))
+	                };
+	            }
 
-            function getEventsForDate(date) {
-                const events = [];
-                const weekday = date.getUTCDay();
-                const ethiopian = getEthiopianParts(date);
+	            function addDaysUTC(date, deltaDays) {
+	                const d = new Date(date.getTime());
+	                d.setUTCDate(d.getUTCDate() + deltaDays);
+	                return toUtcDate(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+	            }
 
-                if (weekday === 0) {
-                    events.push({
-                        kind: 'weekly',
-                        title: 'Sunday Service',
-                        time: '5:00AM - 11:00AM',
-                        desc: 'Litany, Liturgy, Sermon and Other Services.'
-                    });
-                }
+	            function isSameDayUTC(a, b) {
+	                return (
+	                    a.getUTCFullYear() === b.getUTCFullYear() &&
+	                    a.getUTCMonth() === b.getUTCMonth() &&
+	                    a.getUTCDate() === b.getUTCDate()
+	                );
+	            }
 
-                if (weekday === 5) {
-                    events.push({
-                        kind: 'friday',
-                        title: 'Friday Service',
-                        time: '6:00PM - 7:30PM',
-                        desc: 'Evening prayer and Sermon.'
-                    });
-                }
+	            // Gregorian/Julian calendar day difference for the given year.
+	            // 1900-2099: 13 days.
+	            function julianToGregorianDeltaDays(year) {
+	                return Math.floor(year / 100) - Math.floor(year / 400) - 2;
+	            }
 
-                if (weekday === 6) {
-                    events.push({
-                        kind: 'saturday',
-                        title: 'Saturday Service',
-                        time: '6:00AM - 7:30AM',
-                        desc: 'Morning prayers, Litany and Other Services.'
-                    });
-                }
+	            // Orthodox Easter: compute Julian Easter, then convert to Gregorian.
+	            function orthodoxEasterUTC(year) {
+	                const a = year % 4;
+	                const b = year % 7;
+	                const c = year % 19;
+	                const d = (19 * c + 15) % 30;
+	                const e = (2 * a + 4 * b - d + 34) % 7;
+	                const month = Math.floor((d + e + 114) / 31); // 3=March, 4=April (Julian)
+	                const day = ((d + e + 114) % 31) + 1;
+	                const julianDate = toUtcDate(year, month - 1, day);
+	                return addDaysUTC(julianDate, julianToGregorianDeltaDays(year));
+	            }
 
-                if (ethiopian && monthlyEthiopianDays.has(ethiopian.day)) {
-                    events.push({
-                        kind: 'monthly',
-                        title: `የ${ethiopian.dayAmharic} ቀን አገልግሎት`,
-                        time: '6:00AM - 9:30AM',
-                        desc: 'Observed every Ethiopian month on ፭, ፲፪, ፳፩, and ፳፱.'
-                    });
-                }
+	            function inRangeUTC(date, start, end) {
+	                return date.getTime() >= start.getTime() && date.getTime() <= end.getTime();
+	            }
 
-                return { events, ethiopian };
-            }
+	            function normalizeEthiopianMonthKey(monthName) {
+	                const m = (monthName || "").toString();
+	                if (m.includes("መስከረም")) return "meskerem";
+	                if (m.includes("ጥቅምት")) return "tikimt";
+	                if (m.includes("ህዳር") || m.includes("ኅዳር")) return "hidar";
+	                if (m.includes("ታህሣሥ") || m.includes("ታህሳስ")) return "tahsas";
+	                if (m.includes("ጥር")) return "tir";
+	                if (m.includes("የካቲት")) return "yekatit";
+	                if (m.includes("መጋቢት")) return "megabit";
+	                if (m.includes("ሚያዝያ")) return "miyazya";
+	                if (m.includes("ግንቦት")) return "ginbot";
+	                if (m.includes("ሰኔ")) return "sene";
+	                if (m.includes("ሐምሌ") || m.includes("ሃምሌ")) return "hamle";
+	                if (m.includes("ነሐሴ") || m.includes("ነሃሴ")) return "nehase";
+	                if (m.includes("ጳጉሜ")) return "pagumen";
+	                return "";
+	            }
+
+	            const LENT_SUNDAY_NAMES_2026 = new Map([
+	                ["2026-02-15", "ዘወረደ (Zewerede)"],
+	                ["2026-02-22", "ቅድስት (Qiddist)"],
+	                ["2026-03-01", "ምኩራብ (Mekurab)"],
+	                ["2026-03-08", "መጥስጋዕ (Metsage)"],
+	                ["2026-03-15", "ደብረ ዘይት (Debre Zeit)"],
+	                ["2026-03-22", "ገብርሄር (Gebre Hear)"],
+	                ["2026-03-29", "ኒቆዲሞስ (Nicodemus)"],
+	                ["2026-04-05", "ሆሣዕና (Hosanna)"]
+	            ]);
+
+	            function ymdUTC(date) {
+	                const y = date.getUTCFullYear();
+	                const m = String(date.getUTCMonth() + 1).padStart(2, "0");
+	                const d = String(date.getUTCDate()).padStart(2, "0");
+	                return `${y}-${m}-${d}`;
+	            }
+
+	            function getEventsForDate(date) {
+	                const events = [];
+	                const weekday = date.getUTCDay();
+	                const ethiopian = getEthiopianParts(date);
+	                const year = date.getUTCFullYear();
+
+	                const easter = orthodoxEasterUTC(year);
+	                const palmSunday = addDaysUTC(easter, -7);
+	                const holyThursday = addDaysUTC(easter, -3);
+	                const goodFriday = addDaysUTC(easter, -2);
+	                const holySaturday = addDaysUTC(easter, -1);
+	                const ascension = addDaysUTC(easter, 39);
+	                const pentecost = addDaysUTC(easter, 49);
+
+	                // Great Lent in 2026 context (computed from Easter): starts 55 days before Easter.
+	                const greatLentStart = addDaysUTC(easter, -55);
+	                const lentWeekdayEnd = addDaysUTC(palmSunday, -2); // Friday before Palm Sunday
+	                const afterFirstWeekStart = addDaysUTC(greatLentStart, 7); // Monday after first Lent week
+
+	                const isGreatLent = inRangeUTC(date, greatLentStart, addDaysUTC(easter, -1));
+	                const isHolyWeekWindow = inRangeUTC(date, addDaysUTC(palmSunday, 1), addDaysUTC(easter, -1));
+
+	                // Movable feasts (images and titles take priority over regular services).
+	                if (isSameDayUTC(date, palmSunday)) {
+	                    events.push({
+	                        kind: 'palm',
+	                        priority: 110,
+	                        category: 'feast',
+	                        title: 'ሆሣዕና (Palm Sunday)',
+	                        time: 'Mahlet 1:00AM • Divine Liturgy 5:00AM - 11:00AM',
+	                        desc: 'Palm Sunday (Hosanna) in the Orthodox calendar.'
+	                    });
+	                }
+
+	                if (isSameDayUTC(date, holyThursday)) {
+	                    events.push({
+	                        kind: 'holyweek',
+	                        priority: 105,
+	                        category: 'feast',
+	                        title: 'ጸሎተ ሐሙስ (Holy Thursday)',
+	                        time: 'Foot Washing 9:00AM - 10:00AM • Divine Liturgy 11:45AM - 2:30PM',
+	                        desc: 'Holy Thursday service and Divine Liturgy.'
+	                    });
+	                }
+
+	                if (isSameDayUTC(date, goodFriday)) {
+	                    events.push({
+	                        kind: 'holyweek',
+	                        priority: 105,
+	                        category: 'feast',
+	                        title: 'ስቅለት (Good Friday)',
+	                        time: '6:00AM - 6:30PM',
+	                        desc: 'Commemoration of the Crucifixion of our Lord.'
+	                    });
+	                }
+
+	                if (isSameDayUTC(date, holySaturday)) {
+	                    events.push({
+	                        kind: 'holyweek',
+	                        priority: 102,
+	                        category: 'feast',
+	                        title: 'ቅዳሜ ማኅሌት (Holy Saturday)',
+	                        time: 'Open for Prayer',
+	                        desc: 'Holy Saturday vigil and preparation for Pascha.'
+	                    });
+	                }
+
+	                if (isSameDayUTC(date, easter)) {
+	                    events.push({
+	                        kind: 'easter',
+	                        priority: 120,
+	                        category: 'feast',
+	                        title: 'ትንሣኤ (Easter / Pascha)',
+	                        time: 'Mahlet & Divine Liturgy 7:00PM - 2:30AM',
+	                        desc: 'The Feast of the Resurrection (Tinsae).'
+	                    });
+	                }
+
+	                if (isSameDayUTC(date, ascension)) {
+	                    events.push({
+	                        kind: 'ascension',
+	                        priority: 100,
+	                        category: 'feast',
+	                        title: 'ዕርገት (Ascension)',
+	                        time: 'Mahlet & Divine Liturgy',
+	                        desc: 'The Feast of the Ascension of our Lord.'
+	                    });
+	                }
+
+	                if (isSameDayUTC(date, pentecost)) {
+	                    events.push({
+	                        kind: 'pentecost',
+	                        priority: 100,
+	                        category: 'feast',
+	                        title: 'ጵራቅሊጦስ (Pentecost)',
+	                        time: 'Mahlet 2:00AM • Divine Liturgy 5:00AM - 11:00AM',
+	                        desc: 'The Feast of Pentecost (Paraklitos).'
+	                    });
+	                }
+
+	                if (weekday === 0) {
+	                    events.push({
+	                        kind: 'weekly',
+	                        priority: 10,
+	                        category: 'weekly',
+	                        title: 'Sunday Service',
+	                        time: '5:00AM - 11:00AM',
+	                        desc: 'Litany, Liturgy, Sermon and Other Services.'
+	                    });
+	                }
+
+	                if (weekday === 5) {
+	                    events.push({
+	                        kind: 'friday',
+	                        priority: 10,
+	                        category: 'weekly',
+	                        title: 'Friday Service',
+	                        time: '6:00PM - 7:30PM',
+	                        desc: 'Evening prayer and Sermon.'
+	                    });
+	                }
+
+	                if (weekday === 6) {
+	                    events.push({
+	                        kind: 'saturday',
+	                        priority: 10,
+	                        category: 'weekly',
+	                        title: 'Saturday Service',
+	                        time: '6:00AM - 7:30AM',
+	                        desc: 'Morning prayers, Litany and Other Services.'
+	                    });
+	                }
+
+	                // Great Lent weekday liturgy (Mon-Fri) until the Friday before Palm Sunday.
+	                if (inRangeUTC(date, greatLentStart, lentWeekdayEnd) && weekday >= 1 && weekday <= 5) {
+	                    events.push({
+	                        kind: 'lent',
+	                        priority: 50,
+	                        category: 'lent',
+	                        title: 'Great Lent Weekday Divine Liturgy',
+	                        time: '6:00AM - 8:30AM',
+	                        desc: 'Weekday Divine Liturgy during Great Lent.'
+	                    });
+
+	                    if (date.getTime() >= afterFirstWeekStart.getTime()) {
+	                        events.push({
+	                            kind: 'lent',
+	                            priority: 49,
+	                            category: 'lent',
+	                            title: 'ጸሎተ ምህላ (Supplication Prayer)',
+	                            time: '6:00PM - 7:30PM',
+	                            desc: 'Evening prayer service during Great Lent.'
+	                        });
+	                    }
+	                }
+
+	                // Starting from Qiddist (2nd Sunday of Great Lent) through Palm Sunday.
+	                if (weekday === 0 && isGreatLent) {
+	                    const label = LENT_SUNDAY_NAMES_2026.get(ymdUTC(date));
+	                    if (label) {
+	                        events.push({
+	                            kind: 'lent',
+	                            priority: 60,
+	                            category: 'lent',
+	                            title: `የጾም እሁድ: ${label}`,
+	                            time: 'ሰዓታት 2:00AM - 6:00AM • Divine Liturgy 5:00AM - 11:00AM',
+	                            desc: 'Great Lent Sunday service rhythm.'
+	                        });
+	                    }
+	                }
+
+	                // Ethiopian calendar feasts tied to the 5th of the month.
+	                if (ethiopian && ethiopian.day === 5) {
+	                    const monthKey = normalizeEthiopianMonthKey(ethiopian.month);
+	                    const isFastDay = weekday === 3 || weekday === 5; // Wed/Fri
+	                    const fastLiturgyTime = '11:45AM - 2:30PM';
+
+	                    if (monthKey === "tikimt" || monthKey === "megabit") {
+	                        events.push({
+	                            kind: 'feast',
+	                            priority: 95,
+	                            category: 'feast',
+	                            title: 'ዓመታዊ በዓል | አቡነ ገብረ መንፈስ ቅዱስ',
+	                            time: `Mahlet 12:00AM - 6:00AM • Divine Liturgy ${isFastDay ? fastLiturgyTime : '6:00AM - 10:00AM'}`,
+	                            desc: 'Major annual feast on Tikimt 5 and Megabit 5.'
+	                        });
+	                    } else if (monthKey === "hamle") {
+	                        events.push({
+	                            kind: 'feast',
+	                            priority: 95,
+	                            category: 'feast',
+	                            title: 'ዓመታዊ በዓል | ጴጥሮስ ወጳውሎስ (Peter & Paul)',
+	                            time: `Mahlet 12:00AM - 6:00AM • Divine Liturgy ${isFastDay ? fastLiturgyTime : '6:00AM - 10:00AM'}`,
+	                            desc: 'Annual feast on Hamle 5.'
+	                        });
+	                    } else {
+	                        events.push({
+	                            kind: 'monthly',
+	                            priority: 80,
+	                            category: 'feast',
+	                            title: 'ወርሃዊ መታሰቢያ | አቡነ ገብረ መንፈስ ቅዱስ',
+	                            time: isFastDay ? fastLiturgyTime : '6:00AM - 9:30AM',
+	                            desc: 'Commemoration on the 5th of every Ethiopian month.'
+	                        });
+	                    }
+	                } else if (ethiopian && monthlyEthiopianDays.has(ethiopian.day)) {
+	                    const isFastDay = weekday === 3 || weekday === 5; // Wed/Fri
+	                    events.push({
+	                        kind: 'monthly',
+	                        priority: 30,
+	                        category: 'monthly',
+	                        title: `የ${ethiopian.dayAmharic} ቀን አገልግሎት`,
+	                        time: isFastDay ? '11:45AM - 2:30PM' : '6:00AM - 9:30AM',
+	                        desc: 'Observed every Ethiopian month on ፭, ፲፪, ፳፩, and ፳፱.'
+	                    });
+	                }
+
+	                return { events, ethiopian };
+	            }
 
             function formatEthiopianLabel(ethiopian) {
                 if (!ethiopian) {
@@ -924,26 +1180,38 @@
                 return `${ethiopian.month} ${ethiopian.dayAmharic}፣ ${ethiopian.yearAmharic}`;
             }
 
-            function getPrimaryEvent(events) {
-                if (!events.length) return null;
-                return events.find((event) => event.kind === 'monthly') || events[0];
-            }
+	            function getPrimaryEvent(events) {
+	                if (!events.length) return null;
+	                // Pick the highest-priority event so feast/season images override regular services.
+	                const sorted = [...events].sort((a, b) => (b.priority || 0) - (a.priority || 0));
+	                return sorted[0] || null;
+	            }
 
-            function updateCalendarCard(date) {
-                const { events, ethiopian } = getEventsForDate(date);
-                const primary = getPrimaryEvent(events);
+	            function updateCalendarCard(date) {
+	                const { events, ethiopian } = getEventsForDate(date);
+	                const primary = getPrimaryEvent(events);
 
                 infoDate.textContent = gregDateFormatter.format(date);
                 infoEthiopian.textContent = formatEthiopianLabel(ethiopian);
 
-                if (primary) {
-                    const uniqueTimes = [...new Set(events.map((event) => event.time))];
-                    infoBadge.className = 'px-4 py-1.5 bg-brand-red text-white text-xs font-bold uppercase tracking-wider rounded-full shadow-sm';
-                    infoBadge.textContent = events.length > 1 ? 'Multiple Services' : 'Service Day';
-                    infoTitle.textContent = primary.title;
-                    infoTime.textContent = uniqueTimes.join(' • ');
-                    infoDesc.textContent = events.map((event) => event.desc).join(' ');
-                    cardBg.src = imageMap[primary.kind] || imageMap.weekly;
+	                if (primary) {
+	                    const uniqueTimes = [...new Set(events.map((event) => event.time))];
+	                    const hasLent = events.some((event) => event.category === 'lent');
+	                    const hasFeast = events.some((event) => event.category === 'feast');
+	                    infoBadge.className = 'px-4 py-1.5 bg-brand-red text-white text-xs font-bold uppercase tracking-wider rounded-full shadow-sm';
+	                    if (hasLent && hasFeast) {
+	                        infoBadge.textContent = 'Great Lent + Feast';
+	                    } else if (hasLent) {
+	                        infoBadge.textContent = 'Great Lent';
+	                    } else if (hasFeast) {
+	                        infoBadge.textContent = 'Feast Day';
+	                    } else {
+	                        infoBadge.textContent = events.length > 1 ? 'Multiple Services' : 'Service Day';
+	                    }
+	                    infoTitle.textContent = primary.title;
+	                    infoTime.textContent = uniqueTimes.join(' • ');
+	                    infoDesc.textContent = events.map((event) => event.desc).join(' ');
+	                    cardBg.src = imageMap[primary.kind] || imageMap.weekly;
                 } else {
                     infoBadge.className = 'px-4 py-1.5 bg-white/10 text-white/70 text-xs font-bold uppercase tracking-wider rounded-full shadow-sm';
                     infoBadge.textContent = 'Quiet Day';
