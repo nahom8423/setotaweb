@@ -65,6 +65,11 @@
         ::-webkit-scrollbar-thumb { background: #85151C; border-radius: 4px; }
         ::-webkit-scrollbar-thumb:hover { background: #600f14; }
 
+
+        @media (pointer: coarse) {
+            ::-webkit-scrollbar { width: 12px; height: 12px; }
+            ::-webkit-scrollbar-thumb { border: 3px solid transparent; background-clip: padding-box; }
+        }
         body { background-color: #F4F2EE; color: #1a1a1a; overflow-x: hidden; }
 
         /* Custom Cursor */
@@ -109,20 +114,20 @@
     <div class="cursor-outline hidden md:block"></div>
 
     <!-- Navigation -->
-    <nav class="fixed w-full z-40 transition-all duration-300 py-6 px-6 md:px-12 flex justify-between items-center text-brand-dark" id="navbar">
-        <a href="../index.html" class="text-2xl font-serif font-bold tracking-tighter relative z-50 mix-blend-difference">
+    <nav class="fixed w-full z-40 transition-all duration-300 py-6 px-6 md:px-12 flex justify-between items-center text-brand-dark bg-brand-cream text-brand-dark" id="navbar">
+        <a href="../index.html" class="text-2xl font-serif font-bold tracking-tighter relative z-50">
             ATLABO.
         </a>
 
         <div class="hidden md:flex gap-8 lg:gap-12 font-sans text-sm tracking-wide font-medium" id="nav-links">
             <a href="../aboutus.html" class="nav-link hover:text-brand-red transition-colors">ABOUT</a>
             <a href="../index.html#gatherings" class="nav-link hover:text-brand-red transition-colors">LIVE</a>
-            <a href="../index.html#sermons" class="nav-link hover:text-brand-red transition-colors">SERMONS</a>
+            <a href="../sermons/sermons.html" class="nav-link hover:text-brand-red transition-colors">SERMONS</a>
             <a href="blog.html" class="nav-link active-link border-b border-brand-red text-brand-red">BLOG</a>
             <a href="../gallery/gallery.html" class="nav-link hover:text-brand-red transition-colors">GALLERY</a>
             <a href="../services.html" class="nav-link hover:text-brand-red transition-colors">SERVICES</a>
             <a href="../donate.html" class="nav-link hover:text-brand-red transition-colors hidden lg:block">DONATE</a>
-            <a href="../index.html#contact" class="nav-link hover:text-brand-red transition-colors">VISIT</a>
+            <a href="../contactus.html" class="nav-link hover:text-brand-red transition-colors">VISIT</a>
         </div>
 
         <button id="menu-btn" class="z-50 relative group w-8 h-6 flex flex-col justify-between cursor-pointer text-brand-dark">
@@ -144,12 +149,11 @@
         <div class="flex-1 px-6 md:px-12 pb-10 md:pb-12 lg:pb-0 max-w-[1600px] w-full mx-auto flex flex-col justify-center lg:justify-start lg:pt-6">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24">
                 <div class="lg:col-span-5 flex flex-col gap-4 md:gap-6">
-                    <a href="../aboutus.html" class="menu-item-lg mobile-link font-serif text-5xl md:text-6xl xl:text-7xl text-brand-dark hover:text-brand-red transition-colors">About</a>
+                    <a href="../aboutus.html" class="menu-item-lg mobile-link font-serif text-5xl md:text-6xl xl:text-7xl text-brand-dark hover:text-brand-red transition-colors">About Us</a>
+                    <a href="../services.html" class="menu-item-lg mobile-link font-serif text-5xl md:text-6xl xl:text-7xl text-brand-dark hover:text-brand-red transition-colors">Services</a>
                     <a href="../sermons/sermons.html" class="menu-item-lg mobile-link font-serif text-5xl md:text-6xl xl:text-7xl text-brand-dark hover:text-brand-red transition-colors">Sermons</a>
                     <a href="../blog/blog.html" class="menu-item-lg mobile-link font-serif text-5xl md:text-6xl xl:text-7xl text-brand-dark hover:text-brand-red transition-colors">Blog</a>
                     <a href="../gallery/gallery.html" class="menu-item-lg mobile-link font-serif text-5xl md:text-6xl xl:text-7xl text-brand-dark hover:text-brand-red transition-colors">Gallery</a>
-                    <a href="../donate.html" class="menu-item-lg mobile-link font-serif text-5xl md:text-6xl xl:text-7xl text-brand-dark hover:text-brand-red transition-colors">Donate</a>
-                    <a href="../contactus.html" class="menu-item-lg mobile-link font-serif text-5xl md:text-6xl xl:text-7xl text-brand-dark hover:text-brand-red transition-colors">Contact</a>
                 </div>
 
                 <div class="lg:col-span-7 pt-4 border-t border-brand-dark/10 lg:border-t-0 lg:pl-12">
@@ -187,14 +191,11 @@
                                      <p class="text-brand-dark/60 text-sm">(555) 123-4567</p>
                                  </div>
                                  <div class="flex gap-4">
-                                     <a href="#" class="w-12 h-12 rounded-full border border-brand-dark/20 flex items-center justify-center text-brand-dark hover:bg-brand-red hover:border-brand-red hover:text-white transition-colors">
-                                         <i data-lucide="instagram" class="w-5 h-5"></i>
+                                     <a target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/aboeotc" class="w-12 h-12 rounded-full border border-brand-dark/20 flex items-center justify-center text-brand-dark hover:bg-brand-red hover:border-brand-red hover:text-white transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i>
                                      </a>
-                                     <a href="#" class="w-12 h-12 rounded-full border border-brand-dark/20 flex items-center justify-center text-brand-dark hover:bg-brand-red hover:border-brand-red hover:text-white transition-colors">
-                                         <i data-lucide="facebook" class="w-5 h-5"></i>
+                                     <a target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/share/1Gqcz2eiwk/?mibextid=wwXIfr" class="w-12 h-12 rounded-full border border-brand-dark/20 flex items-center justify-center text-brand-dark hover:bg-brand-red hover:border-brand-red hover:text-white transition-colors"><i data-lucide="facebook" class="w-5 h-5"></i>
                                      </a>
-                                     <a href="#" class="w-12 h-12 rounded-full border border-brand-dark/20 flex items-center justify-center text-brand-dark hover:bg-brand-red hover:border-brand-red hover:text-white transition-colors">
-                                         <i data-lucide="youtube" class="w-5 h-5"></i>
+                                     <a target="_blank" rel="noopener noreferrer" href="https://youtube.com/@atlabo" class="w-12 h-12 rounded-full border border-brand-dark/20 flex items-center justify-center text-brand-dark hover:bg-brand-red hover:border-brand-red hover:text-white transition-colors"><i data-lucide="youtube" class="w-5 h-5"></i>
                                      </a>
                                  </div>
                              </div>
@@ -206,14 +207,14 @@
     </div>
 
     <!-- Header Section -->
-    <header class="pt-48 pb-12 px-6 md:px-12 max-w-7xl mx-auto">
+    <header class="pt-32 sm:pt-40 md:pt-48 pb-10 md:pb-12 px-6 md:px-12 max-w-7xl mx-auto">
         <div class="gsap-fade-up">
             <p id="blog-kicker" class="text-brand-red uppercase tracking-[0.3em] text-xs mb-6 font-sans font-medium">The Blog</p>
-            <h1 class="font-serif text-6xl md:text-8xl leading-[0.9] text-brand-dark max-w-4xl">
+            <h1 class="font-serif text-5xl sm:text-6xl md:text-8xl leading-[0.95] md:leading-[0.9] text-brand-dark max-w-4xl">
                 <span id="blog-heading-prefix">Words of</span> <br>
                 <span id="blog-heading-accent" class="italic text-brand-red">Life.</span>
             </h1>
-            <div class="mt-8 inline-flex items-center rounded-full border border-brand-dark/10 bg-white/80 p-1 shadow-sm">
+            <div class="mt-8 inline-flex items-center rounded-full border border-brand-dark/10 bg-white/80 p-1 shadow-sm max-w-full">
                 <button id="lang-en-btn" data-lang="en" class="px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-colors">English</button>
                 <button id="lang-am-btn" data-lang="am" class="px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-colors">Amharic</button>
             </div>
@@ -221,21 +222,21 @@
     </header>
 
     <!-- Featured Article (Hero) -->
-    <section class="px-6 md:px-12 max-w-[1600px] mx-auto mb-24">
-        <a id="featured-link" href="blogpagetemp.html" class="group relative rounded-3xl overflow-hidden shadow-2xl cursor-pointer block">
-            <div class="aspect-[16/9] md:aspect-[21/9] w-full relative">
+    <section class="px-6 md:px-12 max-w-[1600px] mx-auto mb-16 md:mb-24">
+        <a id="featured-link" href="blogpagetemp.html" class="group relative rounded-2xl md:rounded-3xl overflow-hidden shadow-2xl cursor-pointer block">
+            <div class="aspect-[4/3] sm:aspect-[16/9] md:aspect-[21/9] w-full relative">
                 <img id="featured-image" src="" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" alt="Featured Article">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
             </div>
             
-            <div class="absolute bottom-0 left-0 w-full p-8 md:p-16 flex flex-col md:flex-row justify-between items-end gap-6 text-white">
+            <div class="absolute bottom-0 left-0 w-full p-5 sm:p-8 md:p-16 flex flex-col md:flex-row justify-between items-start md:items-end gap-4 md:gap-6 text-white">
                 <div class="max-w-3xl">
                     <div class="flex items-center gap-3 mb-4">
                         <span id="featured-badge" class="bg-brand-red px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide">Featured</span>
-                        <span id="featured-date" class="text-white/60 text-sm font-medium tracking-wide uppercase"></span>
+                        <span id="featured-date" class="text-white/60 text-xs sm:text-sm font-medium tracking-wide uppercase"></span>
                     </div>
-                    <h2 id="featured-title" class="font-serif text-4xl md:text-6xl leading-tight mb-4 group-hover:text-brand-cream transition-colors"></h2>
-                    <p id="featured-excerpt" class="text-white/80 text-lg md:text-xl leading-relaxed max-w-2xl"></p>
+                    <h2 id="featured-title" class="font-serif text-2xl sm:text-4xl md:text-6xl leading-tight mb-3 sm:mb-4 group-hover:text-brand-cream transition-colors"></h2>
+                    <p id="featured-excerpt" class="hidden sm:block text-white/80 text-sm sm:text-lg md:text-xl leading-relaxed max-w-2xl"></p>
                 </div>
                 <div class="hidden md:block">
                     <span class="w-16 h-16 rounded-full border border-white/30 flex items-center justify-center group-hover:bg-white group-hover:text-brand-dark transition-all duration-300">
@@ -335,9 +336,9 @@
                 <div>
                     <h4 class="font-bold mb-4 text-white">Connect</h4>
                     <ul class="text-white/60 text-sm space-y-2">
-                        <li><a href="#" class="hover:text-brand-red transition-colors">Instagram</a></li>
-                        <li><a href="#" class="hover:text-brand-red transition-colors">Facebook</a></li>
-                        <li><a href="#" class="hover:text-brand-red transition-colors">YouTube</a></li>
+                        <li><a target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/aboeotc" class="hover:text-brand-red transition-colors">Instagram</a></li>
+                        <li><a target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/share/1Gqcz2eiwk/?mibextid=wwXIfr" class="hover:text-brand-red transition-colors">Facebook</a></li>
+                        <li><a target="_blank" rel="noopener noreferrer" href="https://youtube.com/@atlabo" class="hover:text-brand-red transition-colors">YouTube</a></li>
                         <li><a href="../donate.html" class="hover:text-brand-red transition-colors">Donate</a></li>
                         <li><a href="../contactus.html" class="hover:text-brand-red transition-colors">Contact Us</a></li>
                     </ul>
@@ -381,18 +382,16 @@
         const nav = document.getElementById("navbar");
         const menuBtn = document.getElementById("menu-btn");
         
-        function updateNav() {
-            if (!nav || !menuBtn) return;
+                function updateNav() {
+            if (!nav) return;
+            nav.classList.add('bg-brand-cream', 'text-brand-dark');
+            nav.classList.add('border-b', 'border-brand-dark/10');
             if (window.scrollY > 50) {
-                // Scrolled
-                nav.classList.add("bg-white/80", "backdrop-blur-md", "shadow-sm", "py-4", "text-brand-dark");
-                nav.classList.remove("py-6", "text-brand-dark");
-                menuBtn.classList.remove('text-brand-dark'); 
-                // Fix: keep menu button consistent
+                nav.classList.add('py-4');
+                nav.classList.remove('py-6');
             } else {
-                // Top
-                nav.classList.remove("bg-white/80", "backdrop-blur-md", "shadow-sm", "py-4", "text-brand-dark");
-                nav.classList.add("py-6", "text-brand-dark");
+                nav.classList.add('py-6');
+                nav.classList.remove('py-4');
             }
         }
         window.addEventListener("scroll", updateNav);

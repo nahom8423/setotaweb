@@ -64,6 +64,11 @@
         ::-webkit-scrollbar-thumb { background: #85151C; border-radius: 4px; }
         ::-webkit-scrollbar-thumb:hover { background: #600f14; }
 
+
+        @media (pointer: coarse) {
+            ::-webkit-scrollbar { width: 12px; height: 12px; }
+            ::-webkit-scrollbar-thumb { border: 3px solid transparent; background-clip: padding-box; }
+        }
         body { background-color: #F4F2EE; color: #1a1a1a; overflow-x: hidden; }
 
         /* Custom Cursor */
@@ -94,23 +99,27 @@
     <div class="cursor-outline hidden md:block"></div>
 
     <!-- Navigation -->
-    <nav class="fixed w-full z-40 transition-all duration-300 py-6 px-6 md:px-12 flex justify-between items-center text-white" id="navbar">
-        <a href="../index.html" class="text-2xl font-serif font-bold tracking-tighter relative z-50 mix-blend-difference">
-            ATLABO.
+    <nav class="fixed w-full z-40 transition-all duration-300 py-6 px-6 md:px-12 flex justify-between items-center text-brand-cream" id="navbar">
+        <a href="../index.html" class="relative z-50 flex items-center gap-2">
+            <span class="sr-only">ATLABO Home</span>
+            <span class="w-9 h-9 rounded-full border border-white/30 bg-white/10 overflow-hidden flex-shrink-0">
+                <img src="../atlabologo.jpg" alt="ATLABO logo" class="w-full h-full object-cover">
+            </span>
+            <span class="text-2xl leading-none font-serif font-bold tracking-tighter">ATLABO.</span>
         </a>
 
         <div class="hidden md:flex gap-8 lg:gap-12 font-sans text-sm tracking-wide font-medium" id="nav-links">
             <a href="../aboutus.html" class="nav-link hover:text-brand-red transition-colors">ABOUT</a>
             <a href="../index.html#gatherings" class="nav-link hover:text-brand-red transition-colors">LIVE</a>
-            <a href="../index.html#sermons" class="nav-link hover:text-brand-red transition-colors">SERMONS</a>
-            <a href="../index.html#blog" class="nav-link hover:text-brand-red transition-colors">BLOG</a>
+            <a href="../sermons/sermons.html" class="nav-link hover:text-brand-red transition-colors">SERMONS</a>
+            <a href="../blog/blog.html" class="nav-link hover:text-brand-red transition-colors">BLOG</a>
             <a href="gallery.html" class="nav-link active-link border-b border-brand-red text-brand-red">GALLERY</a>
             <a href="../services.html" class="nav-link hover:text-brand-red transition-colors">SERVICES</a>
             <a href="../donate.html" class="nav-link hover:text-brand-red transition-colors hidden lg:block">DONATE</a>
-            <a href="../index.html#contact" class="nav-link hover:text-brand-red transition-colors">VISIT</a>
+            <a href="../contactus.html" class="nav-link hover:text-brand-red transition-colors">VISIT</a>
         </div>
 
-        <button id="menu-btn" class="z-50 relative group w-8 h-6 flex flex-col justify-between cursor-pointer text-white">
+        <button id="menu-btn" class="z-50 relative group w-8 h-6 flex flex-col justify-between cursor-pointer">
             <span class="w-full h-[2px] bg-current transition-all duration-300 origin-right group-hover:-translate-x-1"></span>
             <span class="w-full h-[2px] bg-current transition-all duration-300 group-hover:w-3/4 ml-auto"></span>
             <span class="w-full h-[2px] bg-current transition-all duration-300 origin-right group-hover:-translate-x-1"></span>
@@ -129,12 +138,11 @@
         <div class="flex-1 px-6 md:px-12 pb-10 md:pb-12 lg:pb-0 max-w-[1600px] w-full mx-auto flex flex-col justify-center lg:justify-start lg:pt-6">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24">
                 <div class="lg:col-span-5 flex flex-col gap-4 md:gap-6">
-                    <a href="../aboutus.html" class="menu-item-lg mobile-link font-serif text-5xl md:text-6xl xl:text-7xl text-brand-dark hover:text-brand-red transition-colors">About</a>
+                    <a href="../aboutus.html" class="menu-item-lg mobile-link font-serif text-5xl md:text-6xl xl:text-7xl text-brand-dark hover:text-brand-red transition-colors">About Us</a>
+                    <a href="../services.html" class="menu-item-lg mobile-link font-serif text-5xl md:text-6xl xl:text-7xl text-brand-dark hover:text-brand-red transition-colors">Services</a>
                     <a href="../sermons/sermons.html" class="menu-item-lg mobile-link font-serif text-5xl md:text-6xl xl:text-7xl text-brand-dark hover:text-brand-red transition-colors">Sermons</a>
                     <a href="../blog/blog.html" class="menu-item-lg mobile-link font-serif text-5xl md:text-6xl xl:text-7xl text-brand-dark hover:text-brand-red transition-colors">Blog</a>
                     <a href="../gallery/gallery.html" class="menu-item-lg mobile-link font-serif text-5xl md:text-6xl xl:text-7xl text-brand-dark hover:text-brand-red transition-colors">Gallery</a>
-                    <a href="../donate.html" class="menu-item-lg mobile-link font-serif text-5xl md:text-6xl xl:text-7xl text-brand-dark hover:text-brand-red transition-colors">Donate</a>
-                    <a href="../contactus.html" class="menu-item-lg mobile-link font-serif text-5xl md:text-6xl xl:text-7xl text-brand-dark hover:text-brand-red transition-colors">Contact</a>
                 </div>
 
                 <div class="lg:col-span-7 pt-4 border-t border-brand-dark/10 lg:border-t-0 lg:pl-12">
@@ -172,14 +180,11 @@
                                      <p class="text-brand-dark/60 text-sm">(555) 123-4567</p>
                                  </div>
                                  <div class="flex gap-4">
-                                     <a href="#" class="w-12 h-12 rounded-full border border-brand-dark/20 flex items-center justify-center text-brand-dark hover:bg-brand-red hover:border-brand-red hover:text-white transition-colors">
-                                         <i data-lucide="instagram" class="w-5 h-5"></i>
+                                     <a target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/aboeotc" class="w-12 h-12 rounded-full border border-brand-dark/20 flex items-center justify-center text-brand-dark hover:bg-brand-red hover:border-brand-red hover:text-white transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i>
                                      </a>
-                                     <a href="#" class="w-12 h-12 rounded-full border border-brand-dark/20 flex items-center justify-center text-brand-dark hover:bg-brand-red hover:border-brand-red hover:text-white transition-colors">
-                                         <i data-lucide="facebook" class="w-5 h-5"></i>
+                                     <a target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/share/1Gqcz2eiwk/?mibextid=wwXIfr" class="w-12 h-12 rounded-full border border-brand-dark/20 flex items-center justify-center text-brand-dark hover:bg-brand-red hover:border-brand-red hover:text-white transition-colors"><i data-lucide="facebook" class="w-5 h-5"></i>
                                      </a>
-                                     <a href="#" class="w-12 h-12 rounded-full border border-brand-dark/20 flex items-center justify-center text-brand-dark hover:bg-brand-red hover:border-brand-red hover:text-white transition-colors">
-                                         <i data-lucide="youtube" class="w-5 h-5"></i>
+                                     <a target="_blank" rel="noopener noreferrer" href="https://youtube.com/@atlabo" class="w-12 h-12 rounded-full border border-brand-dark/20 flex items-center justify-center text-brand-dark hover:bg-brand-red hover:border-brand-red hover:text-white transition-colors"><i data-lucide="youtube" class="w-5 h-5"></i>
                                      </a>
                                  </div>
                              </div>
@@ -225,7 +230,7 @@
     </section>
 
     <!-- Photo Credit -->
-    <section class="bg-brand-charcoal py-24 text-center relative overflow-hidden">
+    <section id="photo-credit" data-scroll-target="photo-credit" class="bg-brand-charcoal py-24 text-center relative overflow-hidden">
         <div class="absolute inset-0 opacity-20 group-hover:opacity-30 transition-opacity duration-700">
             <img src="aboametubeal-31625-photo-download-1of1/Highlights/0074A367-5E30-4546-81EF-0648619A0587.jpeg" class="w-full h-full object-cover grayscale transition-all duration-700 scale-105">
         </div>
@@ -292,9 +297,9 @@
                 <div>
                     <h4 class="font-bold mb-4 text-white">Connect</h4>
                     <ul class="text-white/60 text-sm space-y-2">
-                        <li><a href="#" class="hover:text-brand-red transition-colors">Instagram</a></li>
-                        <li><a href="#" class="hover:text-brand-red transition-colors">Facebook</a></li>
-                        <li><a href="#" class="hover:text-brand-red transition-colors">YouTube</a></li>
+                        <li><a target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/aboeotc" class="hover:text-brand-red transition-colors">Instagram</a></li>
+                        <li><a target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/share/1Gqcz2eiwk/?mibextid=wwXIfr" class="hover:text-brand-red transition-colors">Facebook</a></li>
+                        <li><a target="_blank" rel="noopener noreferrer" href="https://youtube.com/@atlabo" class="hover:text-brand-red transition-colors">YouTube</a></li>
                         <li><a href="../donate.html" class="hover:text-brand-red transition-colors">Donate</a></li>
                         <li><a href="../contactus.html" class="hover:text-brand-red transition-colors">Contact Us</a></li>
                     </ul>
@@ -329,31 +334,33 @@
     </footer>
     </div>
 
+    <!-- Scroll To Bottom Button -->
+    <button id="scroll-bottom-btn" type="button"
+        class="fixed left-1/2 -translate-x-1/2 z-40 w-12 h-12 rounded-full border border-brand-dark/15 bg-white/80 backdrop-blur-md text-brand-dark shadow-sm hover:bg-brand-dark hover:text-white hover:border-brand-dark transition-all opacity-0 pointer-events-none translate-y-2"
+        style="bottom: calc(env(safe-area-inset-bottom, 0px) + 1.25rem);"
+        aria-label="Scroll to bottom">
+        <i data-lucide="chevron-down" class="w-5 h-5 mx-auto"></i>
+    </button>
+
     <script>
         lucide.createIcons();
         gsap.registerPlugin(ScrollTrigger);
 
-        // --- Navbar Color Logic ---
+        // --- Navbar Color Logic (Index-style: transparent on hero, glass after scroll) ---
         const nav = document.getElementById("navbar");
         const menuBtn = document.getElementById("menu-btn");
         
         function updateNav() {
-            if (!nav || !menuBtn) return;
+            if (!nav) return;
             if (window.scrollY > 50) {
-                // Scrolled
                 nav.classList.add("bg-white/80", "backdrop-blur-md", "shadow-sm", "py-4", "text-brand-dark");
-                nav.classList.remove("py-6", "text-white");
-                menuBtn.classList.remove('text-white');
-                menuBtn.classList.add('text-brand-dark');
+                nav.classList.remove("py-6", "text-brand-cream");
             } else {
-                // Top
                 nav.classList.remove("bg-white/80", "backdrop-blur-md", "shadow-sm", "py-4", "text-brand-dark");
-                nav.classList.add("py-6", "text-white");
-                menuBtn.classList.remove('text-brand-dark');
-                menuBtn.classList.add('text-white');
+                nav.classList.add("py-6", "text-brand-cream");
             }
         }
-        window.addEventListener("scroll", updateNav);
+        window.addEventListener("scroll", updateNav, { passive: true });
         updateNav();
 
         // --- Animations ---
@@ -593,6 +600,39 @@ mobileMenu.classList.remove('translate-x-full');
         if (menuBtn) menuBtn.addEventListener('click', openMenu);
         if (closeMenuBtn) closeMenuBtn.addEventListener('click', closeMenu);
         mobileLinks.forEach(link => link.addEventListener('click', closeMenu));
+
+        // --- Scroll To Photo Credit ---
+        const scrollBottomBtn = document.getElementById('scroll-bottom-btn');
+        function getPhotoCreditTargetY() {
+            const target = document.getElementById('photo-credit') || document.querySelector('[data-scroll-target="photo-credit"]');
+            if (!target) return document.documentElement.scrollHeight || 0;
+            return target.getBoundingClientRect().top + (window.scrollY || 0);
+        }
+        function updateScrollBottomBtn() {
+            if (!scrollBottomBtn) return;
+            const y = window.scrollY || document.documentElement.scrollTop || 0;
+            const targetY = getPhotoCreditTargetY();
+            const nearTarget = (targetY - y) < 220;
+            const shouldShow = y > 600 && !nearTarget;
+            scrollBottomBtn.classList.toggle('opacity-0', !shouldShow);
+            scrollBottomBtn.classList.toggle('pointer-events-none', !shouldShow);
+            scrollBottomBtn.classList.toggle('translate-y-2', !shouldShow);
+        }
+        if (scrollBottomBtn) {
+            scrollBottomBtn.addEventListener('click', () => {
+                const target = document.getElementById('photo-credit') || document.querySelector('[data-scroll-target="photo-credit"]');
+                if (target) {
+                    const top = (target.getBoundingClientRect().top + window.scrollY) - 24;
+                    window.scrollTo({ top, behavior: 'smooth' });
+                    return;
+                }
+                const doc = document.documentElement;
+                window.scrollTo({ top: doc.scrollHeight, behavior: 'smooth' });
+            });
+            window.addEventListener('scroll', updateScrollBottomBtn, { passive: true });
+            window.addEventListener('resize', updateScrollBottomBtn);
+            updateScrollBottomBtn();
+        }
     </script>
 </body>
 </html>
