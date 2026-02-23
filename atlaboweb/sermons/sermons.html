@@ -633,14 +633,43 @@
             });
         });
 
-        if (searchInput) {
-            searchInput.addEventListener('input', applyArchiveFilters);
-        }
-        applyArchiveFilters();
+	        if (searchInput) {
+	            searchInput.addEventListener('input', applyArchiveFilters);
+	        }
+	        applyArchiveFilters();
 
-        // --- Menu Logic ---
-        const closeMenuBtn = document.getElementById('close-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
+	        // --- Make Sermon Cards Clickable ---
+	        // Clicking anywhere on a card should open its sermon page (not only the "View Sermon" link).
+	        items.forEach((card) => {
+	            const link = card.querySelector('a[href]');
+	            if (!link) return;
+
+	            card.setAttribute('role', 'link');
+	            card.tabIndex = 0;
+
+	            function navigateToCardLink() {
+	                const href = link.getAttribute('href');
+	                if (!href) return;
+	                window.location.href = href;
+	            }
+
+	            card.addEventListener('click', (e) => {
+	                // Allow native link/button interactions without double-handling.
+	                if (e.target && e.target.closest && e.target.closest('a,button,input,textarea,select,label')) return;
+	                navigateToCardLink();
+	            });
+
+	            card.addEventListener('keydown', (e) => {
+	                if (e.key === 'Enter' || e.key === ' ') {
+	                    e.preventDefault();
+	                    navigateToCardLink();
+	                }
+	            });
+	        });
+
+	        // --- Menu Logic ---
+	        const closeMenuBtn = document.getElementById('close-menu-btn');
+	        const mobileMenu = document.getElementById('mobile-menu');
         const mobileLinks = document.querySelectorAll('.mobile-link');
         let isMenuOpen = false;
         requestAnimationFrame(() => mobileMenu?.classList.remove('invisible'));
