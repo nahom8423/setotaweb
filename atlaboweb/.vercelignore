@@ -1,0 +1,15 @@
+abosundayschool
+sundayschool/google-apps-script.gs
+.git
+.claude
+LOCAL_WORKFLOW_NOTES.md
+**/.DS_Store
+.DS_Store
+tools
+**/__pycache__
+sermons/*.py
+
+# Real member data: never upload (it was public before Dec 2026)
+sundayschool/roster.js
+# local screenshots
+hover-home.png

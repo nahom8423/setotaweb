@@ -1,638 +1,344 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" data-base="../">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#F4F2EE">
-    <link rel="icon" type="image/png" href="../atlabologo.png">
-    <link rel="apple-touch-icon" href="../atlabologo.png">
-    <style>
-        /* Prevent first-paint menu flash before Tailwind loads */
-        #mobile-menu[data-preload="1"] {
-            visibility: hidden;
-            transform: translateX(100%);
-            transition: none !important;
-            pointer-events: none;
-        }
-    </style>
-    <title>ATLABO | Mekane Hiwot Abune Gebre Menfes Kidus Cathedral EOTC</title>
-    
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- GSAP for Animations -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-
-    <!-- Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            dark: '#1a1a1a',
-                            charcoal: '#2D2D2D',
-                            cream: '#F4F2EE',
-                            red: '#85151C',
-                            accent: '#A69B8F'
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['DM Sans', 'sans-serif'],
-                        serif: ['Playfair Display', 'serif'],
-                    },
-                    backgroundImage: {
-                        'grain': "url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22 opacity=%220.05%22/%3E%3C/svg%3E')",
-                    }
-                }
-            }
-        }
-    </script>
-
-    <style>
-        /* Smooth Custom Scrollbar */
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #F4F2EE; }
-        ::-webkit-scrollbar-thumb { background: #85151C; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #600f14; }
-
-
-        @media (pointer: coarse) {
-            ::-webkit-scrollbar { width: 12px; height: 12px; }
-            ::-webkit-scrollbar-thumb { border: 3px solid transparent; background-clip: padding-box; }
-        }
-        body { background-color: #F4F2EE; color: #1a1a1a; overflow-x: hidden; }
-
-        /* Custom Cursor */
-        .cursor-dot, .cursor-outline {
-            position: fixed; top: 0; left: 0;
-            transform: translate(-50%, -50%); border-radius: 50%;
-            z-index: 9999; pointer-events: none;
-        }
-        .cursor-dot { width: 8px; height: 8px; background-color: #85151C; }
-        .cursor-outline { width: 40px; height: 40px; border: 1px solid #85151C; transition: width 0.2s, height 0.2s; }
-        
-        .nav-link { position: relative; }
-        .nav-link::after {
-            content: ''; position: absolute; width: 0; height: 1px;
-            bottom: -4px; left: 0; background-color: currentColor;
-            transition: width 0.3s ease;
-        }
-        .nav-link:hover::after { width: 100%; }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- album:meta:start -->
+<title>Church Gubaye · Gallery · ATLABO Cathedral</title>
+<meta name="description" content="Highlights from the church gubaye.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Church Gubaye · ATLABO Cathedral">
+<meta property="og:description" content="Highlights from the church gubaye.">
+<meta property="og:image" content="churchgubaye-3125-photo-download-1of1/Highlights/0DC5BFCA-DAC5-4CFA-9E07-AD26293AD06B.jpeg">
+<!-- album:meta:end -->
+<meta name="twitter:card" content="summary_large_image">
+<!-- chrome:head -->
+<link rel="icon" type="image/png" href="../atlabologo.png">
+<link rel="apple-touch-icon" href="../atlabologo.png">
+<meta name="theme-color" content="#870016">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..900&amp;family=Noto+Sans+Ethiopic:wght@400..700&amp;family=Noto+Serif+Ethiopic:wght@500..700&amp;display=swap">
+<link rel="stylesheet" href="../assets/css/atlabo.css">
+<script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__atlabo)document.documentElement.classList.add("reveal-all")},3000);</script>
+<!-- /chrome:head -->
 </head>
-<body class="antialiased selection:bg-brand-red selection:text-white relative">
-
-    <!-- Grain Overlay -->
-    <div class="fixed inset-0 pointer-events-none z-50 opacity-40 bg-grain mix-blend-multiply"></div>
-
-    <!-- Custom Cursor -->
-    <div class="cursor-dot hidden md:block"></div>
-    <div class="cursor-outline hidden md:block"></div>
-
-    <!-- Navigation -->
-    <nav class="fixed w-full z-40 transition-all duration-300 py-6 px-6 md:px-12 flex justify-between items-center text-brand-cream" id="navbar">
-        <a href="../index.html" class="relative z-50 flex items-center gap-2">
-            <span class="sr-only">ATLABO Home</span>
-            <span class="w-9 h-9 rounded-full border border-white/30 bg-white/10 overflow-hidden flex-shrink-0">
-                <img src="../atlabologo.jpg" alt="ATLABO logo" class="w-full h-full object-cover">
-            </span>
-            <span class="text-2xl leading-none font-serif font-bold tracking-tighter">ATLABO.</span>
-        </a>
-
-        <div class="hidden md:flex gap-8 lg:gap-12 font-sans text-sm tracking-wide font-medium" id="nav-links">
-            <a href="../aboutus.html" class="nav-link hover:text-brand-red transition-colors">ABOUT</a>
-            <a href="../index.html#gatherings" class="nav-link hover:text-brand-red transition-colors">LIVE</a>
-            <a href="../sermons/sermons.html" class="nav-link hover:text-brand-red transition-colors">SERMONS</a>
-            <a href="../blog/blog.html" class="nav-link hover:text-brand-red transition-colors">BLOG</a>
-            <a href="gallery.html" class="nav-link active-link border-b border-brand-red text-brand-red">GALLERY</a>
-            <a href="../services.html" class="nav-link hover:text-brand-red transition-colors">SERVICES</a>
-            <a href="../donate.html" class="nav-link hover:text-brand-red transition-colors hidden lg:block">DONATE</a>
-            <a href="../contactus.html" class="nav-link hover:text-brand-red transition-colors">VISIT</a>
-        </div>
-
-        <button id="menu-btn" class="z-50 relative group w-8 h-6 flex flex-col justify-between cursor-pointer">
-            <span class="w-full h-[2px] bg-current transition-all duration-300 origin-right group-hover:-translate-x-1"></span>
-            <span class="w-full h-[2px] bg-current transition-all duration-300 group-hover:w-3/4 ml-auto"></span>
-            <span class="w-full h-[2px] bg-current transition-all duration-300 origin-right group-hover:-translate-x-1"></span>
-        </button>
+<body data-page="gallery">
+<!-- chrome:header -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" id="top">
+  <div class="container site-header__inner">
+    <a class="brand" href="../index.html" aria-label="ATLABO home">
+      <span class="brand__cross" aria-hidden="true"></span>
+      <span>ATLABO</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../contactus.html" data-nav="visit">Visit us</a>
+      <a href="../aboutus.html" data-nav="about">About</a>
+      <a href="../services.html" data-nav="services">Services</a>
+      <a href="../sermons/sermons.html" data-nav="sermons">Sermons</a>
+      <a href="../gallery/gallery.html" data-nav="gallery" aria-current="page">Gallery</a>
+      <a href="../blog/blog.html" data-nav="blog">Blog</a>
     </nav>
-
-    <!-- Mobile Menu Overlay -->
-        <div id="mobile-menu" data-preload="1" class="fixed inset-0 bg-brand-cream z-[60] transform translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] overflow-y-auto lg:overflow-y-hidden flex flex-col invisible">
-        <div class="flex justify-between items-center p-6 md:p-12 sticky top-0 bg-brand-cream/95 backdrop-blur-sm z-10">
-            <a href="../index.html" class="text-2xl font-serif font-bold tracking-tighter text-brand-dark">ATLABO.</a>
-            <button id="close-menu-btn" class="p-2 group cursor-pointer">
-                <i data-lucide="x" class="w-10 h-10 text-brand-dark group-hover:text-brand-red rotate-0 group-hover:rotate-90 transition-all duration-300"></i>
-            </button>
-        </div>
-
-        <div class="flex-1 px-6 md:px-12 pb-10 md:pb-12 lg:pb-0 max-w-[1600px] w-full mx-auto flex flex-col justify-center lg:justify-start lg:pt-6">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24">
-                <div class="lg:col-span-5 flex flex-col gap-4 md:gap-6">
-                    <a href="../aboutus.html" class="menu-item-lg mobile-link font-serif text-5xl md:text-6xl xl:text-7xl text-brand-dark hover:text-brand-red transition-colors">About Us</a>
-                    <a href="../services.html" class="menu-item-lg mobile-link font-serif text-5xl md:text-6xl xl:text-7xl text-brand-dark hover:text-brand-red transition-colors">Services</a>
-                    <a href="../sermons/sermons.html" class="menu-item-lg mobile-link font-serif text-5xl md:text-6xl xl:text-7xl text-brand-dark hover:text-brand-red transition-colors">Sermons</a>
-                    <a href="../blog/blog.html" class="menu-item-lg mobile-link font-serif text-5xl md:text-6xl xl:text-7xl text-brand-dark hover:text-brand-red transition-colors">Blog</a>
-                    <a href="../gallery/gallery.html" class="menu-item-lg mobile-link font-serif text-5xl md:text-6xl xl:text-7xl text-brand-dark hover:text-brand-red transition-colors">Gallery</a>
-                </div>
-
-                <div class="lg:col-span-7 pt-4 border-t border-brand-dark/10 lg:border-t-0 lg:pl-12">
-                    <div class="grid grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-12">
-                        <div class="space-y-4 menu-col">
-                            <h4 class="font-bold uppercase tracking-widest text-xs text-brand-red mb-2">About</h4>
-                            <a href="../aboutus.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">Our Story</a>
-                            <a href="../aboutus.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">Leadership</a>
-                            <a href="../aboutus.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">Beliefs</a>
-                        </div>
-
-                        <div class="space-y-4 menu-col">
-                            <h4 class="font-bold uppercase tracking-widest text-xs text-brand-red mb-2">Connect</h4>
-                            <a href="../contactus.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">Contact Us</a>
-                            <a href="../services.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">Ministries</a>
-                            <a href="../services.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">Calendar</a>
-                        </div>
-
-                        <div class="space-y-4 menu-col">
-                            <h4 class="font-bold uppercase tracking-widest text-xs text-brand-red mb-2">Resources</h4>
-                            <a href="../sermons/sermons.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">Sermon Archive</a>
-                            <a href="../blog/blog.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">The Blog</a>
-                            <a href="../gallery/gallery.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">Gallery</a>
-                        </div>
-
-                        <div class="col-span-2 md:col-span-3 mt-4 border-t border-brand-dark/10 pt-8 menu-col">
-                             <div class="flex flex-col md:flex-row justify-between gap-8">
-                                 <div>
-                                     <p class="font-bold text-brand-dark mb-1 font-serif text-lg">4575 Stonegate Industrial Blvd</p>
-                                     <p class="text-brand-dark/60 text-sm">Stone Mountain, GA 30083</p>
-                                 </div>
-                                 <div>
-                                     <p class="font-bold text-brand-dark mb-1 font-serif text-lg">Contact</p>
-                                     <p class="text-brand-dark/60 text-sm">hello@atlabo.church</p>
-                                     <p class="text-brand-dark/60 text-sm">(555) 123-4567</p>
-                                 </div>
-                                 <div class="flex gap-4">
-                                     <a target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/aboeotc" class="w-12 h-12 rounded-full border border-brand-dark/20 flex items-center justify-center text-brand-dark hover:bg-brand-red hover:border-brand-red hover:text-white transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i>
-                                     </a>
-                                     <a target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/share/1Gqcz2eiwk/?mibextid=wwXIfr" class="w-12 h-12 rounded-full border border-brand-dark/20 flex items-center justify-center text-brand-dark hover:bg-brand-red hover:border-brand-red hover:text-white transition-colors"><i data-lucide="facebook" class="w-5 h-5"></i>
-                                     </a>
-                                     <a target="_blank" rel="noopener noreferrer" href="https://youtube.com/@atlabo" class="w-12 h-12 rounded-full border border-brand-dark/20 flex items-center justify-center text-brand-dark hover:bg-brand-red hover:border-brand-red hover:text-white transition-colors"><i data-lucide="youtube" class="w-5 h-5"></i>
-                                     </a>
-                                 </div>
-                             </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <div class="header-actions">
+      <a class="btn btn--outline btn--sm" href="../donate.html" data-nav="give"><span class="btn__roll"><span>Give</span></span></a>
+      <button class="menu-btn" type="button" data-menu-open aria-controls="menu" aria-expanded="false" aria-label="Open menu">
+        <span class="menu-btn__lines" aria-hidden="true"></span>
+      </button>
     </div>
+  </div>
+</header>
+<div class="menu-scrim" data-menu-scrim aria-hidden="true"></div>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Site menu" aria-hidden="true">
+  <div class="menu__top">
+    <p class="menu__status" data-today><span class="status__dot" aria-hidden="true"></span><span data-today-next>Sunday Divine Liturgy, 5:00 – 11:00 AM</span></p>
+    <button class="menu-close" type="button" data-menu-close aria-label="Close menu"><span class="menu-btn__lines" aria-hidden="true"></span></button>
+  </div>
+  <nav class="menu__primary" aria-label="Menu">
+    <a href="../contactus.html" data-nav="visit" style="--i:0">Visit us</a>
+    <a href="../aboutus.html" data-nav="about" style="--i:1">About</a>
+    <a href="../services.html" data-nav="services" style="--i:2">Services</a>
+    <a href="../sermons/sermons.html" data-nav="sermons" style="--i:3">Sermons</a>
+    <a href="../gallery/gallery.html" data-nav="gallery" aria-current="page" style="--i:4">Gallery</a>
+    <a href="../blog/blog.html" data-nav="blog" style="--i:5">Blog</a>
+  </nav>
+  <div class="menu__links" style="--i:6">
+    <a href="../services.html#times">Service times</a>
+    <a href="../services.html#calendar">Liturgical calendar</a>
+    <a href="../sundayschool/index.html">Sunday School</a>
+    <a href="../services.html#sacraments">Sacraments</a>
+  </div>
+  <div class="menu__ctas" style="--i:7">
+    <a class="btn btn--light" href="../donate.html"><span class="btn__roll"><span>Give</span></span></a>
+    <a class="btn btn--glass" href="https://youtube.com/@atlabo" target="_blank" rel="noopener"><span class="btn__roll"><span>Watch live</span></span></a>
+  </div>
+  <div class="menu__foot" style="--i:8">
+    <p><a href="https://www.google.com/maps/search/?api=1&amp;query=4575+Stonegate+Industrial+Blvd+Stone+Mountain+GA+30083" target="_blank" rel="noopener">4575 Stonegate Industrial Blvd<br>Stone Mountain, GA 30083</a></p>
+    <div class="socials">
+        <a href="https://youtube.com/@atlabo" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15.1V8.9L15.5 12l-5.8 3.1Z"/></svg></a>
+        <a href="https://www.facebook.com/share/1Gqcz2eiwk/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3a21 21 0 0 0-2.3-.1c-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1Z"/></svg></a>
+        <a href="https://www.instagram.com/aboeotc" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a>
+      </div>
+  </div>
+</div>
+<!-- /chrome:header -->
 
-    <!-- Album Header -->
-    <header class="relative h-[60vh] min-h-[500px] flex flex-col justify-end px-6 md:px-12 pb-16 bg-brand-dark overflow-hidden">
-        <!-- Hero Image with Gradient -->
-        <div class="absolute inset-0 z-0">
-            <img id="album-hero-image" src="churchgubaye-3125-photo-download-1of1/Highlights/06FFCA09-C084-4CC7-A6FE-6B97E0CE80A6.jpeg" class="w-full h-full object-cover opacity-60 parallax-img" alt="church gubaye - 3.1.25">
-            <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/40 to-transparent"></div>
-        </div>
+<!--
+  Album page template. Every gallery/<page>.html is built from this file by
+    python3 tools/build_gallery.py
+  To change an album's title, date or description, edit its manifest.json and run the script.
+-->
+<main id="main">
 
-        <!-- Content -->
-        <div class="relative z-10 max-w-7xl mx-auto w-full gsap-fade-up">
-            <a href="gallery.html" class="inline-flex items-center gap-2 text-white/60 hover:text-brand-red transition-colors mb-6 text-sm font-bold uppercase tracking-widest">
-                <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Gallery
-            </a>
-            <div class="flex flex-col md:flex-row justify-between items-end gap-8">
-                <div>
-                    <h1 id="album-title" class="font-serif text-5xl md:text-6xl xl:text-7xl text-white mb-4">church gubaye - 3.1.25 📝</h1>
-                    <p id="album-meta" class="text-white/60 text-lg">March 1, 2025 &bull; <span id="album-photo-count">126</span> Photos</p>
-                </div>
-                <p id="album-description" class="text-white/80 max-w-md text-lg leading-relaxed md:text-right">
-                    Highlights from church gubaye on March 1, 2025. Photo credit: mareshots.
-                </p>
-            </div>
-        </div>
-    </header>
-
-    <!-- Photo Grid (Mosaic / Sharp Edges) -->
-    <section class="py-24 px-6 md:px-12 max-w-[1800px] mx-auto min-h-screen">
-        
-        <!-- Grid Layout: Uses CSS Grid for dynamic sizing -->
-        <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 auto-rows-[300px]" id="gallery-container">
-            <div class="col-span-full text-center py-12 text-brand-dark/50" id="gallery-loading">Loading photos...</div>
-        </div>
-    </section>
-
-    <!-- Photo Credit -->
-    <section id="photo-credit" data-scroll-target="photo-credit" class="bg-brand-charcoal py-24 text-center relative overflow-hidden">
-        <div class="absolute inset-0 opacity-20 group-hover:opacity-30 transition-opacity duration-700">
-            <img src="churchgubaye-3125-photo-download-1of1/Highlights/1DBF801D-7ADE-482D-B7ED-518D2D749929.jpeg" class="w-full h-full object-cover grayscale transition-all duration-700 scale-105">
-        </div>
-        <div class="relative z-10 max-w-4xl mx-auto px-6">
-            <p class="text-brand-red text-xs font-bold uppercase tracking-widest mb-4">Photo Credit</p>
-            <h2 id="album-credit-footer" class="font-serif text-5xl md:text-6xl xl:text-7xl text-white mb-6">mareshots</h2>
-            <p class="text-white/75 mb-8 text-lg">church gubaye - 3.1.25 highlights</p>
-            <a href="gallery.html" class="inline-flex items-center gap-2 text-white border-b border-white/30 pb-1 hover:text-brand-red hover:border-brand-red transition-colors">
-                Back to Gallery <i data-lucide="arrow-right" class="w-4 h-4"></i>
-            </a>
-        </div>
-    </section>
-
-    <!-- Lightbox -->
-    <div id="lightbox" class="fixed inset-0 z-[100] bg-black/95 hidden flex flex-col justify-center items-center opacity-0 transition-opacity duration-300 backdrop-blur-sm">
-        <!-- Toolbar -->
-        <div class="absolute top-0 w-full p-6 flex justify-between items-center z-20">
-            <span id="lightbox-counter" class="text-white/50 font-sans text-sm tracking-widest">1 / 6</span>
-            <div class="flex gap-4">
-                 <!-- Download/Share could go here -->
-                <button id="lightbox-close" class="text-white hover:text-brand-red transition-colors p-2 rounded-full hover:bg-white/10">
-                    <i data-lucide="x" class="w-8 h-8"></i>
-                </button>
-            </div>
-        </div>
-
-        <!-- Main Image -->
-        <div class="relative w-full h-full flex justify-center items-center px-4 md:px-16">
-            <button id="lightbox-prev" class="absolute left-4 md:left-8 text-white hover:text-brand-red transition-colors p-4 hover:bg-white/10 rounded-full z-20">
-                <i data-lucide="chevron-left" class="w-10 h-10"></i>
-            </button>
-            
-            <img id="lightbox-img" src="" alt="Gallery View" class="max-w-full max-h-[85vh] object-contain shadow-2xl select-none">
-            
-            <button id="lightbox-next" class="absolute right-4 md:right-8 text-white hover:text-brand-red transition-colors p-4 hover:bg-white/10 rounded-full z-20">
-                <i data-lucide="chevron-right" class="w-10 h-10"></i>
-            </button>
-        </div>
+  <section class="phead" aria-label="Album">
+    <div class="container">
+<!-- album:head:start -->
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="gallery.html">Gallery</a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span>Church Gubaye</span></nav>
+      <p class="label" data-reveal>March 1, 2025 · 126 photos</p>
+      <h1 class="h1" data-split style="--d:.1s">Church Gubaye</h1>
+      <p class="lede measure" data-reveal style="--d:.3s">Highlights from the church gubaye.</p>
+      <p class="small muted album-credit" data-reveal style="--d:.4s">Photos by mareshots. Tap a photo to see it full size.</p>
+<!-- album:head:end -->
     </div>
+  </section>
 
-    <!-- Footer Container (Wrapper to fix corner gaps) -->
-    <div class="bg-brand-charcoal">
-        <footer id="contact" class="bg-brand-dark text-brand-cream pt-24 pb-12 rounded-t-[3rem] mt-[-2rem] relative z-20">
-        <div class="max-w-7xl mx-auto px-6 md:px-12">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mb-20">
-                <div>
-                    <h2 class="font-serif text-6xl md:text-7xl mb-6">You belong<br><span class="text-white italic">here.</span></h2>
-                </div>
-                <div class="flex flex-col justify-end items-start md:items-end">
-                    <p class="text-brand-accent mb-6 max-w-sm md:text-right">Sign up for our weekly newsletter to stay updated on events, news, and inspiration.</p>
-                    <form class="flex w-full max-w-sm border-b border-white/20 pb-2">
-                        <input type="email" placeholder="Email Address" class="bg-transparent w-full outline-none placeholder-white/30 text-white">
-                        <button type="button" class="text-sm font-bold uppercase tracking-widest text-brand-red hover:text-white transition-colors">Send</button>
-                    </form>
-                </div>
-            </div>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 border-t border-white/10 pt-12">
-                <div>
-                    <h4 class="font-bold mb-4 text-white">Visit</h4>
-                    <p class="text-white/60 text-sm leading-relaxed">
-                        4575 Stonegate Industrial Blvd,<br>Stone Mountain, GA 30083<br>Sundays @ 10AM
-                    </p>
-                </div>
-                <div>
-                    <h4 class="font-bold mb-4 text-white">Connect</h4>
-                    <ul class="text-white/60 text-sm space-y-2">
-                        <li><a target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/aboeotc" class="hover:text-brand-red transition-colors">Instagram</a></li>
-                        <li><a target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/share/1Gqcz2eiwk/?mibextid=wwXIfr" class="hover:text-brand-red transition-colors">Facebook</a></li>
-                        <li><a target="_blank" rel="noopener noreferrer" href="https://youtube.com/@atlabo" class="hover:text-brand-red transition-colors">YouTube</a></li>
-                        <li><a href="../donate.html" class="hover:text-brand-red transition-colors">Donate</a></li>
-                        <li><a href="../contactus.html" class="hover:text-brand-red transition-colors">Contact Us</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="font-bold mb-4 text-white">Contact</h4>
-                    <p class="text-white/60 text-sm leading-relaxed">hello@atlabo.church<br>(555) 123-4567</p>
-                </div>
-                <div class="col-span-2 md:col-span-1 flex justify-start md:justify-end items-end">
-                    <p class="text-white/20 text-xs">© 2026 ATLABO Cathedral.</p>
-                </div>
-            </div>
-            
-            <!-- Footer Watermark -->
-            <div class="mt-20 pt-10 border-t border-white/5 flex justify-center items-center gap-0 select-none pointer-events-none">
-                 <span class="text-[12vw] leading-none font-serif font-bold text-white/5 tracking-tighter -mr-[1.8vw]">ATL</span>
-                 
-                 <!-- Cross Styled as Text -->
-                 <div class="w-[15vw] h-[20vw] flex items-center justify-center opacity-5">
-                    <!-- 
-                        CSS Filter Explanation:
-                        grayscale(100%): Removes original color
-                        contrast(1.5) & brightness(200%): Pushes the grey cross to white
-                        mix-blend-screen: Removes the black background
-                    -->
-                    <img src="../cross.png" class="w-full h-full object-contain scale-140 mix-blend-screen grayscale contrast-150 brightness-200" alt="Cross">
-                 </div>
-                 
-                 <span class="text-[12vw] leading-none font-serif font-bold text-white/5 tracking-tighter -ml-[1.8vw]">ABO</span>
-            </div>
-        </div>
-    </footer>
+  <section class="section section--flush-top" aria-label="Photos">
+    <div class="container">
+<!-- album:grid:start -->
+<div class="masonry" data-album-grid data-title="Church Gubaye" data-credit="mareshots">
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/0DC5BFCA-DAC5-4CFA-9E07-AD26293AD06B.jpeg" aria-label="Photo 1 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/0DC5BFCA-DAC5-4CFA-9E07-AD26293AD06B.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/1BE095F1-46A1-4DE7-88AD-8951526F1265.jpeg" aria-label="Photo 2 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/1BE095F1-46A1-4DE7-88AD-8951526F1265.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/1C6DCBA0-4B62-4FDD-9924-2EB7057C402B.jpeg" aria-label="Photo 3 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/1C6DCBA0-4B62-4FDD-9924-2EB7057C402B.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/1DBF801D-7ADE-482D-B7ED-518D2D749929.jpeg" aria-label="Photo 4 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/1DBF801D-7ADE-482D-B7ED-518D2D749929.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/1E10EE8C-9662-4C96-9991-ECC9DF04D7D4.jpeg" aria-label="Photo 5 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/1E10EE8C-9662-4C96-9991-ECC9DF04D7D4.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/1E556BD5-01FB-4C01-BF41-95742F500880.jpeg" aria-label="Photo 6 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/1E556BD5-01FB-4C01-BF41-95742F500880.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/1E40668D-4087-4BC8-BB3D-7307F2CEA3C8.jpeg" aria-label="Photo 7 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/1E40668D-4087-4BC8-BB3D-7307F2CEA3C8.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/2A74C84F-6C6C-4DA8-BF08-492498AF4AD6.jpeg" aria-label="Photo 8 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/2A74C84F-6C6C-4DA8-BF08-492498AF4AD6.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/2CBFEA15-D771-4CBF-8334-AAF48023DBA2.jpeg" aria-label="Photo 9 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/2CBFEA15-D771-4CBF-8334-AAF48023DBA2.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/2D08E93E-4B7F-4BC2-8C2C-62117240ABAA.jpeg" aria-label="Photo 10 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/2D08E93E-4B7F-4BC2-8C2C-62117240ABAA.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/2E2BE1EA-D667-4BC5-BCF9-A693CDD11C84.jpeg" aria-label="Photo 11 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/2E2BE1EA-D667-4BC5-BCF9-A693CDD11C84.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/2E3F8433-7663-4360-9294-08F5315F2B95.jpeg" aria-label="Photo 12 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/2E3F8433-7663-4360-9294-08F5315F2B95.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/3B66B0F9-9C58-4B6D-9595-231DFCE46C5B.jpeg" aria-label="Photo 13 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/3B66B0F9-9C58-4B6D-9595-231DFCE46C5B.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/3DD08C6D-C8AF-431B-A406-E6EB90C8630A.jpeg" aria-label="Photo 14 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/3DD08C6D-C8AF-431B-A406-E6EB90C8630A.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/3EC6848B-612A-4771-BF30-53AED04D89E0.jpeg" aria-label="Photo 15 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/3EC6848B-612A-4771-BF30-53AED04D89E0.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/4AE5E8DB-13BC-48C3-A486-91360F6BE885.jpeg" aria-label="Photo 16 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/4AE5E8DB-13BC-48C3-A486-91360F6BE885.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/4C61D39E-52DD-4F40-839F-5AAF73884409.jpeg" aria-label="Photo 17 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/4C61D39E-52DD-4F40-839F-5AAF73884409.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/4D78EBDE-03F9-47F1-A4E7-24B727524397.jpeg" aria-label="Photo 18 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/4D78EBDE-03F9-47F1-A4E7-24B727524397.webp" width="324" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/5A74E2CA-EE8F-41FC-81A3-D6E1016E31E6.jpeg" aria-label="Photo 19 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/5A74E2CA-EE8F-41FC-81A3-D6E1016E31E6.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/6C010500-E12B-4C18-8FBD-65934C59CF4D.jpeg" aria-label="Photo 20 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/6C010500-E12B-4C18-8FBD-65934C59CF4D.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/06FFCA09-C084-4CC7-A6FE-6B97E0CE80A6.jpeg" aria-label="Photo 21 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/06FFCA09-C084-4CC7-A6FE-6B97E0CE80A6.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/7F23D616-EC97-402F-8651-4DA840AD523F.jpeg" aria-label="Photo 22 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/7F23D616-EC97-402F-8651-4DA840AD523F.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/7FFCB2EB-06EC-4C38-AF04-E9D5164C9F9B.jpeg" aria-label="Photo 23 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/7FFCB2EB-06EC-4C38-AF04-E9D5164C9F9B.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/8DA47E80-2D92-40A2-B53A-35F7554F2E2C.jpeg" aria-label="Photo 24 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/8DA47E80-2D92-40A2-B53A-35F7554F2E2C.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/8E745D2D-5000-4E15-B3FD-9DBF0F92C608.jpeg" aria-label="Photo 25 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/8E745D2D-5000-4E15-B3FD-9DBF0F92C608.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/8F8DAAAB-9F3F-4553-810F-0355D431B4A7.jpeg" aria-label="Photo 26 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/8F8DAAAB-9F3F-4553-810F-0355D431B4A7.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/9C65F721-B1C8-4053-8977-05740EF1795C.jpeg" aria-label="Photo 27 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/9C65F721-B1C8-4053-8977-05740EF1795C.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/9F4D0015-92D8-44C3-BEFE-DFCB80D5A76E.jpeg" aria-label="Photo 28 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/9F4D0015-92D8-44C3-BEFE-DFCB80D5A76E.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/9FC780E0-5060-4208-A832-55F058212BC0.jpeg" aria-label="Photo 29 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/9FC780E0-5060-4208-A832-55F058212BC0.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/10EC121A-1A02-4390-B707-C4881B4A65CF.jpeg" aria-label="Photo 30 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/10EC121A-1A02-4390-B707-C4881B4A65CF.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/11F11396-9067-44BD-9B63-E06CA119984D.jpeg" aria-label="Photo 31 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/11F11396-9067-44BD-9B63-E06CA119984D.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/18A5B89F-8DE4-4380-A949-5C48D5A0584A.jpeg" aria-label="Photo 32 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/18A5B89F-8DE4-4380-A949-5C48D5A0584A.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/19F54153-9291-4B20-AC88-FCD10815ECB3.jpeg" aria-label="Photo 33 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/19F54153-9291-4B20-AC88-FCD10815ECB3.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/22EF8E82-B066-496E-9B2A-4F2781CC6D3B.jpeg" aria-label="Photo 34 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/22EF8E82-B066-496E-9B2A-4F2781CC6D3B.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/25A2380E-3E3E-4818-A3EA-345F69075715.jpeg" aria-label="Photo 35 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/25A2380E-3E3E-4818-A3EA-345F69075715.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/29C836EE-C0D1-4C16-BBEF-481A31F8889C.jpeg" aria-label="Photo 36 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/29C836EE-C0D1-4C16-BBEF-481A31F8889C.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/41D0FBF5-530C-4D56-829E-584702C1AD5F.jpeg" aria-label="Photo 37 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/41D0FBF5-530C-4D56-829E-584702C1AD5F.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/42F642B7-5CD9-449C-B6D5-8991BA225CDD.jpeg" aria-label="Photo 38 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/42F642B7-5CD9-449C-B6D5-8991BA225CDD.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/44BEF1DA-55BC-4BC0-BF63-C080C5BAB4F4.jpeg" aria-label="Photo 39 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/44BEF1DA-55BC-4BC0-BF63-C080C5BAB4F4.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/50BFA153-A4F5-4EB2-9E3E-701E4CA107F7.jpeg" aria-label="Photo 40 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/50BFA153-A4F5-4EB2-9E3E-701E4CA107F7.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/50DE4EC2-1521-413F-807C-8E17259D8070.jpeg" aria-label="Photo 41 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/50DE4EC2-1521-413F-807C-8E17259D8070.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/52CB91B1-3274-4CA4-8C7C-05B2F0B572D1.jpeg" aria-label="Photo 42 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/52CB91B1-3274-4CA4-8C7C-05B2F0B572D1.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/53D71439-C2C8-4426-BD2F-0C51CBB7CC1A.jpeg" aria-label="Photo 43 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/53D71439-C2C8-4426-BD2F-0C51CBB7CC1A.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/55A82C03-D1BE-4310-9BAE-508F49D91874.jpeg" aria-label="Photo 44 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/55A82C03-D1BE-4310-9BAE-508F49D91874.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/56E9AAFE-19F6-49D8-B824-0A21504EE26A.jpeg" aria-label="Photo 45 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/56E9AAFE-19F6-49D8-B824-0A21504EE26A.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/68C39354-3C23-43F1-8370-B995B31F72D5.jpeg" aria-label="Photo 46 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/68C39354-3C23-43F1-8370-B995B31F72D5.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/72A3608B-44DD-4342-AAAC-2BEC33DC8984.jpeg" aria-label="Photo 47 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/72A3608B-44DD-4342-AAAC-2BEC33DC8984.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/73FA709A-7CE6-41DF-BCC6-3ED957EA8C46.jpeg" aria-label="Photo 48 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/73FA709A-7CE6-41DF-BCC6-3ED957EA8C46.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/74BEC799-9ACC-4DEA-9AF5-6FE1FE63E01C.jpeg" aria-label="Photo 49 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/74BEC799-9ACC-4DEA-9AF5-6FE1FE63E01C.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/79A8D36C-10A2-43FD-952F-3749C9CC0421.jpeg" aria-label="Photo 50 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/79A8D36C-10A2-43FD-952F-3749C9CC0421.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/80D5A58D-0D21-4AAB-A8A7-80ABC6E5A8E3.jpeg" aria-label="Photo 51 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/80D5A58D-0D21-4AAB-A8A7-80ABC6E5A8E3.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/80FB6810-BED5-4128-81EA-62C9EC8D595D.jpeg" aria-label="Photo 52 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/80FB6810-BED5-4128-81EA-62C9EC8D595D.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/98B95CD3-131B-43B9-B930-EAE479983FA1.jpeg" aria-label="Photo 53 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/98B95CD3-131B-43B9-B930-EAE479983FA1.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/188DE0B1-F8DF-4BC4-A726-D18A90A00D8D.jpeg" aria-label="Photo 54 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/188DE0B1-F8DF-4BC4-A726-D18A90A00D8D.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/340A92A7-6BBC-4BE5-A586-70CD3BA1B5CF.jpeg" aria-label="Photo 55 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/340A92A7-6BBC-4BE5-A586-70CD3BA1B5CF.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/0476DA7D-42CC-4B59-B771-50D9BC075A97.jpeg" aria-label="Photo 56 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/0476DA7D-42CC-4B59-B771-50D9BC075A97.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/477B651E-62AE-47EB-BB03-D502DD5C5669.jpeg" aria-label="Photo 57 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/477B651E-62AE-47EB-BB03-D502DD5C5669.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/698AA589-1542-4B65-B7DF-5CB4F967ED7D.jpeg" aria-label="Photo 58 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/698AA589-1542-4B65-B7DF-5CB4F967ED7D.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/905C14F0-FA95-4B58-A997-EB0EF8E2FF0D.jpeg" aria-label="Photo 59 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/905C14F0-FA95-4B58-A997-EB0EF8E2FF0D.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/961ECA60-B0AE-4895-80E1-8167BF599B06.jpeg" aria-label="Photo 60 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/961ECA60-B0AE-4895-80E1-8167BF599B06.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/1094D1FC-73F3-49A2-9E15-60A3487B6343.jpeg" aria-label="Photo 61 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/1094D1FC-73F3-49A2-9E15-60A3487B6343.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/1670A7AF-492B-49F8-9C72-B7AA85800E27.jpeg" aria-label="Photo 62 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/1670A7AF-492B-49F8-9C72-B7AA85800E27.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/1820BDF8-B326-4D11-84FF-9C416779E360.jpeg" aria-label="Photo 63 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/1820BDF8-B326-4D11-84FF-9C416779E360.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/4832A0D2-21A1-4D95-9862-129827258266.jpeg" aria-label="Photo 64 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/4832A0D2-21A1-4D95-9862-129827258266.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/06248D40-1476-4E29-A402-5DC4B29D03DC.jpeg" aria-label="Photo 65 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/06248D40-1476-4E29-A402-5DC4B29D03DC.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/6505F4FC-FF93-4288-AA7E-00533F25EBA3.jpeg" aria-label="Photo 66 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/6505F4FC-FF93-4288-AA7E-00533F25EBA3.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/7167A632-D346-45E9-8BBC-ED0D8F4CBC5D.jpeg" aria-label="Photo 67 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/7167A632-D346-45E9-8BBC-ED0D8F4CBC5D.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/8000AD5B-7084-4D6F-869B-1A827AEF3F78.jpeg" aria-label="Photo 68 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/8000AD5B-7084-4D6F-869B-1A827AEF3F78.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/9863FD5F-1552-4F3C-AFEF-CE1C0AC92CEC.jpeg" aria-label="Photo 69 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/9863FD5F-1552-4F3C-AFEF-CE1C0AC92CEC.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/9907F4E0-2EDD-4A27-AB9D-94A628D1E71E.jpeg" aria-label="Photo 70 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/9907F4E0-2EDD-4A27-AB9D-94A628D1E71E.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/21562C2B-0C26-42E0-9A60-27B6805D19D8.jpeg" aria-label="Photo 71 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/21562C2B-0C26-42E0-9A60-27B6805D19D8.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/45786CCC-82D2-4C26-B847-F2F63D1B76C2.jpeg" aria-label="Photo 72 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/45786CCC-82D2-4C26-B847-F2F63D1B76C2.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/60638BED-1373-4C94-A32F-6E0844C409E5.jpeg" aria-label="Photo 73 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/60638BED-1373-4C94-A32F-6E0844C409E5.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/70127F28-2DE4-4B57-B702-6B5B2945C796.jpeg" aria-label="Photo 74 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/70127F28-2DE4-4B57-B702-6B5B2945C796.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/92318C78-6ADB-4033-BEB4-BA54AE49775D.jpeg" aria-label="Photo 75 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/92318C78-6ADB-4033-BEB4-BA54AE49775D.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/98835BC4-514C-4DF6-96FC-61D670DAED81.jpeg" aria-label="Photo 76 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/98835BC4-514C-4DF6-96FC-61D670DAED81.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/412243A4-A02F-412B-AD4B-F4FD02DC6CFF.jpeg" aria-label="Photo 77 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/412243A4-A02F-412B-AD4B-F4FD02DC6CFF.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/520033A6-9350-46D3-A02D-0B6EE9ADBDC1.jpeg" aria-label="Photo 78 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/520033A6-9350-46D3-A02D-0B6EE9ADBDC1.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/533882EF-0B68-4528-8104-6FC53A7ADF12.jpeg" aria-label="Photo 79 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/533882EF-0B68-4528-8104-6FC53A7ADF12.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/557675FD-9379-4321-83CD-F63A285B86A0.jpeg" aria-label="Photo 80 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/557675FD-9379-4321-83CD-F63A285B86A0.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/74071352-459B-4971-AE4E-37925D1DEF1F.jpeg" aria-label="Photo 81 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/74071352-459B-4971-AE4E-37925D1DEF1F.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/85709223-4725-4315-851B-DE66EADE06B3.jpeg" aria-label="Photo 82 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/85709223-4725-4315-851B-DE66EADE06B3.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/A1C4A637-FEE0-48BB-88CD-F43E410AA0D2.jpeg" aria-label="Photo 83 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/A1C4A637-FEE0-48BB-88CD-F43E410AA0D2.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/A1D7F4EF-2A51-43D7-8A19-E64390913001.jpeg" aria-label="Photo 84 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/A1D7F4EF-2A51-43D7-8A19-E64390913001.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/A7DFE7CB-7EBD-4C82-A552-EBC1008AC535.jpeg" aria-label="Photo 85 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/A7DFE7CB-7EBD-4C82-A552-EBC1008AC535.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/A81F8D7E-9D63-4F76-9632-B19511B10921.jpeg" aria-label="Photo 86 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/A81F8D7E-9D63-4F76-9632-B19511B10921.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/A677B384-8828-42A0-A462-C91EEA848596.jpeg" aria-label="Photo 87 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/A677B384-8828-42A0-A462-C91EEA848596.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/AB3F45FE-3226-4CB3-B8DC-D5891E78BC0A.jpeg" aria-label="Photo 88 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/AB3F45FE-3226-4CB3-B8DC-D5891E78BC0A.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/AC7EF719-1912-461E-A818-A24CB9886284.jpeg" aria-label="Photo 89 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/AC7EF719-1912-461E-A818-A24CB9886284.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/B00A6DC2-A5A1-4D7E-8F08-97605C4DABA5.jpeg" aria-label="Photo 90 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/B00A6DC2-A5A1-4D7E-8F08-97605C4DABA5.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/B1AE2575-7C03-403A-B3D8-806A7F064F81.jpeg" aria-label="Photo 91 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/B1AE2575-7C03-403A-B3D8-806A7F064F81.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/B5EF8BE2-CF43-4966-AD0D-B589BBBAF2AA.jpeg" aria-label="Photo 92 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/B5EF8BE2-CF43-4966-AD0D-B589BBBAF2AA.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/B09E64AB-F22C-4C95-89D1-BA1FBF151A3A.jpeg" aria-label="Photo 93 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/B09E64AB-F22C-4C95-89D1-BA1FBF151A3A.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/B30E3CE6-7297-4CD0-A3EF-273CAAB6B7F8.jpeg" aria-label="Photo 94 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/B30E3CE6-7297-4CD0-A3EF-273CAAB6B7F8.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/B039C931-DBE0-42D3-8E7D-F7B695E46C11.jpeg" aria-label="Photo 95 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/B039C931-DBE0-42D3-8E7D-F7B695E46C11.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/BD85EEF6-2569-4FE9-A839-B782692A600E.jpeg" aria-label="Photo 96 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/BD85EEF6-2569-4FE9-A839-B782692A600E.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/BDDF6A6A-3CEE-42E4-B8F6-4D0DC0AFC0C8.jpeg" aria-label="Photo 97 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/BDDF6A6A-3CEE-42E4-B8F6-4D0DC0AFC0C8.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/C8D56F49-25AD-4B46-B43C-4002EF5474BC.jpeg" aria-label="Photo 98 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/C8D56F49-25AD-4B46-B43C-4002EF5474BC.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/C9BCC878-4DD0-4406-90DD-06156771334D.jpeg" aria-label="Photo 99 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/C9BCC878-4DD0-4406-90DD-06156771334D.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/C533DBF2-4347-4D18-BB92-9069C3D1653B.jpeg" aria-label="Photo 100 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/C533DBF2-4347-4D18-BB92-9069C3D1653B.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/C74123C0-A9DE-4A13-9236-D4825B258906.jpeg" aria-label="Photo 101 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/C74123C0-A9DE-4A13-9236-D4825B258906.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/C556399A-5BCC-44D7-A601-B62893F2FBFE.jpeg" aria-label="Photo 102 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/C556399A-5BCC-44D7-A601-B62893F2FBFE.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/CC73E319-C150-4920-94AD-690F15A3B8AF.jpeg" aria-label="Photo 103 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/CC73E319-C150-4920-94AD-690F15A3B8AF.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/D1DAFE1A-1C12-4AE7-8395-0B877A6EAADD.jpeg" aria-label="Photo 104 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/D1DAFE1A-1C12-4AE7-8395-0B877A6EAADD.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/D5F2B7EF-8B8A-4527-ACBF-5D960470E5DF.jpeg" aria-label="Photo 105 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/D5F2B7EF-8B8A-4527-ACBF-5D960470E5DF.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/D86CCF8A-FBCC-4467-BE82-01FA7A039A61.jpeg" aria-label="Photo 106 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/D86CCF8A-FBCC-4467-BE82-01FA7A039A61.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/D601C6A6-B580-43D6-B3F3-A8745524806D.jpeg" aria-label="Photo 107 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/D601C6A6-B580-43D6-B3F3-A8745524806D.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/D4106A31-F934-4A6B-91D8-011CC6EB8926.jpeg" aria-label="Photo 108 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/D4106A31-F934-4A6B-91D8-011CC6EB8926.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/DB1192F1-CF7D-43A6-98E7-D7D9F59D6B68.jpeg" aria-label="Photo 109 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/DB1192F1-CF7D-43A6-98E7-D7D9F59D6B68.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/E0D7CE0A-D999-436F-B72D-FBA763E85548.jpeg" aria-label="Photo 110 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/E0D7CE0A-D999-436F-B72D-FBA763E85548.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/E1EF6479-585E-45BE-8F68-A82B757598AF.jpeg" aria-label="Photo 111 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/E1EF6479-585E-45BE-8F68-A82B757598AF.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/E7D905A2-8CC7-4C8C-B134-9C5C4C943E23.jpeg" aria-label="Photo 112 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/E7D905A2-8CC7-4C8C-B134-9C5C4C943E23.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/E52E74E8-9571-4B02-8EF5-7385B9FF6684.jpeg" aria-label="Photo 113 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/E52E74E8-9571-4B02-8EF5-7385B9FF6684.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/EB1D75A9-6E5C-41DE-B727-EF1F0D70878D.jpeg" aria-label="Photo 114 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/EB1D75A9-6E5C-41DE-B727-EF1F0D70878D.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/EEC7B4DC-9B0B-4393-A294-17B9D654867B.jpeg" aria-label="Photo 115 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/EEC7B4DC-9B0B-4393-A294-17B9D654867B.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/F1A63A5E-BCA8-4A62-8AD8-9FC64869F9B8.jpeg" aria-label="Photo 116 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/F1A63A5E-BCA8-4A62-8AD8-9FC64869F9B8.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/F3E9B335-E779-4282-9334-C950A2C84288.jpeg" aria-label="Photo 117 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/F3E9B335-E779-4282-9334-C950A2C84288.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/F8A7ADCD-1828-4628-91BF-088115111A4D.jpeg" aria-label="Photo 118 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/F8A7ADCD-1828-4628-91BF-088115111A4D.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/F9A27427-F148-4E5D-9152-514E4AA8A8C4.jpeg" aria-label="Photo 119 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/F9A27427-F148-4E5D-9152-514E4AA8A8C4.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/F9FD352D-B769-47D0-A57A-F5CD27789EFB.jpeg" aria-label="Photo 120 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/F9FD352D-B769-47D0-A57A-F5CD27789EFB.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/F66BD1FA-B68F-4AED-BFB3-C72327E95159.jpeg" aria-label="Photo 121 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/F66BD1FA-B68F-4AED-BFB3-C72327E95159.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/F506B909-E148-498D-B036-6B5F3C64589B.jpeg" aria-label="Photo 122 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/F506B909-E148-498D-B036-6B5F3C64589B.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/F529C983-1AD3-460C-BAC7-68740D8A6EF9.jpeg" aria-label="Photo 123 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/F529C983-1AD3-460C-BAC7-68740D8A6EF9.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/FA218B98-43E1-4E84-ACE7-C20BD4FF2E3E.jpeg" aria-label="Photo 124 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/FA218B98-43E1-4E84-ACE7-C20BD4FF2E3E.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/FB98181F-C615-46E6-A43B-E724550FBF8D.jpeg" aria-label="Photo 125 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/FB98181F-C615-46E6-A43B-E724550FBF8D.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="churchgubaye-3125-photo-download-1of1/Highlights/FC8FCC53-124E-4248-94D5-41BEC94B0923.jpeg" aria-label="Photo 126 of 126"><img src="churchgubaye-3125-photo-download-1of1/Highlights/thumbs/FC8FCC53-124E-4248-94D5-41BEC94B0923.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+</div>
+<!-- album:grid:end -->
     </div>
+  </section>
 
-    <!-- Scroll To Bottom Button -->
-    <button id="scroll-bottom-btn" type="button"
-        class="fixed left-1/2 -translate-x-1/2 z-40 w-12 h-12 rounded-full border border-brand-dark/15 bg-white/80 backdrop-blur-md text-brand-dark shadow-sm hover:bg-brand-dark hover:text-white hover:border-brand-dark transition-all opacity-0 pointer-events-none translate-y-2"
-        style="bottom: calc(env(safe-area-inset-bottom, 0px) + 1.25rem);"
-        aria-label="Scroll to bottom">
-        <i data-lucide="chevron-down" class="w-5 h-5 mx-auto"></i>
-    </button>
+  <section class="section bg-mist" aria-labelledby="more-albums">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="h2" id="more-albums" data-split>More albums.</h2>
+        <a class="link-arrow" href="gallery.html" data-reveal>Photo wall <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="grid-3">
+<!-- album:more:start -->
+<a class="acard" href="abo-chuch-beal.html" data-reveal style="--d:0.00s">
+  <div class="acard__media"><img src="abochuchbeal-photo-download-1of1/Highlights/0D3C525B-66DE-44F2-8095-4BD2E2A5590C.jpeg" alt="" loading="lazy" decoding="async"></div>
+  <p class="scard__meta"><span>159 photos</span></p>
+  <h3>Abo Chuch Beal</h3>
+</a>
+<a class="acard" href="gena-26.html" data-reveal style="--d:0.08s">
+  <div class="acard__media"><img src="%E1%8C%88%E1%8A%93%20%E2%80%9826/1-_DSC0011.jpg" alt="" loading="lazy" decoding="async"></div>
+  <p class="scard__meta"><span>January 2026</span><span>217 photos</span></p>
+  <h3>Genna 2026</h3>
+</a>
+<a class="acard" href="hosanna-2025-mhagmk.html" data-reveal style="--d:0.16s">
+  <div class="acard__media"><img src="hosanna25mhagmk-photo-download-1of1/Highlights/0BF16A6B-9E02-4CCD-AEB7-6748BCC0A054.jpeg" alt="" loading="lazy" decoding="async"></div>
+  <p class="scard__meta"><span>April 2025</span><span>268 photos</span></p>
+  <h3>Hosanna 2025</h3>
+</a>
+<!-- album:more:end -->
+      </div>
+    </div>
+  </section>
 
-    <script>
-        lucide.createIcons();
-        gsap.registerPlugin(ScrollTrigger);
+</main>
 
-        // --- Navbar Color Logic (Index-style: transparent on hero, glass after scroll) ---
-        const nav = document.getElementById("navbar");
-        const menuBtn = document.getElementById("menu-btn");
-        
-        function updateNav() {
-            if (!nav) return;
-            if (window.scrollY > 50) {
-                nav.classList.add("bg-white/80", "backdrop-blur-md", "shadow-sm", "py-4", "text-brand-dark");
-                nav.classList.remove("py-6", "text-brand-cream");
-            } else {
-                nav.classList.remove("bg-white/80", "backdrop-blur-md", "shadow-sm", "py-4", "text-brand-dark");
-                nav.classList.add("py-6", "text-brand-cream");
-            }
-        }
-        window.addEventListener("scroll", updateNav, { passive: true });
-        updateNav();
+<!-- chrome:footer -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-cta">
+      <h2 data-split>Worship with us this Sunday.</h2>
+      <div class="row">
+        <a class="btn btn--light" href="../contactus.html"><span class="btn__roll"><span>Visit us</span></span></a>
+        <a class="btn btn--outline" href="https://youtube.com/@atlabo" target="_blank" rel="noopener"><span class="btn__roll"><span>Watch live</span></span></a>
+      </div>
+    </div>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html" aria-label="ATLABO home"><span class="brand__cross" aria-hidden="true"></span><span>ATLABO</span></a>
+        <span class="geez" lang="am">መካነ ሕይወት አቡነ ገብረ መንፈስ ቅዱስ ካቴድራል</span>
+        <p>Mekane Hiwot Abune Gebre Menfes Kidus Cathedral, a parish of the Ethiopian Orthodox Tewahedo Church serving Atlanta since 2010.</p>
+      </div>
+      <div>
+        <h3>Visit</h3>
+        <p>4575 Stonegate Industrial Blvd<br>Stone Mountain, GA 30083</p>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=4575+Stonegate+Industrial+Blvd+Stone+Mountain+GA+30083" target="_blank" rel="noopener">Get directions</a>
+        <a href="../services.html#times">Service times</a>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <a href="../aboutus.html">About</a>
+        <a href="../services.html">Services</a>
+        <a href="../sermons/sermons.html">Sermons</a>
+        <a href="../gallery/gallery.html">Gallery</a>
+        <a href="../blog/blog.html">Blog</a>
+        <a href="../donate.html">Give</a>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <a href="tel:+16786093682">(678) 609-3682</a>
+        <a href="mailto:pr@atlantaabo.org">pr@atlantaabo.org</a>
+        <a href="../contactus.html#message">Send a message</a>
+        <div style="margin-top:14px"><div class="socials">
+        <a href="https://youtube.com/@atlabo" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15.1V8.9L15.5 12l-5.8 3.1Z"/></svg></a>
+        <a href="https://www.facebook.com/share/1Gqcz2eiwk/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3a21 21 0 0 0-2.3-.1c-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1Z"/></svg></a>
+        <a href="https://www.instagram.com/aboeotc" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a>
+      </div></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Mekane Hiwot Abune Gebre Menfes Kidus Cathedral EOTC</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </div>
+  <div class="wordmark" aria-hidden="true"><div class="wordmark__inner">ATL<span class="wordmark__cross"></span>ABO</div></div>
+</footer>
+<!-- /chrome:footer -->
 
-        // --- Animations ---
-        gsap.utils.toArray('.gsap-fade-up').forEach(element => {
-            gsap.from(element, {
-                scrollTrigger: { trigger: element, start: "top 85%" },
-                y: 40, opacity: 0, duration: 1, ease: "power3.out"
-            });
-        });
-        
-        gsap.to(".parallax-img", {
-            scrollTrigger: {
-                trigger: "header",
-                start: "top top",
-                end: "bottom top",
-                scrub: true
-            },
-            y: 50,
-            ease: "none"
-        });
+<div class="lightbox" data-lightbox role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <div class="lightbox__top">
+    <p class="lightbox__title" data-lb-title></p>
+    <button class="icon-btn" type="button" data-lb-close aria-label="Close the photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="lightbox__stage" data-lb-stage>
+    <img data-lb-img alt="">
+    <button class="icon-btn lightbox__prev" type="button" data-lb-prev aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+    <button class="icon-btn lightbox__next" type="button" data-lb-next aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+  </div>
+  <div class="lightbox__bottom">
+    <span data-lb-count></span>
+    <span data-lb-credit></span>
+  </div>
+</div>
 
-        // --- Album Data / Grid Render ---
-        const albumManifestUrl = 'churchgubaye-3125-photo-download-1of1/Highlights/manifest.json';
-        const albumImageBasePath = 'churchgubaye-3125-photo-download-1of1/Highlights/';
-        const albumFallbackImages = [
-            '06FFCA09-C084-4CC7-A6FE-6B97E0CE80A6.jpeg',
-            '06248D40-1476-4E29-A402-5DC4B29D03DC.jpeg',
-            '06FFCA09-C084-4CC7-A6FE-6B97E0CE80A6.jpeg'
-        ];
-        const galleryContainer = document.getElementById('gallery-container');
-        const galleryLoading = document.getElementById('gallery-loading');
-        const albumHeroImage = document.getElementById('album-hero-image');
-        const albumPhotoCount = document.getElementById('album-photo-count');
-        const albumTitle = document.getElementById('album-title');
-        const albumDescription = document.getElementById('album-description');
-        const albumCreditFooter = document.getElementById('album-credit-footer');
-
-        let items = [];
-        let currentIndex = 0;
-
-        function getGallerySizeClasses(index) {
-            const pattern = [
-                'md:col-span-2 md:row-span-2',
-                'md:row-span-2',
-                '',
-                '',
-                'md:col-span-2',
-                '',
-                'md:row-span-2',
-                '',
-                'md:col-span-2 md:row-span-2',
-                ''
-            ];
-            return pattern[index % pattern.length];
-        }
-
-        function renderAlbumGrid(images) {
-            if (!galleryContainer) return;
-            if (!images.length) {
-                galleryContainer.innerHTML = '<div class="col-span-full text-center py-12 text-brand-dark/50">No photos found in this album.</div>';
-                items = [];
-                return;
-            }
-
-            galleryContainer.innerHTML = images.map((fileName, index) => {
-                const sizeClasses = getGallerySizeClasses(index);
-                const imgPath = `${albumImageBasePath}${fileName}`;
-                const alt = `church gubaye - 3.1.25 photo ${index + 1}`;
-                return `
-                    <div class="gallery-item group relative overflow-hidden cursor-zoom-in ${sizeClasses}">
-                        <img src="${imgPath}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="${alt}" loading="lazy">
-                        <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                    </div>
-                `;
-            }).join('');
-
-            items = Array.from(document.querySelectorAll('.gallery-item'));
-            items.forEach((item, index) => {
-                item.addEventListener('click', () => openLightbox(index));
-            });
-
-            if (cursorDot && cursorOutline) {
-                items.forEach(el => {
-                    el.addEventListener('mouseenter', () => {
-                        if (typeof gsap !== 'undefined') gsap.to(cursorOutline, { scale: 1.5, opacity: 0.5 });
-                    });
-                    el.addEventListener('mouseleave', () => {
-                        if (typeof gsap !== 'undefined') gsap.to(cursorOutline, { scale: 1, opacity: 1 });
-                    });
-                });
-            }
-        }
-
-        async function loadAlbumManifest() {
-            try {
-                const res = await fetch(albumManifestUrl, { cache: 'no-store' });
-                if (!res.ok) throw new Error(`Manifest request failed (${res.status})`);
-                const manifest = await res.json();
-                const images = Array.isArray(manifest?.images) ? manifest.images.filter(Boolean) : [];
-
-                if (manifest?.title && albumTitle) albumTitle.textContent = `${manifest.title} 📝`;
-                if (manifest?.credit && albumCreditFooter) albumCreditFooter.textContent = manifest.credit;
-                if (manifest?.credit && albumDescription) albumDescription.textContent = `Highlights from church gubaye on March 1, 2025. Photo credit: ${manifest.credit}.`;
-                if (albumPhotoCount) albumPhotoCount.textContent = String(images.length);
-
-                const preferredHero = images.includes('06FFCA09-C084-4CC7-A6FE-6B97E0CE80A6.jpeg')
-                    ? '06FFCA09-C084-4CC7-A6FE-6B97E0CE80A6.jpeg'
-                    : images[0];
-                if (albumHeroImage && preferredHero) albumHeroImage.src = `${albumImageBasePath}${preferredHero}`;
-
-                renderAlbumGrid(images);
-            } catch (error) {
-                console.warn('Album manifest load failed:', error);
-                if (albumPhotoCount) albumPhotoCount.textContent = String(albumFallbackImages.length);
-                renderAlbumGrid(albumFallbackImages);
-            } finally {
-                if (galleryLoading) galleryLoading.remove();
-            }
-        }
-
-        // --- Lightbox Logic ---
-        const lightbox = document.getElementById('lightbox');
-        const lightboxImg = document.getElementById('lightbox-img');
-        const lightboxCounter = document.getElementById('lightbox-counter');
-        const lightboxClose = document.getElementById('lightbox-close');
-        const lightboxNext = document.getElementById('lightbox-next');
-        const lightboxPrev = document.getElementById('lightbox-prev');
-
-        function openLightbox(index) {
-            if (!items.length) return;
-            currentIndex = index;
-            updateLightboxContent();
-            lightbox.classList.remove('hidden');
-            setTimeout(() => lightbox.classList.remove('opacity-0'), 10);
-            document.body.style.overflow = 'hidden';
-        }
-
-        function updateLightboxContent() {
-            if (!items.length) return;
-            const item = items[currentIndex];
-            const imgSrc = item.querySelector('img').src;
-            lightboxImg.src = imgSrc;
-            lightboxCounter.innerText = `${currentIndex + 1} / ${items.length}`;
-        }
-
-        function nextImage() {
-            if (!items.length) return;
-            currentIndex = (currentIndex + 1) % items.length;
-            updateLightboxContent();
-        }
-
-        function prevImage() {
-            if (!items.length) return;
-            currentIndex = (currentIndex - 1 + items.length) % items.length;
-            updateLightboxContent();
-        }
-
-        if (lightboxNext) lightboxNext.addEventListener('click', (e) => { e.stopPropagation(); nextImage(); });
-        if (lightboxPrev) lightboxPrev.addEventListener('click', (e) => { e.stopPropagation(); prevImage(); });
-        
-        function closeLightbox() {
-            lightbox.classList.add('opacity-0');
-            setTimeout(() => {
-                lightbox.classList.add('hidden');
-                document.body.style.overflow = 'auto';
-            }, 300);
-        }
-        if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
-        if (lightbox) lightbox.addEventListener('click', (e) => {
-            if(e.target === lightbox) closeLightbox();
-        });
-        
-        document.addEventListener('keydown', (e) => {
-            if (lightbox && lightbox.classList.contains('hidden')) return;
-            if (e.key === 'Escape') closeLightbox();
-            if (e.key === 'ArrowRight') nextImage();
-            if (e.key === 'ArrowLeft') prevImage();
-        });
-
-        loadAlbumManifest();
-
-        // --- Custom Cursor ---
-        const cursorDot = document.querySelector('.cursor-dot');
-        const cursorOutline = document.querySelector('.cursor-outline');
-        if (cursorDot && cursorOutline) {
-            window.addEventListener('mousemove', (e) => {
-                cursorDot.style.left = `${e.clientX}px`; cursorDot.style.top = `${e.clientY}px`;
-                gsap.to(cursorOutline, { x: e.clientX, y: e.clientY, duration: 0.15 });
-            });
-            document.querySelectorAll('a, button, .gallery-item').forEach(el => {
-                el.addEventListener('mouseenter', () => {
-                    if(typeof gsap !== 'undefined') gsap.to(cursorOutline, { scale: 1.5, opacity: 0.5 });
-                });
-                el.addEventListener('mouseleave', () => {
-                    if(typeof gsap !== 'undefined') gsap.to(cursorOutline, { scale: 1, opacity: 1 });
-                });
-            });
-        }
-        
-        // --- Menu Logic ---
-        const closeMenuBtn = document.getElementById('close-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        const mobileLinks = document.querySelectorAll('.mobile-link');
-        let isMenuOpen = false;
-        requestAnimationFrame(() => mobileMenu?.classList.remove('invisible'));
-
-        function openMenu() {
-            if (!mobileMenu) return;
-            isMenuOpen = true;
-            mobileMenu.removeAttribute("data-preload");
-            mobileMenu.style.pointerEvents = "auto";
-            mobileMenu.removeAttribute("data-preload");
-            mobileMenu.style.pointerEvents = "auto";
-mobileMenu.classList.remove('invisible');
-mobileMenu.classList.remove('translate-x-full');
-            document.body.classList.add('overflow-hidden');
-            document.documentElement.classList.add('overflow-hidden');
-
-            const bigLinks = mobileMenu.querySelectorAll('.menu-item-lg');
-            const colLinks = mobileMenu.querySelectorAll('.menu-col');
-            const allItems = [...bigLinks, ...colLinks];
-
-            if (typeof gsap !== 'undefined') {
-                gsap.fromTo(allItems.length ? allItems : mobileLinks,
-                    { y: 30, opacity: 0 },
-                    { y: 0, opacity: 1, duration: 0.6, stagger: 0.05, delay: 0.2, ease: "power2.out" }
-                );
-            }
-        }
-        function closeMenu() {
-            isMenuOpen = false;
-            mobileMenu.classList.add('translate-x-full');
-            document.body.classList.remove('overflow-hidden');
-            document.documentElement.classList.remove('overflow-hidden');
-            updateNav();
-        }
-        if (menuBtn) menuBtn.addEventListener('click', openMenu);
-        if (closeMenuBtn) closeMenuBtn.addEventListener('click', closeMenu);
-        mobileLinks.forEach(link => link.addEventListener('click', closeMenu));
-
-        // --- Scroll To Photo Credit ---
-        const scrollBottomBtn = document.getElementById('scroll-bottom-btn');
-        function getPhotoCreditTargetY() {
-            const target = document.getElementById('photo-credit') || document.querySelector('[data-scroll-target="photo-credit"]');
-            if (!target) return document.documentElement.scrollHeight || 0;
-            return target.getBoundingClientRect().top + (window.scrollY || 0);
-        }
-        function updateScrollBottomBtn() {
-            if (!scrollBottomBtn) return;
-            const y = window.scrollY || document.documentElement.scrollTop || 0;
-            const targetY = getPhotoCreditTargetY();
-            const nearTarget = (targetY - y) < 220;
-            const shouldShow = y > 600 && !nearTarget;
-            scrollBottomBtn.classList.toggle('opacity-0', !shouldShow);
-            scrollBottomBtn.classList.toggle('pointer-events-none', !shouldShow);
-            scrollBottomBtn.classList.toggle('translate-y-2', !shouldShow);
-        }
-        if (scrollBottomBtn) {
-            scrollBottomBtn.addEventListener('click', () => {
-                const target = document.getElementById('photo-credit') || document.querySelector('[data-scroll-target="photo-credit"]');
-                if (target) {
-                    const top = (target.getBoundingClientRect().top + window.scrollY) - 24;
-                    window.scrollTo({ top, behavior: 'smooth' });
-                    return;
-                }
-                const doc = document.documentElement;
-                window.scrollTo({ top: doc.scrollHeight, behavior: 'smooth' });
-            });
-            window.addEventListener('scroll', updateScrollBottomBtn, { passive: true });
-            window.addEventListener('resize', updateScrollBottomBtn);
-            updateScrollBottomBtn();
-        }
-    </script>
+<!-- chrome:scripts -->
+<script src="../assets/js/liturgical.js" defer></script>
+<script src="../assets/js/atlabo.js" defer></script>
+<!-- /chrome:scripts -->
+<script src="../assets/js/gallery.js" defer></script>
 </body>
 </html>

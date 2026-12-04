@@ -1,1305 +1,365 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#85151C">
-    <link rel="icon" type="image/png" href="atlabologo.png">
-    <link rel="apple-touch-icon" href="atlabologo.png">
-	    <style>
-        /* Prevent first-paint menu flash before Tailwind loads */
-        #mobile-menu[data-preload="1"] {
-            visibility: hidden;
-            transform: translateX(100%);
-            transition: none !important;
-            pointer-events: none;
-        }
-    </style>
-    <title>ATLABO | Mekane Hiwot Abune Gebre Menfes Kidus Cathedral EOTC</title>
-    
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- GSAP for Animations -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-
-    <!-- Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            dark: '#1a1a1a',
-                            charcoal: '#2D2D2D',
-                            cream: '#F4F2EE',
-                            red: '#85151C',
-                            accent: '#A69B8F'
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['DM Sans', 'sans-serif'],
-                        serif: ['Playfair Display', 'serif'],
-                    },
-                    backgroundImage: {
-                        'grain': "url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22 opacity=%220.05%22/%3E%3C/svg%3E')",
-                    }
-                }
-            }
-        }
-    </script>
-
-    <style>
-        /* Smooth Custom Scrollbar */
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #F4F2EE; }
-        ::-webkit-scrollbar-thumb { background: #85151C; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #600f14; }
-
-        body { background-color: #F4F2EE; color: #1a1a1a; overflow-x: hidden; }
-
-        /* Custom Cursor */
-        .cursor-dot, .cursor-outline {
-            position: fixed; top: 0; left: 0;
-            transform: translate(-50%, -50%); border-radius: 50%;
-            z-index: 9999; pointer-events: none;
-        }
-        .cursor-dot { width: 8px; height: 8px; background-color: white; /* White on Red bg */ mix-blend-mode: difference; }
-        .cursor-outline { width: 40px; height: 40px; border: 1px solid white; transition: width 0.2s, height 0.2s; mix-blend-mode: difference; }
-        
-        .nav-link { position: relative; }
-        .nav-link::after {
-            content: ''; position: absolute; width: 0; height: 1px;
-            bottom: -4px; left: 0; background-color: currentColor;
-            transition: width 0.3s ease;
-        }
-        .nav-link:hover::after { width: 100%; }
-        
-        .active-link::after { width: 100%; }
-
-        /* Liturgical Calendar */
-        .calendar-day.active {
-            background-color: #85151C;
-            color: white;
-            border-color: #85151C;
-        }
-
-        .calendar-day:hover:not(.active) {
-            border-color: #85151C;
-            color: #85151C;
-        }
-
-        .calendar-day.has-event::after {
-            content: '';
-            position: absolute;
-            bottom: 6px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 4px;
-            height: 4px;
-            border-radius: 50%;
-            background-color: #85151C;
-        }
-
-        .calendar-day.active.has-event::after {
-            background-color: white;
-        }
-
-        .calendar-eth-day {
-            font-size: 10px;
-            opacity: 0.65;
-        }
-
-	        .calendar-day.active .calendar-eth-day {
-	            color: rgba(255, 255, 255, 0.9);
-	            opacity: 1;
-	        }
-
-	        /* Help GSAP/ScrollTrigger avoid jitter on mobile browsers */
-	        .gsap-fade-up { will-change: transform, opacity; }
-	    </style>
-	</head>
-<body class="antialiased selection:bg-brand-cream selection:text-brand-red relative">
-
-    <!-- Grain Overlay -->
-    <div class="fixed inset-0 pointer-events-none z-50 opacity-40 bg-grain mix-blend-multiply"></div>
-
-    <!-- Custom Cursor -->
-    <div class="cursor-dot hidden md:block"></div>
-    <div class="cursor-outline hidden md:block"></div>
-
-    <!-- Navigation (White Text initially for Red Hero) -->
-	    <nav class="fixed w-full z-40 transition-all duration-300 py-6 px-6 md:px-12 flex justify-between items-center bg-brand-red text-white" id="navbar">
-        <a href="index.html" class="text-2xl font-serif font-bold tracking-tighter relative z-50">
-            ATLABO.
-        </a>
-
-        <!-- Desktop Links -->
-        <div class="hidden md:flex gap-8 lg:gap-12 font-sans text-sm tracking-wide font-medium" id="nav-links">
-            <a href="aboutus.html" class="nav-link hover:text-brand-red transition-colors">ABOUT</a>
-            <a href="index.html#gatherings" class="nav-link hover:text-brand-red transition-colors">LIVE</a>
-            <a href="sermons/sermons.html" class="nav-link hover:text-brand-red transition-colors">SERMONS</a>
-            <a href="blog/blog.html" class="nav-link hover:text-brand-red transition-colors">BLOG</a>
-            <a href="services.html" class="nav-link active-link border-b border-white">SERVICES</a>
-            <a href="donate.html" class="nav-link hover:text-brand-red transition-colors hidden lg:block">DONATE</a>
-            <a href="contactus.html" class="nav-link hover:text-brand-red transition-colors">VISIT</a>
-        </div>
-
-        <!-- Menu Button -->
-        <button id="menu-btn" class="z-50 relative group w-8 h-6 flex flex-col justify-between cursor-pointer text-white">
-            <span class="w-full h-[2px] bg-current transition-all duration-300 origin-right group-hover:-translate-x-1"></span>
-            <span class="w-full h-[2px] bg-current transition-all duration-300 group-hover:w-3/4 ml-auto"></span>
-            <span class="w-full h-[2px] bg-current transition-all duration-300 origin-right group-hover:-translate-x-1"></span>
-        </button>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Services, calendar &amp; sacraments · ATLABO Cathedral</title>
+<meta name="description" content="Service times, the Ethiopian Orthodox liturgical calendar with feasts and fasts in both calendars, and the sacraments at Mekane Hiwot Abune Gebre Menfes Kidus Cathedral in Atlanta.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Services, calendar &amp; sacraments · ATLABO Cathedral">
+<meta property="og:description" content="Sunday Divine Liturgy 5:00 to 11:00 AM, monthly feasts, the Church year and the sacraments.">
+<meta property="og:image" content="assets/img/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<!-- chrome:head -->
+<link rel="icon" type="image/png" href="atlabologo.png">
+<link rel="apple-touch-icon" href="atlabologo.png">
+<meta name="theme-color" content="#870016">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..900&amp;family=Noto+Sans+Ethiopic:wght@400..700&amp;family=Noto+Serif+Ethiopic:wght@500..700&amp;display=swap">
+<link rel="stylesheet" href="assets/css/atlabo.css">
+<script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__atlabo)document.documentElement.classList.add("reveal-all")},3000);</script>
+<!-- /chrome:head -->
+</head>
+<body data-page="services">
+<!-- chrome:header -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header is-over" id="top">
+  <div class="container site-header__inner">
+    <a class="brand" href="index.html" aria-label="ATLABO home">
+      <span class="brand__cross" aria-hidden="true"></span>
+      <span>ATLABO</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="contactus.html" data-nav="visit">Visit us</a>
+      <a href="aboutus.html" data-nav="about">About</a>
+      <a href="services.html" data-nav="services" aria-current="page">Services</a>
+      <a href="sermons/sermons.html" data-nav="sermons">Sermons</a>
+      <a href="gallery/gallery.html" data-nav="gallery">Gallery</a>
+      <a href="blog/blog.html" data-nav="blog">Blog</a>
     </nav>
-
-    <!-- Full Menu Overlay -->
-        <div id="mobile-menu" data-preload="1" class="fixed inset-0 bg-brand-cream z-[60] transform translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] overflow-y-auto lg:overflow-y-hidden flex flex-col invisible">
-        <div class="flex justify-between items-center p-6 md:p-12 sticky top-0 bg-brand-cream/95 backdrop-blur-sm z-10">
-            <a href="index.html" class="text-2xl font-serif font-bold tracking-tighter text-brand-dark">ATLABO.</a>
-            <button id="close-menu-btn" class="p-2 group cursor-pointer">
-                <i data-lucide="x" class="w-10 h-10 text-brand-dark group-hover:text-brand-red rotate-0 group-hover:rotate-90 transition-all duration-300"></i>
-            </button>
-        </div>
-
-        <div class="flex-1 px-6 md:px-12 pb-10 md:pb-12 lg:pb-0 max-w-[1600px] w-full mx-auto flex flex-col justify-center lg:justify-start lg:pt-6">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24">
-                <div class="lg:col-span-5 flex flex-col gap-4 md:gap-6">
-                    <a href="aboutus.html" class="menu-item-lg mobile-link font-serif text-5xl md:text-6xl xl:text-7xl text-brand-dark hover:text-brand-red transition-colors">About Us</a>
-                    <a href="services.html" class="menu-item-lg mobile-link font-serif text-5xl md:text-6xl xl:text-7xl text-brand-dark hover:text-brand-red transition-colors">Services</a>
-                    <a href="sermons/sermons.html" class="menu-item-lg mobile-link font-serif text-5xl md:text-6xl xl:text-7xl text-brand-dark hover:text-brand-red transition-colors">Sermons</a>
-                    <a href="blog/blog.html" class="menu-item-lg mobile-link font-serif text-5xl md:text-6xl xl:text-7xl text-brand-dark hover:text-brand-red transition-colors">Blog</a>
-                    <a href="gallery/gallery.html" class="menu-item-lg mobile-link font-serif text-5xl md:text-6xl xl:text-7xl text-brand-dark hover:text-brand-red transition-colors">Gallery</a>
-                </div>
-
-                <div class="lg:col-span-7 pt-4 border-t border-brand-dark/10 lg:border-t-0 lg:pl-12">
-                    <div class="grid grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-12">
-                        <div class="space-y-4 menu-col">
-                            <h4 class="font-bold uppercase tracking-widest text-xs text-brand-red mb-2">About</h4>
-                            <a href="aboutus.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">Our Story</a>
-                            <a href="aboutus.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">Leadership</a>
-                            <a href="aboutus.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">Beliefs</a>
-                        </div>
-
-                        <div class="space-y-4 menu-col">
-                            <h4 class="font-bold uppercase tracking-widest text-xs text-brand-red mb-2">Connect</h4>
-                            <a href="contactus.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">Contact Us</a>
-                            <a href="donate.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">Donate</a>
-                            <a href="services.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">Ministries</a>
-                            <a href="services.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">Calendar</a>
-                        </div>
-
-                        <div class="space-y-4 menu-col">
-                            <h4 class="font-bold uppercase tracking-widest text-xs text-brand-red mb-2">Resources</h4>
-                            <a href="sermons/sermons.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">Sermon Archive</a>
-                            <a href="blog/blog.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">The Blog</a>
-                            <a href="gallery/gallery.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">Gallery</a>
-                        </div>
-
-                        <div class="col-span-2 md:col-span-3 mt-4 border-t border-brand-dark/10 pt-8 menu-col">
-                             <div class="flex flex-col md:flex-row justify-between gap-8">
-                                 <div>
-                                     <p class="font-bold text-brand-dark mb-1 font-serif text-lg">4575 Stonegate Industrial Blvd</p>
-                                     <p class="text-brand-dark/60 text-sm">Stone Mountain, GA 30083</p>
-                                 </div>
-                                 <div>
-                                     <p class="font-bold text-brand-dark mb-1 font-serif text-lg">Contact</p>
-                                     <p class="text-brand-dark/60 text-sm">hello@atlabo.church</p>
-                                     <p class="text-brand-dark/60 text-sm">(555) 123-4567</p>
-                                 </div>
-                                 <div class="flex gap-4">
-                                     <a target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/aboeotc" class="w-12 h-12 rounded-full border border-brand-dark/20 flex items-center justify-center text-brand-dark hover:bg-brand-red hover:border-brand-red hover:text-white transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i>
-                                     </a>
-                                     <a target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/share/1Gqcz2eiwk/?mibextid=wwXIfr" class="w-12 h-12 rounded-full border border-brand-dark/20 flex items-center justify-center text-brand-dark hover:bg-brand-red hover:border-brand-red hover:text-white transition-colors"><i data-lucide="facebook" class="w-5 h-5"></i>
-                                     </a>
-                                     <a target="_blank" rel="noopener noreferrer" href="https://youtube.com/@atlabo" class="w-12 h-12 rounded-full border border-brand-dark/20 flex items-center justify-center text-brand-dark hover:bg-brand-red hover:border-brand-red hover:text-white transition-colors"><i data-lucide="youtube" class="w-5 h-5"></i>
-                                     </a>
-                                 </div>
-                             </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <div class="header-actions">
+      <a class="btn btn--outline btn--sm" href="donate.html" data-nav="give"><span class="btn__roll"><span>Give</span></span></a>
+      <button class="menu-btn" type="button" data-menu-open aria-controls="menu" aria-expanded="false" aria-label="Open menu">
+        <span class="menu-btn__lines" aria-hidden="true"></span>
+      </button>
     </div>
+  </div>
+</header>
+<div class="menu-scrim" data-menu-scrim aria-hidden="true"></div>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Site menu" aria-hidden="true">
+  <div class="menu__top">
+    <p class="menu__status" data-today><span class="status__dot" aria-hidden="true"></span><span data-today-next>Sunday Divine Liturgy, 5:00 – 11:00 AM</span></p>
+    <button class="menu-close" type="button" data-menu-close aria-label="Close menu"><span class="menu-btn__lines" aria-hidden="true"></span></button>
+  </div>
+  <nav class="menu__primary" aria-label="Menu">
+    <a href="contactus.html" data-nav="visit" style="--i:0">Visit us</a>
+    <a href="aboutus.html" data-nav="about" style="--i:1">About</a>
+    <a href="services.html" data-nav="services" aria-current="page" style="--i:2">Services</a>
+    <a href="sermons/sermons.html" data-nav="sermons" style="--i:3">Sermons</a>
+    <a href="gallery/gallery.html" data-nav="gallery" style="--i:4">Gallery</a>
+    <a href="blog/blog.html" data-nav="blog" style="--i:5">Blog</a>
+  </nav>
+  <div class="menu__links" style="--i:6">
+    <a href="services.html#times">Service times</a>
+    <a href="services.html#calendar">Liturgical calendar</a>
+    <a href="sundayschool/index.html">Sunday School</a>
+    <a href="services.html#sacraments">Sacraments</a>
+  </div>
+  <div class="menu__ctas" style="--i:7">
+    <a class="btn btn--light" href="donate.html"><span class="btn__roll"><span>Give</span></span></a>
+    <a class="btn btn--glass" href="https://youtube.com/@atlabo" target="_blank" rel="noopener"><span class="btn__roll"><span>Watch live</span></span></a>
+  </div>
+  <div class="menu__foot" style="--i:8">
+    <p><a href="https://www.google.com/maps/search/?api=1&amp;query=4575+Stonegate+Industrial+Blvd+Stone+Mountain+GA+30083" target="_blank" rel="noopener">4575 Stonegate Industrial Blvd<br>Stone Mountain, GA 30083</a></p>
+    <div class="socials">
+        <a href="https://youtube.com/@atlabo" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15.1V8.9L15.5 12l-5.8 3.1Z"/></svg></a>
+        <a href="https://www.facebook.com/share/1Gqcz2eiwk/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3a21 21 0 0 0-2.3-.1c-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1Z"/></svg></a>
+        <a href="https://www.instagram.com/aboeotc" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a>
+      </div>
+  </div>
+</div>
+<!-- /chrome:header -->
 
-    <!-- Hero Section (Bold Brand Red) -->
-    <header class="relative w-full min-h-[70svh] md:min-h-[70vh] flex flex-col justify-center bg-brand-red text-white px-6 md:px-12 overflow-hidden pt-28 pb-16 md:pt-0 md:pb-0">
-        
-        <!-- Subtle Pattern/Texture -->
-        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 40px 40px;"></div>
+<main id="main">
 
-        <div class="max-w-7xl mx-auto w-full z-10 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-            <div class="gsap-fade-up">
-                <p class="uppercase tracking-[0.4em] text-xs mb-8 font-sans font-medium text-white/70">Matthew 28:19</p>
-                <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-8xl leading-[0.95] mb-7 md:mb-8">
-                    Church<br>
-                    <span class="italic font-light opacity-80">Services.</span>
-                </h1>
-                <p class="text-white/80 text-lg md:text-xl max-w-lg leading-relaxed border-l border-white/30 pl-6">
-                    "Go ye therefore, and teach all nations, baptizing them in the name of the Father, and of the Son, and of the Holy Ghost."
-                </p>
-            </div>
-            
-            <!-- Icon/Graphic (Show on Mobile Too) -->
-            <div class="relative flex h-full justify-center md:justify-end items-center">
-                 <div class="w-40 h-40 md:w-64 md:h-64 border border-white/20 rounded-full flex items-center justify-center animate-[spin_30s_linear_infinite]">
-                    <div class="w-28 h-28 md:w-48 md:h-48 border border-white/40 rounded-full flex items-center justify-center">
-                        <i data-lucide="hand-heart" class="w-10 h-10 md:w-16 md:h-16 text-white opacity-80"></i>
-                    </div>
-                 </div>
-            </div>
+  <!-- Banner -->
+  <section class="pbanner pbanner--index" data-hero aria-labelledby="services-title">
+    <div class="pbanner__media" aria-hidden="true">
+      <img src="assets/img/procession-1200.webp" srcset="assets/img/procession-800.webp 800w, assets/img/procession-1200.webp 1200w, assets/img/procession-1600.webp 1600w, assets/img/procession-2000.webp 2048w" sizes="100vw" alt="" fetchpriority="high" decoding="async" data-parallax=".12" style="scale:1.14;transform-origin:0 50%">
+    </div>
+    <div class="container pbanner__content">
+      <h1 class="display" id="services-title" data-split style="--d:.1s">Pray with the Church.</h1>
+      <p class="lede" data-reveal style="--d:.4s">The Divine Liturgy, the hours of prayer and the feasts and fasts of the year, kept as the Ethiopian Orthodox Tewahedo Church has kept them for centuries.</p>
+    </div>
+    <nav class="pindex" aria-label="On this page" data-reveal style="--d:.6s">
+      <div class="container">
+        <a href="#times"><span>01</span>Every week</a>
+        <a href="#monthly"><span>02</span>Every month</a>
+        <a href="#calendar"><span>03</span>The Church year</a>
+        <a href="#sacraments"><span>04</span>Sacraments</a>
+        <a href="#vigils"><span>05</span>Genna &amp; Fasika</a>
+      </div>
+    </nav>
+  </section>
+
+  <!-- Every week -->
+  <section class="section bg-ink" id="times" aria-labelledby="times-title">
+    <div class="container">
+      <div class="times-head">
+        <div>
+          <h2 class="h2" id="times-title" data-split>Three services, every week.</h2>
         </div>
-    </header>
-
-    <!-- Schedule (Elegant List / Timetable) -->
-    <section id="schedule" class="py-24 bg-brand-dark text-brand-cream border-b border-white/10">
-        <div class="px-6 md:px-12 max-w-5xl mx-auto">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-32">
-            
-            <!-- Sunday Column -->
-            <div class="gsap-fade-up">
-                <div class="flex items-end justify-between mb-8 border-b border-white/20 pb-4">
-                    <h2 class="font-serif text-4xl text-white">Every Week</h2>
-                    <span class="text-brand-red text-xs font-bold uppercase tracking-widest">Church Services</span>
-                </div>
-                <div class="space-y-8">
-                    <div class="group flex gap-6 hover:translate-x-2 transition-transform duration-300">
-                        <span class="font-sans font-bold text-brand-cream text-base w-28">Sunday</span>
-                        <div>
-                            <h3 class="font-serif text-2xl text-white group-hover:text-brand-red transition-colors">5:00AM - 11:00AM</h3>
-                            <p class="text-white/60 text-sm mt-1">Litany, Liturgy, Sermon and Other Services.</p>
-                        </div>
-                    </div>
-                    <div class="group flex gap-6 hover:translate-x-2 transition-transform duration-300">
-                        <span class="font-sans font-bold text-brand-red text-base w-28">Friday</span>
-                        <div>
-                            <h3 class="font-serif text-2xl text-white group-hover:text-brand-red transition-colors">6:00PM - 7:30PM</h3>
-                            <p class="text-white/60 text-sm mt-1">Evening prayer and Sermon.</p>
-                        </div>
-                    </div>
-                    <div class="group flex gap-6 hover:translate-x-2 transition-transform duration-300">
-                        <span class="font-sans font-bold text-brand-cream text-base w-28">Saturday</span>
-                        <div>
-                            <h3 class="font-serif text-2xl text-white group-hover:text-brand-red transition-colors">6:00AM - 7:30AM</h3>
-                            <p class="text-white/60 text-sm mt-1">Morning prayers, Litany and Other Services.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Midweek Column -->
-            <div class="gsap-fade-up" style="transition-delay: 0.2s;">
-                <div class="flex items-end justify-between mb-8 border-b border-white/20 pb-4">
-                    <h2 class="font-serif text-4xl text-white">Special Days</h2>
-                    <span class="text-brand-red text-xs font-bold uppercase tracking-widest">Ethiopian Calendar</span>
-                </div>
-                <div class="space-y-8">
-                    <div class="group flex gap-6 hover:translate-x-2 transition-transform duration-300">
-                        <span class="font-sans font-bold text-brand-cream text-base w-28">፭ / ፲፪</span>
-                        <div>
-                            <h3 class="font-serif text-2xl text-white group-hover:text-brand-red transition-colors">6:00AM - 9:30AM</h3>
-                            <p class="text-white/60 text-sm mt-1">Every Ethiopian month: Morning prayers, Litany, Liturgy and Other Services.</p>
-                        </div>
-                    </div>
-                    <div class="group flex gap-6 hover:translate-x-2 transition-transform duration-300">
-                        <span class="font-sans font-bold text-brand-cream text-base w-28">፳፩ / ፳፱</span>
-                        <div>
-                            <h3 class="font-serif text-2xl text-white group-hover:text-brand-red transition-colors">6:00AM - 9:30AM</h3>
-                            <p class="text-white/60 text-sm mt-1">Every Ethiopian month: Morning prayers, Litany, Liturgy and Other Services.</p>
-                        </div>
-                    </div>
-                    <div class="group flex gap-6 hover:translate-x-2 transition-transform duration-300">
-                        <span class="font-sans font-bold text-brand-cream text-base w-28">Nativity & Easter</span>
-                        <div>
-                            <h3 class="font-serif text-2xl text-white group-hover:text-brand-red transition-colors">8:30PM - 2:30AM</h3>
-                            <p class="text-white/60 text-sm mt-1">Litany, Liturgy, and Other Services.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
+        <div class="times-head__aside" data-reveal style="--d:.15s">
+          <p>Every service is held at the cathedral, 4575 Stonegate Industrial Blvd in Stone Mountain. Sunday services and sermons also stream on YouTube.</p>
+          <p class="status" data-today><span class="status__dot" aria-hidden="true"></span><span data-today-next>Sunday Divine Liturgy, 5:00 – 11:00 AM</span><span class="status__geez geez" lang="am" data-today-geez>ኅዳር ፳፪ ፣ ፳፻፲፱</span></p>
         </div>
+      </div>
+      <ul class="tlist" data-schedule data-tlist data-stagger=".06">
+        <li class="tlist__row" data-weekday="0" data-img="assets/img/priest-cross-800.webp">
+          <p class="tlist__day">Sunday</p>
+          <p class="tlist__time">5:00 – 11:00 <small>AM</small></p>
+          <p class="tlist__desc">Litany, Divine Liturgy, sermon and other services</p>
+        </li>
+        <li class="tlist__row" data-weekday="5" data-img="assets/img/candle-800.webp">
+          <p class="tlist__day">Friday</p>
+          <p class="tlist__time">6:00 – 7:30 <small>PM</small></p>
+          <p class="tlist__desc">Evening prayer and sermon</p>
+        </li>
+        <li class="tlist__row" data-weekday="6" data-img="assets/img/reading-netela-800.webp">
+          <p class="tlist__day">Saturday</p>
+          <p class="tlist__time">6:00 – 7:30 <small>AM</small></p>
+          <p class="tlist__desc">Morning prayers, litany and other services</p>
+        </li>
+      </ul>
+      <p class="tlist-foot" data-reveal><a class="link-arrow" href="https://youtube.com/@atlabo" target="_blank" rel="noopener">Watch on YouTube <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+    </div>
+  </section>
+
+  <!-- Every month -->
+  <section class="section" id="monthly" aria-labelledby="monthly-title">
+    <div class="container">
+      <div class="times-head">
+        <div>
+          <h2 class="h2" id="monthly-title" data-split>Four feast days, every month.</h2>
         </div>
-    </section>
-
-    <!-- Liturgical Calendar -->
-    <section id="liturgical-calendar" class="py-24 px-6 md:px-12 max-w-7xl mx-auto">
-        <div class="flex flex-col md:flex-row gap-16 items-start">
-            <div class="w-full md:w-5/12 md:sticky md:top-32">
-                <div class="gsap-fade-up">
-                    <span class="text-brand-red font-bold tracking-widest text-xs uppercase mb-4 block">Liturgical Calendar</span>
-                    <h2 class="font-serif text-4xl md:text-5xl text-brand-dark mb-8">Ethiopian & Gregorian Dates</h2>
-                </div>
-
-                <div id="calendar-card" class="relative w-full h-[500px] rounded-3xl overflow-hidden shadow-2xl group transition-all duration-500 hover:shadow-brand-red/20">
-                    <img
-                        id="card-bg"
-                        src="images/C9A0BE00-26A7-46E4-9270-D090A8423A66.jpeg"
-                        alt="Church Service"
-                        class="absolute inset-0 w-full h-full object-cover"
-                        onerror="this.onerror=null; this.src='images/83013A73-F0AB-4C84-9A81-299C61B80E08.jpeg';"
-                    >
-                    <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/60 to-transparent"></div>
-
-                    <div id="card-content" class="absolute bottom-0 left-0 w-full p-8 md:p-10 text-white z-10 flex flex-col justify-end h-full">
-                        <div class="mb-auto flex justify-end">
-                            <div id="info-badge" class="px-4 py-1.5 bg-brand-red text-white text-xs font-bold uppercase tracking-wider rounded-full shadow-sm">
-                                Service Day
-                            </div>
-                        </div>
-
-                        <div>
-                            <span id="info-date" class="text-brand-red font-bold uppercase tracking-widest text-xs mb-1 block"></span>
-                            <p id="info-ethiopian" class="text-white/75 text-xs mb-3"></p>
-                            <h3 id="info-title" class="font-serif text-4xl mb-3 leading-tight"></h3>
-
-                            <div class="flex items-center gap-2 mb-4 text-white/80">
-                                <i data-lucide="clock" class="w-4 h-4 text-brand-red"></i>
-                                <span id="info-time" class="font-medium text-sm"></span>
-                            </div>
-
-                            <p id="info-desc" class="text-white/70 text-sm leading-relaxed mb-8"></p>
-
-                            <a id="info-link" href="#schedule" class="inline-flex items-center justify-center w-full bg-white text-brand-dark py-4 rounded-xl font-bold text-sm hover:bg-brand-red hover:text-white transition-all duration-300 group-hover:translate-y-0 translate-y-2">
-                                View Full Schedule <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="w-full md:w-7/12 pt-8 md:pt-24">
-                <div class="flex justify-between items-center mb-8 border-b border-brand-dark/10 pb-4">
-                    <h3 id="calendar-month-label" class="font-serif text-3xl text-brand-dark"></h3>
-                    <div class="flex gap-2">
-                        <button id="calendar-prev" class="p-2 border border-brand-dark/10 rounded-full hover:bg-brand-dark hover:text-white transition-colors" aria-label="Previous month">
-                            <i data-lucide="chevron-left" class="w-4 h-4"></i>
-                        </button>
-                        <button id="calendar-next" class="p-2 border border-brand-dark/10 rounded-full hover:bg-brand-dark hover:text-white transition-colors" aria-label="Next month">
-                            <i data-lucide="chevron-right" class="w-4 h-4"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-7 mb-4 text-center">
-                    <span class="text-xs font-bold uppercase text-brand-dark/40">Sun</span>
-                    <span class="text-xs font-bold uppercase text-brand-dark/40">Mon</span>
-                    <span class="text-xs font-bold uppercase text-brand-dark/40">Tue</span>
-                    <span class="text-xs font-bold uppercase text-brand-dark/40">Wed</span>
-                    <span class="text-xs font-bold uppercase text-brand-dark/40">Thu</span>
-                    <span class="text-xs font-bold uppercase text-brand-dark/40">Fri</span>
-                    <span class="text-xs font-bold uppercase text-brand-dark/40">Sat</span>
-                </div>
-
-                <div id="calendar-grid" class="grid grid-cols-7 gap-2 md:gap-3">
-                </div>
-            </div>
+        <div class="times-head__aside" data-reveal style="--d:.15s">
+          <p>Morning prayers, litany and the Divine Liturgy from 6:00 to 9:30 AM. When a feast day falls on a Wednesday or Friday, the Liturgy is held from 11:45 AM to 2:30 PM.</p>
         </div>
-    </section>
+      </div>
+      <div class="feasts" data-monthly data-stagger=".08">
+        <article class="mfeast" data-eday="5">
+          <div class="mfeast__media">
+            <img src="assets/img/icon-abo-1200.webp" srcset="assets/img/icon-abo-800.webp 651w, assets/img/icon-abo-1200.webp 976w, assets/img/icon-abo-1600.webp 1139w" sizes="(min-width: 1000px) 24vw, 48vw" alt="Icon: Abune Gebre Menfes Kidus" loading="lazy" decoding="async">
+            <p class="mfeast__num geez" lang="am" aria-hidden="true">፭</p>
+          </div>
+          <p class="mfeast__when">The 5th<span class="mfeast__next" data-feast-next></span></p>
+          <h3>Abune Gebre Menfes Kidus</h3>
+          <p class="mfeast__am" lang="am">አቡነ ገብረ መንፈስ ቅዱስ</p>
+          <p class="mfeast__sub">Our patron saint</p>
+        </article>
+        <article class="mfeast" data-eday="12">
+          <div class="mfeast__media">
+            <img src="assets/img/icon-michael-1200.webp" srcset="assets/img/icon-michael-800.webp 604w, assets/img/icon-michael-1200.webp 906w, assets/img/icon-michael-1600.webp 1057w" sizes="(min-width: 1000px) 24vw, 48vw" alt="Icon: St. Michael" loading="lazy" decoding="async">
+            <p class="mfeast__num geez" lang="am" aria-hidden="true">፲፪</p>
+          </div>
+          <p class="mfeast__when">The 12th<span class="mfeast__next" data-feast-next></span></p>
+          <h3>St. Michael</h3>
+          <p class="mfeast__am" lang="am">ቅዱስ ሚካኤል</p>
+          <p class="mfeast__sub">The Archangel</p>
+        </article>
+        <article class="mfeast" data-eday="21">
+          <div class="mfeast__media">
+            <img src="assets/img/icon-mary-1200.webp" srcset="assets/img/icon-mary-800.webp 800w, assets/img/icon-mary-1200.webp 1200w, assets/img/icon-mary-1600.webp 1400w" sizes="(min-width: 1000px) 24vw, 48vw" alt="Icon: St. Mary" loading="lazy" decoding="async">
+            <p class="mfeast__num geez" lang="am" aria-hidden="true">፳፩</p>
+          </div>
+          <p class="mfeast__when">The 21st<span class="mfeast__next" data-feast-next></span></p>
+          <h3>St. Mary</h3>
+          <p class="mfeast__am" lang="am">ቅድስት ማርያም</p>
+          <p class="mfeast__sub">The Mother of God</p>
+        </article>
+        <article class="mfeast" data-eday="29">
+          <div class="mfeast__media">
+            <img src="assets/img/icon-nativity-1200.webp" srcset="assets/img/icon-nativity-800.webp 800w, assets/img/icon-nativity-1200.webp 1200w, assets/img/icon-nativity-1600.webp 1400w" sizes="(min-width: 1000px) 24vw, 48vw" alt="Icon: Bale Wold" loading="lazy" decoding="async">
+            <p class="mfeast__num geez" lang="am" aria-hidden="true">፳፱</p>
+          </div>
+          <p class="mfeast__when">The 29th<span class="mfeast__next" data-feast-next></span></p>
+          <h3>Bale Wold</h3>
+          <p class="mfeast__am" lang="am">በዓለ ወልድ</p>
+          <p class="mfeast__sub">Feast of the Son</p>
+        </article>
+      </div>
+    </div>
+  </section>
 
-    <!-- Public Services Intro -->
-    <section class="py-20 px-6 md:px-12 max-w-7xl mx-auto bg-brand-cream">
-        <div class="gsap-fade-up bg-white border border-brand-dark/10 rounded-2xl p-8 md:p-12 text-center">
-            <p class="text-brand-dark text-lg md:text-xl leading-relaxed">
-                The Church provides the following services to the public.
-            </p>
-            <a href="#contact" class="inline-block mt-6 text-xs font-bold uppercase tracking-widest text-brand-red border-b border-brand-red pb-1 hover:text-brand-dark hover:border-brand-dark transition-colors">
-                Click here to schedule
-            </a>
+  <!-- Calendar -->
+  <section class="section bg-ink" id="calendar" aria-labelledby="cal-title">
+    <div class="container">
+      <div class="times-head">
+        <div>
+          <h2 class="h2" id="cal-title" data-split>The Church year.</h2>
         </div>
-    </section>
-
-    <!-- Sacraments (Simple List) -->
-    <section class="py-24 px-6 md:px-12 max-w-7xl mx-auto bg-brand-cream border-t border-brand-dark/5">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
-            <div class="lg:col-span-4">
-                <h2 class="font-serif text-5xl text-brand-dark mb-6">Sacraments<br>& Care</h2>
-                <p class="text-brand-dark/60 text-lg leading-relaxed">
-                    We are honored to walk with you through the sacred milestones of your life.
-                </p>
-            </div>
-            
-            <div class="lg:col-span-8 grid grid-cols-1 gap-8">
-                <!-- Item -->
-                <div class="flex items-start gap-6 border-b border-brand-dark/10 pb-8 group">
-                    <div class="mt-1 text-brand-dark/30 group-hover:text-brand-red transition-colors">
-                        <i data-lucide="droplets" class="w-8 h-8"></i>
-                    </div>
-                    <div>
-                        <h3 class="font-serif text-2xl text-brand-dark mb-2">CHRISTENING</h3>
-                        <p class="text-brand-dark/60 leading-relaxed mb-4">
-                            One of the seven Sacraments in Ethiopian Orthodox Tewahedo Church where children are baptised to be Children of God.
-                        </p>
-                        <p class="text-brand-dark/60 leading-relaxed mb-4">
-                            In accordance with the Ethiopian Orthodox Tewahedo Cannons, the Church baptises boys on their 40th day and girls on their 80th.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Item -->
-                <div class="flex items-start gap-6 border-b border-brand-dark/10 pb-8 group">
-                    <div class="mt-1 text-brand-dark/30 group-hover:text-brand-red transition-colors">
-                        <i data-lucide="book-open" class="w-8 h-8"></i>
-                    </div>
-                    <div>
-                        <h3 class="font-serif text-2xl text-brand-dark mb-2">COUNCELLING</h3>
-                        <p class="text-brand-dark/60 leading-relaxed mb-4">
-                            Church fathers are available to provide counselling to anyone.
-                        </p>
-                        <p class="text-brand-dark/60 leading-relaxed mb-4 italic">
-                            "For whatever things were written before were written for our learning, that we through the patience and comfort of the Scriptures might have hope." Romans 15:4
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Item -->
-                <div class="flex items-start gap-6 border-b border-brand-dark/10 pb-8 group">
-                    <div class="mt-1 text-brand-dark/30 group-hover:text-brand-red transition-colors">
-                        <i data-lucide="heart-handshake" class="w-8 h-8"></i>
-                    </div>
-                    <div>
-                        <h3 class="font-serif text-2xl text-brand-dark mb-2">MATRIMONY</h3>
-                        <p class="text-brand-dark/60 leading-relaxed mb-4">
-                            One of the seven Sacraments in Ethiopian Orthodox Tewahedo Church to unite a man and a woman in a holy marriage.
-                        </p>
-                        <p class="text-brand-dark/60 leading-relaxed mb-4 italic">
-                            "A man will leave his father and mother and be united to his wife, and so they are no longer two, but one." Matthew 28:19
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Item -->
-                <div class="flex items-start gap-6 group">
-                    <div class="mt-1 text-brand-dark/30 group-hover:text-brand-red transition-colors">
-                        <i data-lucide="cross" class="w-8 h-8"></i>
-                    </div>
-                    <div>
-                        <h3 class="font-serif text-2xl text-brand-dark mb-2">FITIHAT</h3>
-                        <p class="text-brand-dark/60 leading-relaxed mb-4">
-                            Prayer for the dead. Death is not the end, just the begining of a new eternal life.
-                        </p>
-                        <p class="text-brand-dark/60 leading-relaxed mb-4 italic">
-                            "For those who have fallen asleep in this holy church, we implore that God may give them a place of rest." Liturgy
-                        </p>
-                    </div>
-                </div>
-            </div>
+        <div class="times-head__aside" data-reveal style="--d:.15s">
+          <p>The feasts, the fasts and the saint of each day, in the Ethiopian and Gregorian calendars. Choose a day to see its services.</p>
         </div>
-    </section>
-
-    <!-- Footer -->
-    <footer id="contact" class="bg-brand-dark text-brand-cream pt-24 pb-12 rounded-t-[3rem] mt-[-2rem] relative z-20">
-        <div class="max-w-7xl mx-auto px-6 md:px-12">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mb-20">
-                <div>
-                    <h2 class="font-serif text-6xl md:text-7xl mb-6">You belong<br><span class="text-white italic">here.</span></h2>
-                </div>
-                <div class="flex flex-col justify-end items-start md:items-end">
-                    <p class="text-brand-accent mb-6 max-w-sm md:text-right">Sign up for our weekly newsletter to stay updated on events, news, and inspiration.</p>
-                    <form class="flex w-full max-w-sm border-b border-white/20 pb-2">
-                        <input type="email" placeholder="Email Address" class="bg-transparent w-full outline-none placeholder-white/30 text-white">
-                        <button type="button" class="text-sm font-bold uppercase tracking-widest text-brand-red hover:text-white transition-colors">Send</button>
-                    </form>
-                </div>
+      </div>
+      <div class="cal" data-calendar data-reveal>
+        <div class="cal__month">
+          <div class="cal__head">
+            <div>
+              <h3 class="cal__title" data-cal-title aria-live="polite">December <span>2026</span></h3>
+              <p class="cal__sub geez" lang="am" data-cal-sub>ኅዳር – ታኅሣሥ ፳፻፲፱</p>
             </div>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 border-t border-white/10 pt-12">
-                <div>
-                    <h4 class="font-bold mb-4 text-white">Visit</h4>
-                    <p class="text-white/60 text-sm leading-relaxed">
-                        4575 Stonegate Industrial Blvd,<br>Stone Mountain, GA 30083<br>Sunday 5:00AM - 11:00AM
-                    </p>
-                </div>
-                <div>
-                    <h4 class="font-bold mb-4 text-white">Connect</h4>
-                    <ul class="text-white/60 text-sm space-y-2">
-                        <li><a target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/aboeotc" class="hover:text-brand-red transition-colors">Instagram</a></li>
-                        <li><a target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/share/1Gqcz2eiwk/?mibextid=wwXIfr" class="hover:text-brand-red transition-colors">Facebook</a></li>
-                        <li><a target="_blank" rel="noopener noreferrer" href="https://youtube.com/@atlabo" class="hover:text-brand-red transition-colors">YouTube</a></li>
-                        <li><a href="donate.html" class="hover:text-brand-red transition-colors">Donate</a></li>
-                        <li><a href="contactus.html" class="hover:text-brand-red transition-colors">Contact Us</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="font-bold mb-4 text-white">Contact</h4>
-                    <p class="text-white/60 text-sm leading-relaxed">hello@atlabo.church<br>(555) 123-4567</p>
-                </div>
-                <div class="col-span-2 md:col-span-1 flex justify-start md:justify-end items-end">
-                    <p class="text-white/20 text-xs">© 2026 ATLABO Cathedral.</p>
-                </div>
+            <div class="cal__nav">
+              <button class="cal__todaybtn" type="button" data-cal-today>Today</button>
+              <button class="cal__arrow" type="button" data-cal-prev aria-label="Previous month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></button>
+              <button class="cal__arrow" type="button" data-cal-next aria-label="Next month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
             </div>
-            
-            <!-- Footer Watermark -->
-            <div class="mt-20 pt-10 border-t border-white/5 flex justify-center items-center gap-0 select-none pointer-events-none">
-                 <span class="text-[12vw] leading-none font-serif font-bold text-white/5 tracking-tighter -mr-[1.8vw]">ATL</span>
-                 
-                 <!-- Cross Styled as Text -->
-                 <div class="w-[15vw] h-[20vw] flex items-center justify-center opacity-5">
-                    <!-- 
-                        CSS Filter Explanation:
-                        grayscale(100%): Removes original color
-                        contrast(1.5) & brightness(200%): Pushes the grey cross to white
-                        mix-blend-screen: Removes the black background
-                    -->
-                    <img src="cross.png" class="w-full h-full object-contain scale-140 mix-blend-screen grayscale contrast-150 brightness-200" alt="Cross">
-                 </div>
-                 
-                 <span class="text-[12vw] leading-none font-serif font-bold text-white/5 tracking-tighter -ml-[1.8vw]">ABO</span>
-            </div>
+          </div>
+          <div class="cal__grid" data-cal-grid role="group" aria-label="Days of the month">
+            <p class="small" data-cal-fallback>The calendar needs JavaScript. Service times are listed above.</p>
+          </div>
+          <p class="cal__key" aria-hidden="true"><span><i class="k-feast"></i>Feast</span><span><i></i>Monthly feast day</span><span><i class="k-fast"></i>Fasting season</span></p>
         </div>
-    </footer>
-
-    <script>
-        // Init Lucide Icons
-        if (typeof lucide !== 'undefined') {
-            lucide.createIcons();
-        }
-
-        // Register GSAP
-        if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
-            gsap.registerPlugin(ScrollTrigger);
-        }
-
-	        // --- JavaScript Logic (Defensive Coding) ---
-	        const themeColorMeta = document.querySelector('meta[name="theme-color"]');
-	        const THEME_COLORS = {
-	            hero: '#85151C', // brand.red
-	            menu: '#F4F2EE', // brand.cream
-	            dark: '#1a1a1a',
-	            cream: '#F4F2EE'
-	        };
-	        function setThemeColor(color) {
-	            if (!themeColorMeta || !color) return;
-	            if (themeColorMeta.content !== color) themeColorMeta.content = color;
-	        }
-
-	        // Track visible sections so the Safari UI bars match the page.
-	        const themeSections = [
-	            { selector: 'header', color: THEME_COLORS.hero },
-	            { selector: '#schedule', color: THEME_COLORS.dark },
-	            { selector: '#liturgical-calendar', color: THEME_COLORS.cream },
-	            { selector: 'footer', color: THEME_COLORS.dark }
-	        ].map((item) => ({ ...item, el: document.querySelector(item.selector) })).filter((item) => item.el);
-
-	        function updateThemeColor() {
-	            if (!themeColorMeta || isMenuOpen || !themeSections.length) return;
-	            const probeY = Math.max(64, Math.min(window.innerHeight * 0.14, 140));
-	            let activeColor = themeSections[0].color;
-
-	            for (const section of themeSections) {
-	                const rect = section.el.getBoundingClientRect();
-	                if (rect.top <= probeY && rect.bottom > probeY) {
-	                    activeColor = section.color;
-	                    break;
-	                }
-	            }
-
-	            setThemeColor(activeColor);
-	        }
-	        
-	        // 1. Navbar Color Logic
-	        const nav = document.getElementById("navbar");
-	        const menuBtn = document.getElementById("menu-btn");
-	        let isMenuOpen = false;
-	        
-		        function updateNav() {
-		            // Guard clause: if elements don't exist, stop.
-		            if (!nav || !menuBtn) return;
-		            // If the menu is open, keep the browser UI bars matching the menu.
-		            if (isMenuOpen) return;
-
-		            if (window.scrollY > 50) {
-		                nav.classList.add("bg-brand-red", "text-white", "py-4");
-		                nav.classList.remove("py-6");
-		            } else {
-		                nav.classList.add("bg-brand-red", "text-white", "py-6");
-		                nav.classList.remove("py-4");
-		            }
-
-		            updateThemeColor();
-		        }
-	        
-	        window.addEventListener("scroll", updateNav, { passive: true });
-	        // Run once on load to set initial state
-	        updateNav();
-
-	        window.addEventListener('scroll', updateThemeColor, { passive: true });
-	        window.addEventListener('resize', updateThemeColor);
-	        window.addEventListener('orientationchange', updateThemeColor);
-	        if (window.visualViewport) {
-	            window.visualViewport.addEventListener('resize', updateThemeColor);
-	            window.visualViewport.addEventListener('scroll', updateThemeColor);
-	        }
-	        updateThemeColor();
-
-	        // 2. Animations
-	        if (typeof gsap !== 'undefined') {
-	            gsap.utils.toArray('.gsap-fade-up').forEach(element => {
-	                gsap.fromTo(
-	                    element,
-	                    { y: 24, opacity: 0 },
-	                    {
-	                        y: 0,
-	                        opacity: 1,
-	                        duration: 0.9,
-	                        ease: "power3.out",
-	                        force3D: true,
-	                        scrollTrigger: {
-	                            trigger: element,
-	                            start: "top 85%",
-	                            once: true,
-	                            invalidateOnRefresh: true
-	                        }
-	                    }
-	                );
-	            });
-	        }
-
-        // 3. Custom Cursor
-        const cursorDot = document.querySelector('.cursor-dot');
-        const cursorOutline = document.querySelector('.cursor-outline');
-        
-        if (cursorDot && cursorOutline) {
-            window.addEventListener('mousemove', (e) => {
-                cursorDot.style.left = `${e.clientX}px`; 
-                cursorDot.style.top = `${e.clientY}px`;
-                if(typeof gsap !== 'undefined') {
-                    gsap.to(cursorOutline, { x: e.clientX, y: e.clientY, duration: 0.15 });
-                }
-            });
-            document.querySelectorAll('a, button, .group').forEach(el => {
-                el.addEventListener('mouseenter', () => {
-                    if(typeof gsap !== 'undefined') gsap.to(cursorOutline, { scale: 1.5, opacity: 0.5 });
-                });
-                el.addEventListener('mouseleave', () => {
-                    if(typeof gsap !== 'undefined') gsap.to(cursorOutline, { scale: 1, opacity: 1 });
-                });
-            });
-        }
-
-        // 4. Menu Logic
-	        const closeMenuBtn = document.getElementById('close-menu-btn');
-	        const mobileMenu = document.getElementById('mobile-menu');
-	        const mobileLinks = document.querySelectorAll('.mobile-link');
-	        requestAnimationFrame(() => mobileMenu?.classList.remove('invisible'));
-
-	        function openMenu() {
-	            if (!mobileMenu) return;
-	            isMenuOpen = true;
-	            // iOS Safari is sometimes slow to pick up theme-color changes; nudge it twice.
-	            setThemeColor(THEME_COLORS.menu);
-	            requestAnimationFrame(() => setThemeColor(THEME_COLORS.menu));
-	            setTimeout(() => setThemeColor(THEME_COLORS.menu), 200);
-
-	            // If the browser UI is showing the page background above the viewport, match it to the menu.
-	            document.documentElement.style.backgroundColor = THEME_COLORS.menu;
-	            document.body.style.backgroundColor = THEME_COLORS.menu;
-	            mobileMenu.removeAttribute("data-preload");
-	            mobileMenu.style.pointerEvents = "auto";
-	            mobileMenu.removeAttribute("data-preload");
-	            mobileMenu.style.pointerEvents = "auto";
-	mobileMenu.classList.remove('invisible');
-	mobileMenu.classList.remove('translate-x-full');
-            document.body.classList.add('overflow-hidden');
-            document.documentElement.classList.add('overflow-hidden');
-
-            const bigLinks = mobileMenu.querySelectorAll('.menu-item-lg');
-            const colLinks = mobileMenu.querySelectorAll('.menu-col');
-            const allItems = [...bigLinks, ...colLinks];
-
-            if (typeof gsap !== 'undefined') {
-                gsap.fromTo(allItems.length ? allItems : mobileLinks,
-                    { y: 30, opacity: 0 },
-                    { y: 0, opacity: 1, duration: 0.6, stagger: 0.05, delay: 0.2, ease: "power2.out" }
-                );
-            }
-        }
-
-        
-	        function closeMenu() {
-	            if (!mobileMenu) return;
-	            isMenuOpen = false;
-	            mobileMenu.classList.add('translate-x-full');
-	            document.body.classList.remove('overflow-hidden');
-	            document.documentElement.classList.remove('overflow-hidden');
-	            document.documentElement.style.backgroundColor = '';
-	            document.body.style.backgroundColor = '';
-	            updateNav(); // Reset navbar and theme color
-	            updateThemeColor();
-	        }
-
-        if (menuBtn) {
-            menuBtn.addEventListener('click', openMenu);
-        }
-        if (closeMenuBtn) {
-            closeMenuBtn.addEventListener('click', closeMenu);
-        }
-        mobileLinks.forEach(link => link.addEventListener('click', closeMenu));
-
-        // 5. Liturgical Calendar Logic (Ethiopian + Gregorian)
-        const calendarGrid = document.getElementById('calendar-grid');
-        const calendarMonthLabel = document.getElementById('calendar-month-label');
-        const calendarPrev = document.getElementById('calendar-prev');
-        const calendarNext = document.getElementById('calendar-next');
-
-        if (calendarGrid && calendarMonthLabel && calendarPrev && calendarNext) {
-            const infoBadge = document.getElementById('info-badge');
-            const infoDate = document.getElementById('info-date');
-            const infoEthiopian = document.getElementById('info-ethiopian');
-            const infoTitle = document.getElementById('info-title');
-            const infoTime = document.getElementById('info-time');
-            const infoDesc = document.getElementById('info-desc');
-            const cardBg = document.getElementById('card-bg');
-
-            const monthlyEthiopianDays = new Set([5, 12, 21, 29]);
-
-	            const imageMap = {
-	                // Prefer a local image; if it isn't present in a deployment, the <img onerror> fallback will kick in.
-	                weekly: "images/C9A0BE00-26A7-46E4-9270-D090A8423A66.jpeg",
-	                friday: "https://images.unsplash.com/photo-1491841550275-ad7854e35ca6?q=80&w=1974&auto=format&fit=crop",
-	                saturday: "https://images.unsplash.com/photo-1438232992991-995b7058bbb3?q=80&w=2073&auto=format&fit=crop",
-	                monthly: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?q=80&w=2070&auto=format&fit=crop",
-	                lent: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?q=80&w=2232&auto=format&fit=crop",
-	                feast: "https://images.unsplash.com/photo-1517935706615-2717063c2225?q=80&w=2232&auto=format&fit=crop",
-	                palm: "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?q=80&w=2069&auto=format&fit=crop",
-	                easter: "https://images.unsplash.com/photo-1526800544336-d04f0cbfd700?q=80&w=2232&auto=format&fit=crop",
-	                holyweek: "https://images.unsplash.com/photo-1491841550275-ad7854e35ca6?q=80&w=1974&auto=format&fit=crop",
-	                ascension: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?q=80&w=2232&auto=format&fit=crop",
-	                pentecost: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?q=80&w=2070&auto=format&fit=crop",
-	                quiet: "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?q=80&w=2069&auto=format&fit=crop"
-	            };
-
-            const gregMonthFormatter = new Intl.DateTimeFormat('en-US', {
-                month: 'long',
-                year: 'numeric',
-                timeZone: 'UTC'
-            });
-
-            const gregDateFormatter = new Intl.DateTimeFormat('en-US', {
-                month: 'long',
-                day: 'numeric',
-                year: 'numeric',
-                timeZone: 'UTC'
-            });
-
-            let ethiopicNumericFormatter = null;
-            let ethiopicAmharicFormatter = null;
-            try {
-                ethiopicNumericFormatter = new Intl.DateTimeFormat('en-u-ca-ethiopic', {
-                    day: 'numeric',
-                    month: 'numeric',
-                    year: 'numeric',
-                    timeZone: 'Africa/Addis_Ababa'
-                });
-                ethiopicAmharicFormatter = new Intl.DateTimeFormat('am-ET-u-ca-ethiopic', {
-                    month: 'long',
-                    day: 'numeric',
-                    year: 'numeric',
-                    timeZone: 'Africa/Addis_Ababa'
-                });
-            } catch (error) {
-                ethiopicNumericFormatter = null;
-                ethiopicAmharicFormatter = null;
-            }
-
-            const toUtcDate = (year, month, day) => new Date(Date.UTC(year, month, day, 12, 0, 0));
-
-            function toEthiopicNumeral(value) {
-                const ones = ['', '፩', '፪', '፫', '፬', '፭', '፮', '፯', '፰', '፱'];
-                const tens = ['', '፲', '፳', '፴', '፵', '፶', '፷', '፸', '፹', '፺'];
-
-                function twoDigit(num) {
-                    if (num <= 0) return '';
-                    if (num < 10) return ones[num];
-                    return `${tens[Math.floor(num / 10)]}${ones[num % 10]}`;
-                }
-
-                function convert(num) {
-                    if (!Number.isFinite(num) || num <= 0) return '';
-
-                    const tenThousands = Math.floor(num / 10000);
-                    const remainderAfterTenThousands = num % 10000;
-                    const hundreds = Math.floor(remainderAfterTenThousands / 100);
-                    const remainder = remainderAfterTenThousands % 100;
-
-                    let result = '';
-
-                    if (tenThousands > 0) {
-                        result += `${tenThousands === 1 ? '' : convert(tenThousands)}፼`;
-                    }
-
-                    if (hundreds > 0) {
-                        result += `${hundreds === 1 ? '' : twoDigit(hundreds)}፻`;
-                    }
-
-                    if (remainder > 0) {
-                        result += twoDigit(remainder);
-                    }
-
-                    return result;
-                }
-
-                return convert(value) || String(value);
-            }
-
-	            function getEthiopianParts(date) {
-                if (
-                    !ethiopicNumericFormatter ||
-                    typeof ethiopicNumericFormatter.formatToParts !== 'function' ||
-                    !ethiopicAmharicFormatter ||
-                    typeof ethiopicAmharicFormatter.formatToParts !== 'function'
-                ) {
-                    return null;
-                }
-
-                const numericParts = ethiopicNumericFormatter.formatToParts(date);
-                const amharicParts = ethiopicAmharicFormatter.formatToParts(date);
-                const dayPart = numericParts.find((part) => part.type === 'day');
-                const monthPart = amharicParts.find((part) => part.type === 'month');
-                const yearPart = numericParts.find((part) => part.type === 'year');
-
-                if (!dayPart || !monthPart || !yearPart) {
-                    return null;
-                }
-
-	                return {
-	                    day: Number(dayPart.value),
-	                    month: monthPart.value,
-	                    year: Number(yearPart.value),
-	                    dayAmharic: toEthiopicNumeral(Number(dayPart.value)),
-	                    yearAmharic: toEthiopicNumeral(Number(yearPart.value))
-	                };
-	            }
-
-	            function addDaysUTC(date, deltaDays) {
-	                const d = new Date(date.getTime());
-	                d.setUTCDate(d.getUTCDate() + deltaDays);
-	                return toUtcDate(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
-	            }
-
-	            function isSameDayUTC(a, b) {
-	                return (
-	                    a.getUTCFullYear() === b.getUTCFullYear() &&
-	                    a.getUTCMonth() === b.getUTCMonth() &&
-	                    a.getUTCDate() === b.getUTCDate()
-	                );
-	            }
-
-	            // Gregorian/Julian calendar day difference for the given year.
-	            // 1900-2099: 13 days.
-	            function julianToGregorianDeltaDays(year) {
-	                return Math.floor(year / 100) - Math.floor(year / 400) - 2;
-	            }
-
-	            // Orthodox Easter: compute Julian Easter, then convert to Gregorian.
-	            function orthodoxEasterUTC(year) {
-	                const a = year % 4;
-	                const b = year % 7;
-	                const c = year % 19;
-	                const d = (19 * c + 15) % 30;
-	                const e = (2 * a + 4 * b - d + 34) % 7;
-	                const month = Math.floor((d + e + 114) / 31); // 3=March, 4=April (Julian)
-	                const day = ((d + e + 114) % 31) + 1;
-	                const julianDate = toUtcDate(year, month - 1, day);
-	                return addDaysUTC(julianDate, julianToGregorianDeltaDays(year));
-	            }
-
-	            function inRangeUTC(date, start, end) {
-	                return date.getTime() >= start.getTime() && date.getTime() <= end.getTime();
-	            }
-
-	            function normalizeEthiopianMonthKey(monthName) {
-	                const m = (monthName || "").toString();
-	                if (m.includes("መስከረም")) return "meskerem";
-	                if (m.includes("ጥቅምት")) return "tikimt";
-	                if (m.includes("ህዳር") || m.includes("ኅዳር")) return "hidar";
-	                if (m.includes("ታህሣሥ") || m.includes("ታህሳስ")) return "tahsas";
-	                if (m.includes("ጥር")) return "tir";
-	                if (m.includes("የካቲት")) return "yekatit";
-	                if (m.includes("መጋቢት")) return "megabit";
-	                if (m.includes("ሚያዝያ")) return "miyazya";
-	                if (m.includes("ግንቦት")) return "ginbot";
-	                if (m.includes("ሰኔ")) return "sene";
-	                if (m.includes("ሐምሌ") || m.includes("ሃምሌ")) return "hamle";
-	                if (m.includes("ነሐሴ") || m.includes("ነሃሴ")) return "nehase";
-	                if (m.includes("ጳጉሜ")) return "pagumen";
-	                return "";
-	            }
-
-	            const LENT_SUNDAY_NAMES_2026 = new Map([
-	                ["2026-02-15", "ዘወረደ (Zewerede)"],
-	                ["2026-02-22", "ቅድስት (Qiddist)"],
-	                ["2026-03-01", "ምኩራብ (Mukrab)"],
-	                ["2026-03-08", "መጥስጋዕ (Metsage)"],
-	                ["2026-03-15", "ደብረ ዘይት (Debre Zeit)"],
-	                ["2026-03-22", "ገብርሄር (Gebre Hear)"],
-	                ["2026-03-29", "ኒቆዲሞስ (Nicodemus)"],
-	                ["2026-04-05", "ሆሣዕና (Hosanna)"]
-	            ]);
-
-	            function ymdUTC(date) {
-	                const y = date.getUTCFullYear();
-	                const m = String(date.getUTCMonth() + 1).padStart(2, "0");
-	                const d = String(date.getUTCDate()).padStart(2, "0");
-	                return `${y}-${m}-${d}`;
-	            }
-
-	            function getEventsForDate(date) {
-	                const events = [];
-	                const weekday = date.getUTCDay();
-	                const ethiopian = getEthiopianParts(date);
-	                const year = date.getUTCFullYear();
-
-	                const easter = orthodoxEasterUTC(year);
-	                const palmSunday = addDaysUTC(easter, -7);
-	                const holyThursday = addDaysUTC(easter, -3);
-	                const goodFriday = addDaysUTC(easter, -2);
-	                const holySaturday = addDaysUTC(easter, -1);
-	                const ascension = addDaysUTC(easter, 39);
-	                const pentecost = addDaysUTC(easter, 49);
-
-	                // Great Lent in 2026 context (computed from Easter): starts 55 days before Easter.
-	                const greatLentStart = addDaysUTC(easter, -55);
-	                const lentWeekdayEnd = addDaysUTC(palmSunday, -2); // Friday before Palm Sunday
-	                const afterFirstWeekStart = addDaysUTC(greatLentStart, 7); // Monday after first Lent week
-
-	                const isGreatLent = inRangeUTC(date, greatLentStart, addDaysUTC(easter, -1));
-	                const isHolyWeekWindow = inRangeUTC(date, addDaysUTC(palmSunday, 1), addDaysUTC(easter, -1));
-
-	                // Movable feasts (images and titles take priority over regular services).
-	                if (isSameDayUTC(date, palmSunday)) {
-	                    events.push({
-	                        kind: 'palm',
-	                        priority: 110,
-	                        category: 'feast',
-	                        title: 'ሆሣዕና (Palm Sunday)',
-	                        time: 'Mahlet 1:00AM • Divine Liturgy 5:00AM - 11:00AM',
-	                        desc: 'Palm Sunday (Hosanna) in the Orthodox calendar.'
-	                    });
-	                }
-
-	                if (isSameDayUTC(date, holyThursday)) {
-	                    events.push({
-	                        kind: 'holyweek',
-	                        priority: 105,
-	                        category: 'feast',
-	                        title: 'ጸሎተ ሐሙስ (Holy Thursday)',
-	                        time: 'Foot Washing 9:00AM - 10:00AM • Divine Liturgy 11:45AM - 2:30PM',
-	                        desc: 'Holy Thursday service and Divine Liturgy.'
-	                    });
-	                }
-
-	                if (isSameDayUTC(date, goodFriday)) {
-	                    events.push({
-	                        kind: 'holyweek',
-	                        priority: 105,
-	                        category: 'feast',
-	                        title: 'ስቅለት (Good Friday)',
-	                        time: '6:00AM - 6:30PM',
-	                        desc: 'Commemoration of the Crucifixion of our Lord.'
-	                    });
-	                }
-
-	                if (isSameDayUTC(date, holySaturday)) {
-	                    events.push({
-	                        kind: 'holyweek',
-	                        priority: 102,
-	                        category: 'feast',
-	                        title: 'ቅዳሜ ማኅሌት (Holy Saturday)',
-	                        time: 'Open for Prayer',
-	                        desc: 'Holy Saturday vigil and preparation for Pascha.'
-	                    });
-	                }
-
-	                if (isSameDayUTC(date, easter)) {
-	                    events.push({
-	                        kind: 'easter',
-	                        priority: 120,
-	                        category: 'feast',
-	                        title: 'ትንሣኤ (Easter / Pascha)',
-	                        time: 'Mahlet & Divine Liturgy 7:00PM - 2:30AM',
-	                        desc: 'The Feast of the Resurrection (Tinsae).'
-	                    });
-	                }
-
-	                if (isSameDayUTC(date, ascension)) {
-	                    events.push({
-	                        kind: 'ascension',
-	                        priority: 100,
-	                        category: 'feast',
-	                        title: 'ዕርገት (Ascension)',
-	                        time: 'Mahlet & Divine Liturgy',
-	                        desc: 'The Feast of the Ascension of our Lord.'
-	                    });
-	                }
-
-	                if (isSameDayUTC(date, pentecost)) {
-	                    events.push({
-	                        kind: 'pentecost',
-	                        priority: 100,
-	                        category: 'feast',
-	                        title: 'ጵራቅሊጦስ (Pentecost)',
-	                        time: 'Mahlet 2:00AM • Divine Liturgy 5:00AM - 11:00AM',
-	                        desc: 'The Feast of Pentecost (Paraklitos).'
-	                    });
-	                }
-
-	                if (weekday === 0) {
-	                    events.push({
-	                        kind: 'weekly',
-	                        priority: 10,
-	                        category: 'weekly',
-	                        title: 'Sunday Service',
-	                        time: '5:00AM - 11:00AM',
-	                        desc: 'Litany, Liturgy, Sermon and Other Services.'
-	                    });
-	                }
-
-	                if (weekday === 5) {
-	                    events.push({
-	                        kind: 'friday',
-	                        priority: 10,
-	                        category: 'weekly',
-	                        title: 'Friday Service',
-	                        time: '6:00PM - 7:30PM',
-	                        desc: 'Evening prayer and Sermon.'
-	                    });
-	                }
-
-	                if (weekday === 6) {
-	                    events.push({
-	                        kind: 'saturday',
-	                        priority: 10,
-	                        category: 'weekly',
-	                        title: 'Saturday Service',
-	                        time: '6:00AM - 7:30AM',
-	                        desc: 'Morning prayers, Litany and Other Services.'
-	                    });
-	                }
-
-	                // Great Lent weekday liturgy (Mon-Fri) until the Friday before Palm Sunday.
-	                if (inRangeUTC(date, greatLentStart, lentWeekdayEnd) && weekday >= 1 && weekday <= 5) {
-	                    events.push({
-	                        kind: 'lent',
-	                        priority: 50,
-	                        category: 'lent',
-	                        title: 'Great Lent Weekday Divine Liturgy',
-	                        time: '6:00AM - 8:30AM',
-	                        desc: 'Weekday Divine Liturgy during Great Lent.'
-	                    });
-
-	                    if (date.getTime() >= afterFirstWeekStart.getTime()) {
-	                        events.push({
-	                            kind: 'lent',
-	                            priority: 49,
-	                            category: 'lent',
-	                            title: 'ጸሎተ ምህላ (Supplication Prayer)',
-	                            time: '6:00PM - 7:30PM',
-	                            desc: 'Evening prayer service during Great Lent.'
-	                        });
-	                    }
-	                }
-
-	                // Starting from Qiddist (2nd Sunday of Great Lent) through Palm Sunday.
-	                if (weekday === 0 && isGreatLent) {
-	                    const label = LENT_SUNDAY_NAMES_2026.get(ymdUTC(date));
-	                    if (label) {
-	                        events.push({
-	                            kind: 'lent',
-	                            priority: 60,
-	                            category: 'lent',
-	                            title: `የጾም እሁድ: ${label}`,
-	                            time: 'ሰዓታት 2:00AM - 6:00AM • Divine Liturgy 5:00AM - 11:00AM',
-	                            desc: 'Great Lent Sunday service rhythm.'
-	                        });
-	                    }
-	                }
-
-	                // Ethiopian calendar feasts tied to the 5th of the month.
-	                if (ethiopian && ethiopian.day === 5) {
-	                    const monthKey = normalizeEthiopianMonthKey(ethiopian.month);
-	                    const isFastDay = weekday === 3 || weekday === 5; // Wed/Fri
-	                    const fastLiturgyTime = '11:45AM - 2:30PM';
-
-	                    if (monthKey === "tikimt" || monthKey === "megabit") {
-	                        events.push({
-	                            kind: 'feast',
-	                            priority: 95,
-	                            category: 'feast',
-	                            title: 'ዓመታዊ በዓል | አቡነ ገብረ መንፈስ ቅዱስ',
-	                            time: `Mahlet 12:00AM - 6:00AM • Divine Liturgy ${isFastDay ? fastLiturgyTime : '6:00AM - 10:00AM'}`,
-	                            desc: 'Major annual feast on Tikimt 5 and Megabit 5.'
-	                        });
-	                    } else if (monthKey === "hamle") {
-	                        events.push({
-	                            kind: 'feast',
-	                            priority: 95,
-	                            category: 'feast',
-	                            title: 'ዓመታዊ በዓል | ጴጥሮስ ወጳውሎስ (Peter & Paul)',
-	                            time: `Mahlet 12:00AM - 6:00AM • Divine Liturgy ${isFastDay ? fastLiturgyTime : '6:00AM - 10:00AM'}`,
-	                            desc: 'Annual feast on Hamle 5.'
-	                        });
-	                    } else {
-	                        events.push({
-	                            kind: 'monthly',
-	                            priority: 80,
-	                            category: 'feast',
-	                            title: 'ወርሃዊ መታሰቢያ | አቡነ ገብረ መንፈስ ቅዱስ',
-	                            time: isFastDay ? fastLiturgyTime : '6:00AM - 9:30AM',
-	                            desc: 'Commemoration on the 5th of every Ethiopian month.'
-	                        });
-	                    }
-	                } else if (ethiopian && monthlyEthiopianDays.has(ethiopian.day)) {
-	                    const isFastDay = weekday === 3 || weekday === 5; // Wed/Fri
-	                    events.push({
-	                        kind: 'monthly',
-	                        priority: 30,
-	                        category: 'monthly',
-	                        title: `የ${ethiopian.dayAmharic} ቀን አገልግሎት`,
-	                        time: isFastDay ? '11:45AM - 2:30PM' : '6:00AM - 9:30AM',
-	                        desc: 'Observed every Ethiopian month on ፭, ፲፪, ፳፩, and ፳፱.'
-	                    });
-	                }
-
-	                return { events, ethiopian };
-	            }
-
-            function formatEthiopianLabel(ethiopian) {
-                if (!ethiopian) {
-                    return 'አይገኝም';
-                }
-
-                return `${ethiopian.month} ${ethiopian.dayAmharic}፣ ${ethiopian.yearAmharic}`;
-            }
-
-	            function getPrimaryEvent(events) {
-	                if (!events.length) return null;
-	                // Pick the highest-priority event so feast/season images override regular services.
-	                const sorted = [...events].sort((a, b) => (b.priority || 0) - (a.priority || 0));
-	                return sorted[0] || null;
-	            }
-
-	            function updateCalendarCard(date) {
-	                const { events, ethiopian } = getEventsForDate(date);
-	                const primary = getPrimaryEvent(events);
-
-                infoDate.textContent = gregDateFormatter.format(date);
-                infoEthiopian.textContent = formatEthiopianLabel(ethiopian);
-
-	                if (primary) {
-	                    const uniqueTimes = [...new Set(events.map((event) => event.time))];
-	                    const hasLent = events.some((event) => event.category === 'lent');
-	                    const hasFeast = events.some((event) => event.category === 'feast');
-	                    infoBadge.className = 'px-4 py-1.5 bg-brand-red text-white text-xs font-bold uppercase tracking-wider rounded-full shadow-sm';
-	                    if (hasLent && hasFeast) {
-	                        infoBadge.textContent = 'Great Lent + Feast';
-	                    } else if (hasLent) {
-	                        infoBadge.textContent = 'Great Lent';
-	                    } else if (hasFeast) {
-	                        infoBadge.textContent = 'Feast Day';
-	                    } else {
-	                        infoBadge.textContent = events.length > 1 ? 'Multiple Services' : 'Service Day';
-	                    }
-	                    infoTitle.textContent = primary.title;
-	                    infoTime.textContent = uniqueTimes.join(' • ');
-	                    infoDesc.textContent = events.map((event) => event.desc).join(' ');
-	                    cardBg.src = imageMap[primary.kind] || imageMap.weekly;
-                } else {
-                    infoBadge.className = 'px-4 py-1.5 bg-white/10 text-white/70 text-xs font-bold uppercase tracking-wider rounded-full shadow-sm';
-                    infoBadge.textContent = 'Quiet Day';
-                    infoTitle.textContent = 'No Major Service';
-                    infoTime.textContent = 'Open for Personal Prayer';
-                    infoDesc.textContent = 'No listed weekly or monthly service on this date.';
-                    cardBg.src = imageMap.quiet;
-                }
-
-                if (typeof lucide !== 'undefined') {
-                    lucide.createIcons();
-                }
-            }
-
-            const now = new Date();
-            let currentYear = now.getUTCFullYear();
-            let currentMonth = now.getUTCMonth();
-            let selectedDay = now.getUTCDate();
-
-            function renderCalendar() {
-                calendarGrid.innerHTML = '';
-                calendarMonthLabel.textContent = gregMonthFormatter.format(toUtcDate(currentYear, currentMonth, 1));
-
-                const firstDay = toUtcDate(currentYear, currentMonth, 1).getUTCDay();
-                const daysInMonth = toUtcDate(currentYear, currentMonth + 1, 0).getUTCDate();
-
-                if (selectedDay > daysInMonth) {
-                    selectedDay = daysInMonth;
-                }
-
-                for (let i = 0; i < firstDay; i += 1) {
-                    const empty = document.createElement('div');
-                    calendarGrid.appendChild(empty);
-                }
-
-                for (let day = 1; day <= daysInMonth; day += 1) {
-                    const date = toUtcDate(currentYear, currentMonth, day);
-                    const { events, ethiopian } = getEventsForDate(date);
-                    const dayEl = document.createElement('button');
-                    dayEl.type = 'button';
-                    dayEl.className = 'calendar-day h-12 md:h-14 flex items-center justify-center rounded-lg cursor-pointer transition-all text-sm font-semibold relative border border-transparent';
-                    dayEl.innerHTML = `
-                        <span>${day}</span>
-                        <span class="calendar-eth-day absolute top-1 right-1">${ethiopian ? ethiopian.dayAmharic : '-'}</span>
-                    `;
-
-                    if (events.length) {
-                        dayEl.classList.add('has-event');
-                    }
-
-                    if (day === selectedDay) {
-                        dayEl.classList.add('active');
-                    }
-
-                    dayEl.addEventListener('click', () => {
-                        selectedDay = day;
-                        renderCalendar();
-                    });
-
-                    calendarGrid.appendChild(dayEl);
-                }
-
-                updateCalendarCard(toUtcDate(currentYear, currentMonth, selectedDay));
-            }
-
-            calendarPrev.addEventListener('click', () => {
-                currentMonth -= 1;
-                if (currentMonth < 0) {
-                    currentMonth = 11;
-                    currentYear -= 1;
-                }
-                selectedDay = 1;
-                renderCalendar();
-            });
-
-            calendarNext.addEventListener('click', () => {
-                currentMonth += 1;
-                if (currentMonth > 11) {
-                    currentMonth = 0;
-                    currentYear += 1;
-                }
-                selectedDay = 1;
-                renderCalendar();
-            });
-
-            renderCalendar();
-        }
-
-    </script>
+        <div class="cal__feature" data-cal-detail aria-live="polite" aria-label="Selected day"></div>
+        <div class="cal__upcoming" data-cal-upcoming></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sacraments -->
+  <section class="section" id="sacraments" aria-labelledby="sac-title">
+    <div class="container sac">
+      <div class="sac__media" data-acc-media aria-hidden="true">
+        <img class="is-on" data-key="christening" src="assets/img/mothers-baby-1200.webp" srcset="assets/img/mothers-baby-800.webp 800w, assets/img/mothers-baby-1200.webp 1200w, assets/img/mothers-baby-1600.webp 1600w, assets/img/mothers-baby-2000.webp 1920w" sizes="(min-width: 1000px) 40vw, 100vw" alt="" loading="lazy" decoding="async">
+        <img data-key="matrimony" src="assets/img/family-baby-1200.webp" srcset="assets/img/family-baby-800.webp 450w, assets/img/family-baby-1200.webp 675w, assets/img/family-baby-1600.webp 900w, assets/img/family-baby-2000.webp 1080w" sizes="(min-width: 1000px) 40vw, 100vw" alt="" loading="lazy" decoding="async">
+        <img data-key="fithat" src="assets/img/candle-1200.webp" srcset="assets/img/candle-800.webp 800w, assets/img/candle-1200.webp 1200w, assets/img/candle-1600.webp 1616w" sizes="(min-width: 1000px) 40vw, 100vw" alt="" loading="lazy" decoding="async">
+        <img data-key="counsel" src="assets/img/priest-blessing-1200.webp" srcset="assets/img/priest-blessing-800.webp 800w, assets/img/priest-blessing-1200.webp 1200w, assets/img/priest-blessing-1600.webp 1600w, assets/img/priest-blessing-2000.webp 1920w" sizes="(min-width: 1000px) 40vw, 100vw" alt="" loading="lazy" decoding="async">
+      </div>
+      <div>
+        <h2 class="h2" id="sac-title" data-split>For every milestone of life.</h2>
+        <p class="lede" data-reveal>We are honored to walk with you through the sacred moments of life. Contact the church office to arrange any of these services.</p>
+        <div class="acc" data-acc data-reveal>
+          <details data-key="christening" name="sacraments" open>
+            <summary><span class="acc__num">01</span><span class="acc__title">Christening <span class="geez" lang="am">ክርስትና</span></span><span class="acc__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="acc__body">
+              <p>One of the seven sacraments of the Church, in which children are baptized and become children of God. Following the canons of the Ethiopian Orthodox Tewahedo Church, boys are baptized on their 40th day and girls on their 80th.</p>
+              <blockquote>“Go ye therefore, and teach all nations, baptizing them in the name of the Father, and of the Son, and of the Holy Ghost.”<cite>Matthew 28:19</cite></blockquote>
+              <a class="link-arrow" href="contactus.html?topic=christening#message">Request a christening <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </details>
+          <details data-key="matrimony" name="sacraments">
+            <summary><span class="acc__num">02</span><span class="acc__title">Holy Matrimony <span class="geez" lang="am">ቅዱስ ጋብቻ</span></span><span class="acc__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="acc__body">
+              <p>One of the seven sacraments of the Church, uniting a man and a woman in holy marriage before God and His Church.</p>
+              <blockquote>“A man will leave his father and mother and be united to his wife… So they are no longer two, but one flesh.”<cite>Matthew 19:5–6</cite></blockquote>
+              <a class="link-arrow" href="contactus.html?topic=matrimony#message">Plan a wedding <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </details>
+          <details data-key="fithat" name="sacraments">
+            <summary><span class="acc__num">03</span><span class="acc__title">Fithat <span class="geez" lang="am">ፍትሐት</span></span><span class="acc__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="acc__body">
+              <p>Prayers for the departed. For the faithful, death is not the end but the beginning of eternal life, and the Church prays for those who have fallen asleep.</p>
+              <blockquote>“For those who have fallen asleep in this holy church, we implore that God may give them a place of rest.”<cite>The Divine Liturgy</cite></blockquote>
+              <a class="link-arrow" href="contactus.html?topic=fithat#message">Arrange fithat prayers <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </details>
+          <details data-key="counsel" name="sacraments">
+            <summary><span class="acc__num">04</span><span class="acc__title">Counsel &amp; confession <span class="geez" lang="am">ምክርና ንስሐ</span></span><span class="acc__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="acc__body">
+              <p>Church fathers are available to offer counsel and to hear confession for anyone who asks, and to help you find a spiritual father. You can book a time with your father of confession, or ask to become one of a priest’s confession children.</p>
+              <blockquote>“For whatever things were written before were written for our learning, that we through the patience and comfort of the Scriptures might have hope.”<cite>Romans 15:4</cite></blockquote>
+              <a class="link-arrow" href="confession.html">Fathers of confession <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </details>
+        </div>
+        <div class="row" style="margin-top:36px" data-reveal>
+          <a class="btn" href="contactus.html?topic=sacrament#message"><span class="btn__roll"><span>Make a request</span></span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Genna & Fasika -->
+  <section class="band" id="vigils" aria-labelledby="vigils-title">
+    <div class="band__media" aria-hidden="true">
+      <img src="assets/img/hero-candles-1200.webp" srcset="assets/img/hero-candles-800.webp 800w, assets/img/hero-candles-1200.webp 1200w, assets/img/hero-candles-1600.webp 1616w" sizes="100vw" alt="" loading="lazy" decoding="async" data-parallax=".1">
+    </div>
+    <div class="container band__inner">
+      <h2 id="vigils-title" data-split>Two nights a year, we keep vigil.</h2>
+      <p class="lede" data-reveal>For Genna and Fasika the Church prays through the night: an all-night vigil, litany and the Divine Liturgy, from 8:30 PM to 2:30 AM.</p>
+      <div class="band__facts" data-stagger=".08">
+        <div><span>Eve of Genna</span><b data-vigil="genna">January 6</b></div>
+        <div><span>Eve of Fasika</span><b data-vigil="fasika">The night before Fasika</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Verse -->
+  <section class="section bg-red" aria-label="Scripture">
+    <div class="container">
+      <blockquote class="quote quote--xl" data-split>“I was glad when they said unto me, Let us go into the house of the Lord.”</blockquote>
+      <p class="quote-cite" data-reveal>Psalm 122:1</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- chrome:footer -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-cta">
+      <h2 data-split>Worship with us this Sunday.</h2>
+      <div class="row">
+        <a class="btn btn--light" href="contactus.html"><span class="btn__roll"><span>Visit us</span></span></a>
+        <a class="btn btn--outline" href="https://youtube.com/@atlabo" target="_blank" rel="noopener"><span class="btn__roll"><span>Watch live</span></span></a>
+      </div>
+    </div>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="ATLABO home"><span class="brand__cross" aria-hidden="true"></span><span>ATLABO</span></a>
+        <span class="geez" lang="am">መካነ ሕይወት አቡነ ገብረ መንፈስ ቅዱስ ካቴድራል</span>
+        <p>Mekane Hiwot Abune Gebre Menfes Kidus Cathedral, a parish of the Ethiopian Orthodox Tewahedo Church serving Atlanta since 2010.</p>
+      </div>
+      <div>
+        <h3>Visit</h3>
+        <p>4575 Stonegate Industrial Blvd<br>Stone Mountain, GA 30083</p>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=4575+Stonegate+Industrial+Blvd+Stone+Mountain+GA+30083" target="_blank" rel="noopener">Get directions</a>
+        <a href="services.html#times">Service times</a>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <a href="aboutus.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="sermons/sermons.html">Sermons</a>
+        <a href="gallery/gallery.html">Gallery</a>
+        <a href="blog/blog.html">Blog</a>
+        <a href="donate.html">Give</a>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <a href="tel:+16786093682">(678) 609-3682</a>
+        <a href="mailto:pr@atlantaabo.org">pr@atlantaabo.org</a>
+        <a href="contactus.html#message">Send a message</a>
+        <div style="margin-top:14px"><div class="socials">
+        <a href="https://youtube.com/@atlabo" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15.1V8.9L15.5 12l-5.8 3.1Z"/></svg></a>
+        <a href="https://www.facebook.com/share/1Gqcz2eiwk/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3a21 21 0 0 0-2.3-.1c-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1Z"/></svg></a>
+        <a href="https://www.instagram.com/aboeotc" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a>
+      </div></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Mekane Hiwot Abune Gebre Menfes Kidus Cathedral EOTC</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </div>
+  <div class="wordmark" aria-hidden="true"><div class="wordmark__inner">ATL<span class="wordmark__cross"></span>ABO</div></div>
+</footer>
+<!-- /chrome:footer -->
+<!-- chrome:scripts -->
+<script src="assets/js/liturgical.js" defer></script>
+<script src="assets/js/atlabo.js" defer></script>
+<!-- /chrome:scripts -->
+<script src="assets/js/calendar.js" defer></script>
 </body>
 </html>

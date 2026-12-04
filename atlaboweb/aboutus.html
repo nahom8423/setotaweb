@@ -1,558 +1,335 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#F4F2EE">
-    <link rel="icon" type="image/png" href="atlabologo.png">
-    <link rel="apple-touch-icon" href="atlabologo.png">
-    <style>
-        /* Prevent first-paint menu flash before Tailwind loads */
-        #mobile-menu[data-preload="1"] {
-            visibility: hidden;
-            transform: translateX(100%);
-            transition: none !important;
-            pointer-events: none;
-        }
-    </style>
-    <title>ATLABO | Mekane Hiwot Abune Gebre Menfes Kidus Cathedral EOTC</title>
-    
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- GSAP for Animations -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-
-    <!-- Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            dark: '#1a1a1a',
-                            charcoal: '#2D2D2D',
-                            cream: '#F4F2EE',
-                            red: '#85151C',
-                            accent: '#A69B8F'
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['DM Sans', 'sans-serif'],
-                        serif: ['Playfair Display', 'serif'],
-                    },
-                    backgroundImage: {
-                        'grain': "url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22 opacity=%220.05%22/%3E%3C/svg%3E')",
-                    }
-                }
-            }
-        }
-    </script>
-
-    <style>
-        /* Smooth Custom Scrollbar */
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #F4F2EE; }
-        ::-webkit-scrollbar-thumb { background: #85151C; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #600f14; }
-
-
-        @media (pointer: coarse) {
-            ::-webkit-scrollbar { width: 12px; height: 12px; }
-            ::-webkit-scrollbar-thumb { border: 3px solid transparent; background-clip: padding-box; }
-        }
-        body { background-color: #F4F2EE; color: #1a1a1a; overflow-x: hidden; }
-
-        /* Custom Cursor */
-        .cursor-dot, .cursor-outline {
-            position: fixed; top: 0; left: 0;
-            transform: translate(-50%, -50%); border-radius: 50%;
-            z-index: 9999; pointer-events: none;
-        }
-        .cursor-dot { width: 8px; height: 8px; background-color: white; /* White on Red bg */ mix-blend-mode: difference; }
-        .cursor-outline { width: 40px; height: 40px; border: 1px solid white; transition: width 0.2s, height 0.2s; mix-blend-mode: difference; }
-        
-        .nav-link { position: relative; }
-        .nav-link::after {
-            content: ''; position: absolute; width: 0; height: 1px;
-            bottom: -4px; left: 0; background-color: currentColor;
-            transition: width 0.3s ease;
-        }
-        .nav-link:hover::after { width: 100%; }
-        
-        .active-link::after { width: 100%; }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About · ATLABO Cathedral</title>
+<meta name="description" content="The story, faith and leadership of Mekane Hiwot Abune Gebre Menfes Kidus Cathedral (Atlanta Abo), a parish of the Ethiopian Orthodox Tewahedo Church serving Atlanta since 2010.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="About · ATLABO Cathedral">
+<meta property="og:description" content="An Ethiopian Orthodox Tewahedo parish in Atlanta since 2010: our story, faith, mission and leadership.">
+<meta property="og:image" content="assets/img/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<!-- chrome:head -->
+<link rel="icon" type="image/png" href="atlabologo.png">
+<link rel="apple-touch-icon" href="atlabologo.png">
+<meta name="theme-color" content="#870016">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..900&amp;family=Noto+Sans+Ethiopic:wght@400..700&amp;family=Noto+Serif+Ethiopic:wght@500..700&amp;display=swap">
+<link rel="stylesheet" href="assets/css/atlabo.css">
+<script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__atlabo)document.documentElement.classList.add("reveal-all")},3000);</script>
+<!-- /chrome:head -->
 </head>
-<body class="antialiased selection:bg-brand-cream selection:text-brand-red relative">
-
-    <!-- Grain Overlay -->
-    <div class="fixed inset-0 pointer-events-none z-50 opacity-40 bg-grain mix-blend-multiply"></div>
-
-    <!-- Custom Cursor -->
-    <div class="cursor-dot hidden md:block"></div>
-    <div class="cursor-outline hidden md:block"></div>
-
-    <!-- Navigation (White Text initially for Red Hero) -->
-    <nav class="fixed w-full z-40 transition-all duration-300 py-6 px-6 md:px-12 flex justify-between items-center text-white bg-brand-red text-white" id="navbar">
-        <a href="index.html" class="text-2xl font-serif font-bold tracking-tighter relative z-50">
-            ATLABO.
-        </a>
-
-        <!-- Desktop Links -->
-        <div class="hidden md:flex gap-8 lg:gap-12 font-sans text-sm tracking-wide font-medium" id="nav-links">
-            <a href="aboutus.html" class="nav-link active-link border-b border-white">ABOUT</a>
-            <a href="index.html#gatherings" class="nav-link">LIVE</a>
-            <a href="sermons/sermons.html" class="nav-link">SERMONS</a>
-            <a href="blog/blog.html" class="nav-link">BLOG</a>
-            <a href="services.html" class="nav-link">SERVICES</a>
-            <a href="donate.html" class="nav-link hidden lg:block">DONATE</a>
-            <a href="contactus.html" class="nav-link">VISIT</a>
-        </div>
-
-        <!-- Menu Button -->
-        <button id="menu-btn" class="z-50 relative group w-8 h-6 flex flex-col justify-between cursor-pointer text-white">
-            <span class="w-full h-[2px] bg-current transition-all duration-300 origin-right group-hover:-translate-x-1"></span>
-            <span class="w-full h-[2px] bg-current transition-all duration-300 group-hover:w-3/4 ml-auto"></span>
-            <span class="w-full h-[2px] bg-current transition-all duration-300 origin-right group-hover:-translate-x-1"></span>
-        </button>
+<body data-page="about">
+<!-- chrome:header -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" id="top">
+  <div class="container site-header__inner">
+    <a class="brand" href="index.html" aria-label="ATLABO home">
+      <span class="brand__cross" aria-hidden="true"></span>
+      <span>ATLABO</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="contactus.html" data-nav="visit">Visit us</a>
+      <a href="aboutus.html" data-nav="about" aria-current="page">About</a>
+      <a href="services.html" data-nav="services">Services</a>
+      <a href="sermons/sermons.html" data-nav="sermons">Sermons</a>
+      <a href="gallery/gallery.html" data-nav="gallery">Gallery</a>
+      <a href="blog/blog.html" data-nav="blog">Blog</a>
     </nav>
-
-    <!-- Full Menu Overlay -->
-        <div id="mobile-menu" data-preload="1" class="fixed inset-0 bg-brand-cream z-[60] transform translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] overflow-y-auto lg:overflow-y-hidden flex flex-col invisible">
-        <div class="flex justify-between items-center p-6 md:p-12 sticky top-0 bg-brand-cream/95 backdrop-blur-sm z-10">
-            <a href="index.html" class="text-2xl font-serif font-bold tracking-tighter text-brand-dark">ATLABO.</a>
-            <button id="close-menu-btn" class="p-2 group cursor-pointer">
-                <i data-lucide="x" class="w-10 h-10 text-brand-dark group-hover:text-brand-red rotate-0 group-hover:rotate-90 transition-all duration-300"></i>
-            </button>
-        </div>
-
-        <div class="flex-1 px-6 md:px-12 pb-10 md:pb-12 lg:pb-0 max-w-[1600px] w-full mx-auto flex flex-col justify-center lg:justify-start lg:pt-6">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24">
-                <div class="lg:col-span-5 flex flex-col gap-4 md:gap-6">
-                    <a href="aboutus.html" class="menu-item-lg mobile-link font-serif text-5xl md:text-6xl xl:text-7xl text-brand-dark hover:text-brand-red transition-colors">About Us</a>
-                    <a href="services.html" class="menu-item-lg mobile-link font-serif text-5xl md:text-6xl xl:text-7xl text-brand-dark hover:text-brand-red transition-colors">Services</a>
-                    <a href="sermons/sermons.html" class="menu-item-lg mobile-link font-serif text-5xl md:text-6xl xl:text-7xl text-brand-dark hover:text-brand-red transition-colors">Sermons</a>
-                    <a href="blog/blog.html" class="menu-item-lg mobile-link font-serif text-5xl md:text-6xl xl:text-7xl text-brand-dark hover:text-brand-red transition-colors">Blog</a>
-                    <a href="gallery/gallery.html" class="menu-item-lg mobile-link font-serif text-5xl md:text-6xl xl:text-7xl text-brand-dark hover:text-brand-red transition-colors">Gallery</a>
-                </div>
-
-                <div class="lg:col-span-7 pt-4 border-t border-brand-dark/10 lg:border-t-0 lg:pl-12">
-                    <div class="grid grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-12">
-                        <div class="space-y-4 menu-col">
-                            <h4 class="font-bold uppercase tracking-widest text-xs text-brand-red mb-2">About</h4>
-                            <a href="aboutus.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">Our Story</a>
-                            <a href="aboutus.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">Leadership</a>
-                            <a href="aboutus.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">Beliefs</a>
-                        </div>
-
-                        <div class="space-y-4 menu-col">
-                            <h4 class="font-bold uppercase tracking-widest text-xs text-brand-red mb-2">Connect</h4>
-                            <a href="contactus.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">Contact Us</a>
-                            <a href="services.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">Ministries</a>
-                            <a href="services.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">Calendar</a>
-                        </div>
-
-                        <div class="space-y-4 menu-col">
-                            <h4 class="font-bold uppercase tracking-widest text-xs text-brand-red mb-2">Resources</h4>
-                            <a href="sermons/sermons.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">Sermon Archive</a>
-                            <a href="blog/blog.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">The Blog</a>
-                            <a href="gallery/gallery.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">Gallery</a>
-                        </div>
-
-                        <div class="col-span-2 md:col-span-3 mt-4 border-t border-brand-dark/10 pt-8 menu-col">
-                             <div class="flex flex-col md:flex-row justify-between gap-8">
-                                 <div>
-                                     <p class="font-bold text-brand-dark mb-1 font-serif text-lg">4575 Stonegate Industrial Blvd</p>
-                                     <p class="text-brand-dark/60 text-sm">Stone Mountain, GA 30083</p>
-                                 </div>
-                                 <div>
-                                     <p class="font-bold text-brand-dark mb-1 font-serif text-lg">Contact</p>
-                                     <p class="text-brand-dark/60 text-sm">hello@atlabo.church</p>
-                                     <p class="text-brand-dark/60 text-sm">(555) 123-4567</p>
-                                 </div>
-                                 <div class="flex gap-4">
-                                     <a target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/aboeotc" class="w-12 h-12 rounded-full border border-brand-dark/20 flex items-center justify-center text-brand-dark hover:bg-brand-red hover:border-brand-red hover:text-white transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i>
-                                     </a>
-                                     <a target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/share/1Gqcz2eiwk/?mibextid=wwXIfr" class="w-12 h-12 rounded-full border border-brand-dark/20 flex items-center justify-center text-brand-dark hover:bg-brand-red hover:border-brand-red hover:text-white transition-colors"><i data-lucide="facebook" class="w-5 h-5"></i>
-                                     </a>
-                                     <a target="_blank" rel="noopener noreferrer" href="https://youtube.com/@atlabo" class="w-12 h-12 rounded-full border border-brand-dark/20 flex items-center justify-center text-brand-dark hover:bg-brand-red hover:border-brand-red hover:text-white transition-colors"><i data-lucide="youtube" class="w-5 h-5"></i>
-                                     </a>
-                                 </div>
-                             </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <div class="header-actions">
+      <a class="btn btn--outline btn--sm" href="donate.html" data-nav="give"><span class="btn__roll"><span>Give</span></span></a>
+      <button class="menu-btn" type="button" data-menu-open aria-controls="menu" aria-expanded="false" aria-label="Open menu">
+        <span class="menu-btn__lines" aria-hidden="true"></span>
+      </button>
     </div>
+  </div>
+</header>
+<div class="menu-scrim" data-menu-scrim aria-hidden="true"></div>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Site menu" aria-hidden="true">
+  <div class="menu__top">
+    <p class="menu__status" data-today><span class="status__dot" aria-hidden="true"></span><span data-today-next>Sunday Divine Liturgy, 5:00 – 11:00 AM</span></p>
+    <button class="menu-close" type="button" data-menu-close aria-label="Close menu"><span class="menu-btn__lines" aria-hidden="true"></span></button>
+  </div>
+  <nav class="menu__primary" aria-label="Menu">
+    <a href="contactus.html" data-nav="visit" style="--i:0">Visit us</a>
+    <a href="aboutus.html" data-nav="about" aria-current="page" style="--i:1">About</a>
+    <a href="services.html" data-nav="services" style="--i:2">Services</a>
+    <a href="sermons/sermons.html" data-nav="sermons" style="--i:3">Sermons</a>
+    <a href="gallery/gallery.html" data-nav="gallery" style="--i:4">Gallery</a>
+    <a href="blog/blog.html" data-nav="blog" style="--i:5">Blog</a>
+  </nav>
+  <div class="menu__links" style="--i:6">
+    <a href="services.html#times">Service times</a>
+    <a href="services.html#calendar">Liturgical calendar</a>
+    <a href="sundayschool/index.html">Sunday School</a>
+    <a href="services.html#sacraments">Sacraments</a>
+  </div>
+  <div class="menu__ctas" style="--i:7">
+    <a class="btn btn--light" href="donate.html"><span class="btn__roll"><span>Give</span></span></a>
+    <a class="btn btn--glass" href="https://youtube.com/@atlabo" target="_blank" rel="noopener"><span class="btn__roll"><span>Watch live</span></span></a>
+  </div>
+  <div class="menu__foot" style="--i:8">
+    <p><a href="https://www.google.com/maps/search/?api=1&amp;query=4575+Stonegate+Industrial+Blvd+Stone+Mountain+GA+30083" target="_blank" rel="noopener">4575 Stonegate Industrial Blvd<br>Stone Mountain, GA 30083</a></p>
+    <div class="socials">
+        <a href="https://youtube.com/@atlabo" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15.1V8.9L15.5 12l-5.8 3.1Z"/></svg></a>
+        <a href="https://www.facebook.com/share/1Gqcz2eiwk/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3a21 21 0 0 0-2.3-.1c-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1Z"/></svg></a>
+        <a href="https://www.instagram.com/aboeotc" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a>
+      </div>
+  </div>
+</div>
+<!-- /chrome:header -->
 
-    <!-- Hero Section (Bold Brand Red) -->
-    <header class="relative w-full h-[85vh] flex flex-col justify-center bg-brand-red text-white px-6 md:px-12 overflow-hidden">
-        
-        <!-- Subtle Pattern/Texture -->
-        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 40px 40px;"></div>
+<main id="main" class="ab">
 
-        <div class="max-w-7xl mx-auto w-full z-10 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-            <div class="gsap-fade-up">
-                <p class="uppercase tracking-[0.4em] text-xs mb-8 font-sans font-medium text-white/70">Welcome</p>
-                <h1 class="font-serif text-6xl md:text-7xl lg:text-8xl leading-[0.95] mb-8">
-                    MH AGMK<br>
-                    <span class="italic font-light opacity-80">EOTC.</span>
-                </h1>
-                <p class="text-white/80 text-lg md:text-xl max-w-lg leading-relaxed border-l border-white/30 pl-6">
-                    Whether this is your first visit to the site, and want to learn about us or you are coming back to explore further, our website has a lot of useful information to offer. We hope you find what you are looking for.
-                </p>
-            </div>
-            
-            <!-- Abstract Image Composition -->
-            <div class="relative hidden md:block h-[500px]">
-                <div class="absolute top-0 right-0 w-3/4 h-3/4 bg-brand-charcoal overflow-hidden rounded-bl-[100px]">
-                    <!-- Placeholder: Replace with Church Building Image if available -->
-                    <img src="atlabologo.jpg" class="w-full h-full object-cover opacity-100" alt="Church Atmosphere">
-                </div>
-                <div class="absolute bottom-0 left-0 w-2/3 h-2/3 border border-white/20 rounded-tr-[80px] flex items-center justify-center">
-                    <div class="w-24 h-24 rounded-full bg-white text-brand-red flex items-center justify-center animate-spin-slow">
-                        <i data-lucide="cross" class="w-10 h-10 fill-current"></i>
-                    </div>
-                </div>
-            </div>
+  <!-- Intro: the photo grows to fill the screen as you scroll -->
+  <section class="ab-hero" aria-labelledby="about-title">
+    <div class="container ab-hero__in">
+      <h1 class="ab-hero__title" id="about-title" data-split>An ancient faith, at home in Atlanta.</h1>
+      <div class="ab-hero__side">
+        <p class="ab-hero__lede" data-reveal style="--d:.35s">Mekane Hiwot Abune Gebre Menfes Kidus Cathedral, known to many as Atlanta Abo, is a parish of the Ethiopian Orthodox Tewahedo Church. Since 2010 we have gathered to pray the Divine Liturgy, keep the feasts and fasts, and raise our children in the faith.</p>
+        <div class="row" data-reveal style="--d:.5s">
+          <a class="btn" href="contactus.html"><span class="btn__roll"><span>Visit us</span></span></a>
+          <a class="btn btn--outline-dark" href="services.html#times"><span class="btn__roll"><span>Service times</span></span></a>
         </div>
-    </header>
-
-    <!-- Narrative Section (Sticky Sidebar Layout) -->
-    <section class="py-32 px-6 md:px-12 max-w-7xl mx-auto">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
-            
-            <!-- Sticky Title -->
-            <div class="lg:col-span-4">
-                <div class="sticky top-32">
-                    <h2 class="font-serif text-5xl text-brand-dark mb-4">History</h2>
-                    <div class="h-[2px] w-12 bg-brand-red mb-6"></div>
-                    <p class="text-brand-dark/50 text-sm font-bold uppercase tracking-widest">Est. 2010 &bull; Atlanta</p>
-                </div>
-            </div>
-
-            <!-- Scrolling Content -->
-            <div class="lg:col-span-8 space-y-12">
-                <p class="text-2xl md:text-3xl font-serif leading-relaxed text-brand-dark">
-                    The initial idea to establish Mekane Hiwot Abune Gebre Menfes Kidus EOTC (MH AGMK Cathedral EOTC) started in early 2009.
-                </p>
-                
-                <div class="grid grid-cols-1 md:grid-cols-1 gap-8 text-brand-dark/70 text-lg leading-relaxed">
-                    <p>
-                        With the Grace of God, the church was consecrated by Abune Abraham and Abune Markos, and started giving service on January 23, 2010.
-                    </p>
-                    <p>
-                        Our first location was at 4540 Memorial Drive in a small rented suite of about 1200 square feet. We acquired our own building and moved to the current location in July 2014.
-                    </p>
-                </div>
-
-                <div class="aspect-video w-full rounded-2xl overflow-hidden mt-8 grayscale hover:grayscale-0 transition-all duration-700">
-                    <img src="images/abodomepic.png" class="w-full h-full object-cover" alt="Church Service">
-                </div>
-            </div>
+      </div>
+    </div>
+    <div class="ab-grow" data-grow>
+      <div class="ab-grow__sticky">
+        <figure class="ab-grow__frame">
+          <img src="assets/img/dome-1200.webp" srcset="assets/img/dome-800.webp 800w, assets/img/dome-1200.webp 1200w, assets/img/dome-1600.webp 1600w" sizes="100vw" alt="The golden dome and cross of the cathedral in Stone Mountain" decoding="async" style="object-position:50% 38%">
+        </figure>
+        <div class="ab-grow__words" aria-hidden="true">
+          <p class="geez" lang="am">መካነ ሕይወት</p>
+          <p>Mekane Hiwot, “the place of life.”</p>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <!-- DNA / Values (Interactive Accordion Style) -->
-    <section class="bg-brand-dark text-brand-cream border-t border-white/10">
-        <div class="max-w-7xl mx-auto px-6 md:px-12">
-            <div class="py-20">
-                <span class="text-brand-red text-xs font-bold uppercase tracking-widest">Our Foundation</span>
-                <h2 class="font-serif text-5xl mt-4">Faith & Mission</h2>
-            </div>
+  <!-- Story: a sideways walk through the years -->
+  <section class="ab-story" id="history" aria-labelledby="history-title" data-hscroll>
+    <div class="ab-story__pin">
+      <div class="container ab-story__head">
+        <h2 class="ab-h2" id="history-title" data-split>From a rented suite to a cathedral.</h2>
+        <div class="ab-story__meter" aria-hidden="true"><span data-hs-bar></span></div>
+      </div>
+      <div class="ab-story__view">
+        <ol class="ab-story__track" data-hs-track>
+          <li class="ab-yr">
+            <p class="ab-yr__num">2009<span class="geez" lang="am">፳፻፩ ዓ.ም.</span></p>
+            <div class="ab-yr__media"><img src="assets/img/kebero-icons-1200.webp" srcset="assets/img/kebero-icons-800.webp 800w, assets/img/kebero-icons-1200.webp 1200w, assets/img/kebero-icons-1600.webp 1600w" sizes="(min-width: 900px) 30vw, 80vw" alt="" loading="lazy" decoding="async"></div>
+            <h3>A parish is planned</h3>
+            <p>In early 2009 the faithful began the work of establishing an Ethiopian Orthodox Tewahedo parish in Atlanta under the name of Abune Gebre Menfes Kidus.</p>
+          </li>
+          <li class="ab-yr">
+            <p class="ab-yr__num">2010<span class="geez" lang="am">፳፻፪ ዓ.ም.</span></p>
+            <div class="ab-yr__media"><img src="assets/img/procession-1200.webp" srcset="assets/img/procession-800.webp 800w, assets/img/procession-1200.webp 1200w, assets/img/procession-1600.webp 1600w, assets/img/procession-2000.webp 2000w" sizes="(min-width: 900px) 30vw, 80vw" alt="" loading="lazy" decoding="async"></div>
+            <h3>Consecrated and serving</h3>
+            <p>By the grace of God the church was consecrated by Abune Abraham and Abune Markos, and the first service was held on January 23, 2010, in a rented suite of about 1,200 square feet at 4540 Memorial Drive.</p>
+          </li>
+          <li class="ab-yr">
+            <p class="ab-yr__num">2014<span class="geez" lang="am">፳፻፮ ዓ.ም.</span></p>
+            <div class="ab-yr__media"><img src="assets/img/dome-1200.webp" srcset="assets/img/dome-800.webp 800w, assets/img/dome-1200.webp 1200w, assets/img/dome-1600.webp 1600w" sizes="(min-width: 900px) 30vw, 80vw" alt="" loading="lazy" decoding="async"></div>
+            <h3>A home of our own</h3>
+            <p>In July 2014 the parish acquired its own building and moved to 4575 Stonegate Industrial Blvd in Stone Mountain, where we pray today.</p>
+          </li>
+          <li class="ab-yr">
+            <p class="ab-yr__num">Today<span class="geez" lang="am" data-eth-year>፳፻፲፱ ዓ.ም.</span></p>
+            <div class="ab-yr__media"><img src="assets/img/blue-choir-singing-1200.webp" srcset="assets/img/blue-choir-singing-800.webp 800w, assets/img/blue-choir-singing-1200.webp 1200w, assets/img/blue-choir-singing-1600.webp 1600w, assets/img/blue-choir-singing-2000.webp 2000w" sizes="(min-width: 900px) 30vw, 80vw" alt="" loading="lazy" decoding="async"></div>
+            <h3>Every generation</h3>
+            <p>The Divine Liturgy is prayed every Sunday, children learn the faith in Sunday School, and the feasts of the Church year fill the cathedral with families from across Atlanta.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
 
-            <div class="grid grid-cols-1 gap-8 pb-24">
-                
-                <!-- Item 1: Faith -->
-                <div class="group py-12 border-t border-white/20 cursor-default transition-all duration-500 hover:bg-white/5">
-                    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
-                        <div class="md:col-span-1 text-brand-dark/20 text-xl font-serif italic group-hover:text-brand-red transition-colors text-white/20">01</div>
-                        <div class="md:col-span-4">
-                            <h3 class="font-serif text-4xl group-hover:translate-x-2 transition-transform duration-300">Faith</h3>
-                        </div>
-                        <div class="md:col-span-7">
-                            <p class="text-white/60 text-lg max-w-xl group-hover:text-white transition-colors leading-relaxed">
-                                Atlanta Abo is a parish under the Ethiopian Orthodox Tewahedo Church; hence our doctrine and cannons are the same as the ecclesiastical Ethiopian Orthodox Tewahedo Church of Ethiopia.
-                            </p>
-                        </div>
-                    </div>
-                </div>
+  <!-- Patron saint -->
+  <section class="ab-saint" id="patron" aria-labelledby="saint-title">
+    <div class="container ab-saint__in">
+      <figure class="ab-saint__icon" data-reveal-img>
+        <img src="images/icons/abo.jpg" alt="Icon of Abune Gebre Menfes Kidus" loading="lazy" decoding="async">
+      </figure>
+      <div class="ab-saint__copy">
+        <h2 class="ab-h2" id="saint-title" data-split>Named for Abune Gebre Menfes Kidus.</h2>
+        <p class="ab-saint__geez geez" lang="am" data-reveal>አቡነ ገብረ መንፈስ ቅዱስ</p>
+        <p class="ab-saint__lede" data-reveal>Our cathedral carries the name of the holy father Abune Gebre Menfes Kidus, a monk of fasting and prayer whose icons show him among the lions and leopards that kept him company in the wilderness. Atlanta Abo, the name many know us by, is his.</p>
+        <dl class="ab-saint__feasts" data-stagger=".08">
+          <div><dt>Annual feast</dt><dd>Tikimt 5 <span class="geez" lang="am">ጥቅምት ፭</span></dd></div>
+          <div><dt>Annual feast</dt><dd>Megabit 5 <span class="geez" lang="am">መጋቢት ፭</span></dd></div>
+          <div><dt>Every month</dt><dd>The 5th <span class="geez" lang="am">በየወሩ ፭</span></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
 
-                <!-- Item 2: Mission -->
-                <div class="group py-12 border-t border-white/20 cursor-default transition-all duration-500 hover:bg-white/5">
-                    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
-                        <div class="md:col-span-1 text-brand-dark/20 text-xl font-serif italic group-hover:text-brand-red transition-colors text-white/20">02</div>
-                        <div class="md:col-span-4">
-                            <h3 class="font-serif text-4xl group-hover:translate-x-2 transition-transform duration-300">Mission</h3>
-                        </div>
-                        <div class="md:col-span-7">
-                            <ul class="text-white/60 text-lg max-w-xl group-hover:text-white transition-colors space-y-4 list-disc pl-5">
-                                <li>Provide spiritual services according to Ethiopian Orthodox Tewahedo Church doctrine and cannon</li>
-                                <li>Evangelism – Preach the Gospel to the Ethiopian community in/around Atlanta</li>
-                                <li>Educate and guide the Youth in EOTC faith and Ethiopian history, language and culture</li>
-                                <li>Good governance</li>
-                                <li>Assist Churches and Monasteries in Ethiopia</li>
-                                <li>Provide assistance to less fortunate/needy families in our community</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Item 3: Governance -->
-                <div class="group py-12 border-t border-b border-white/20 cursor-default transition-all duration-500 hover:bg-white/5">
-                    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
-                        <div class="md:col-span-1 text-brand-dark/20 text-xl font-serif italic group-hover:text-brand-red transition-colors text-white/20">03</div>
-                        <div class="md:col-span-4">
-                            <h3 class="font-serif text-4xl group-hover:translate-x-2 transition-transform duration-300">Governance</h3>
-                        </div>
-                        <div class="md:col-span-7">
-                            <p class="text-white/60 text-lg max-w-xl group-hover:text-white transition-colors leading-relaxed mb-4">
-                                Atlanta Mekane Hiwot Abune Gebre Menfes Kidus (MH AGMK Cathedral EOTC) also known as Atlanta Abo is a parish under the Ethiopian Orthodox Tewahedo Church Archdiocese of Washington DC and its surroundings.
-                            </p>
-                            <p class="text-white/60 text-lg max-w-xl group-hover:text-white transition-colors leading-relaxed">
-                                The Church is governed by a Parish Council whose objective is to care for the Church, to expand and enrich her services, encourage parishioners to hold firm to the faith and morals of the Christian life as well as to properly administer the finance and property of the church.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
+  <!-- Faith: two words become one -->
+  <section class="ab-faith" id="faith" aria-labelledby="faith-title">
+    <div class="ab-merge" data-merge aria-hidden="true">
+      <span class="geez ab-merge__a" lang="am">ተዋሕዶ</span>
+      <span class="geez ab-merge__b" lang="am">ተዋሕዶ</span>
+    </div>
+    <div class="container ab-faith__in">
+      <div class="ab-faith__intro">
+        <h2 class="ab-h2" id="faith-title" data-split>One faith, received and handed on.</h2>
+        <p class="ab-faith__lede" data-reveal><span class="geez" lang="am">ተዋሕዶ</span> (Tewahedo) is a Ge’ez word meaning “made one.” It confesses that in Christ divinity and humanity are perfectly united, without separation and without confusion.</p>
+        <p data-reveal>Our doctrine and canons are those of the Ethiopian Orthodox Tewahedo Church, received from the apostles and kept through the centuries. The Liturgy is prayed in Ge’ez and Amharic and sung with the hymns of St. Yared.</p>
+      </div>
+      <div class="ab-pillars" data-pillars>
+        <h3 class="ab-pillars__h" data-reveal>The five pillars of mystery <span class="geez" lang="am">አዕማደ ምሥጢር</span></h3>
+        <div class="ab-pillar" data-reveal>
+          <button type="button" aria-expanded="true"><span class="geez ab-pillar__n" aria-hidden="true">፩</span><span class="ab-pillar__t">The Holy Trinity<span class="geez" lang="am">ምሥጢረ ሥላሴ</span></span><i aria-hidden="true"></i></button>
+          <div class="ab-pillar__body"><p>One God in three persons: the Father, the Son and the Holy Spirit, one in essence, will and work.</p></div>
         </div>
-    </section>
-
-    <!-- Leadership Section (Modern Grid) -->
-    <section class="py-24 px-6 md:px-12 max-w-7xl mx-auto bg-brand-cream">
-        <div class="text-center mb-16 gsap-fade-up">
-            <h2 class="font-serif text-5xl text-brand-dark">Leadership</h2>
-            <p class="text-brand-dark/50 mt-4">Priests</p>
+        <div class="ab-pillar" data-reveal>
+          <button type="button" aria-expanded="false"><span class="geez ab-pillar__n" aria-hidden="true">፪</span><span class="ab-pillar__t">The Incarnation<span class="geez" lang="am">ምሥጢረ ሥጋዌ</span></span><i aria-hidden="true"></i></button>
+          <div class="ab-pillar__body"><p>God the Word became man, born of the holy Virgin Mary, for our salvation.</p></div>
         </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            
-            <!-- Team 1 -->
-            <div class="group relative overflow-hidden rounded-xl aspect-[3/4]">
-                <img src="images/melakehpfp.png" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" alt="Council Member">
-                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
-                    <h4 class="font-serif text-2xl text-white">መላከ ሕይወት ቀሲስ ዕርገተቃል ይልማ</h4>
-                    <p class="text-brand-red text-xs font-bold uppercase tracking-widest">አስተዳደሪ</p>
-                </div>
-            </div>
-
-            <!-- Team 2 -->
-            <div class="group relative overflow-hidden rounded-xl aspect-[3/4]">
-                <img src="images/megabih.png" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" alt="Council Member">
-                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
-                    <h4 class="font-serif text-2xl text-white">መጋቢ ሥርዓት ቅሲስ ያዕቆብ</h4>
-                    <p class="text-brand-red text-xs font-bold uppercase tracking-widest">Secretary</p>
-                </div>
-            </div>
-
-            <!-- Team 3 -->
-            <div class="group relative overflow-hidden rounded-xl aspect-[3/4]">
-                <img src="images/LTpfp.png" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" alt="Council Member">
-                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
-                    <h4 class="font-serif text-2xl text-white">ሊቀ ጠበብት ሀብተ ማርያም</h4>
-                    <p class="text-brand-red text-xs font-bold uppercase tracking-widest">Treasurer</p>
-                </div>
-            </div>
-
-            <!-- Team 4 -->
-            <div class="group relative overflow-hidden rounded-xl aspect-[3/4]">
-                <img src="images/_DSC0308.jpg" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" alt="Council Member">
-                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
-                    <h4 class="font-serif text-2xl text-white">ሊቀ መዘምራን ቀሲስ ሳሚ</h4>
-                    <p class="text-brand-red text-xs font-bold uppercase tracking-widest">Member</p>
-                </div>
-            </div>
-
+        <div class="ab-pillar" data-reveal>
+          <button type="button" aria-expanded="false"><span class="geez ab-pillar__n" aria-hidden="true">፫</span><span class="ab-pillar__t">Holy Baptism<span class="geez" lang="am">ምሥጢረ ጥምቀት</span></span><i aria-hidden="true"></i></button>
+          <div class="ab-pillar__body"><p>Born of water and the Spirit, we become children of God and members of His Church.</p></div>
         </div>
-    </section>
-
-    <!-- Footer -->
-    <footer id="contact" class="bg-brand-dark text-brand-cream pt-24 pb-12 rounded-t-[3rem] mt-[-2rem] relative z-20">
-        <div class="max-w-7xl mx-auto px-6 md:px-12">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mb-20">
-                <div>
-                    <h2 class="font-serif text-6xl md:text-7xl mb-6">You belong<br><span class="text-white italic">here.</span></h2>
-                </div>
-                <div class="flex flex-col justify-end items-start md:items-end">
-                    <p class="text-brand-accent mb-6 max-w-sm md:text-right">Sign up for our weekly newsletter to stay updated on events, news, and inspiration.</p>
-                    <form class="flex w-full max-w-sm border-b border-white/20 pb-2">
-                        <input type="email" placeholder="Email Address" class="bg-transparent w-full outline-none placeholder-white/30 text-white">
-                        <button type="button" class="text-sm font-bold uppercase tracking-widest text-brand-red hover:text-white transition-colors">Send</button>
-                    </form>
-                </div>
-            </div>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 border-t border-white/10 pt-12">
-                <div>
-                    <h4 class="font-bold mb-4 text-white">Visit</h4>
-                    <p class="text-white/60 text-sm leading-relaxed">
-                        4575 Stonegate Industrial Blvd,<br>Stone Mountain, GA 30083<br>Sundays @ 10AM
-                    </p>
-                </div>
-                <div>
-                    <h4 class="font-bold mb-4 text-white">Connect</h4>
-                    <ul class="text-white/60 text-sm space-y-2">
-                        <li><a target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/aboeotc" class="hover:text-brand-red transition-colors">Instagram</a></li>
-                        <li><a target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/share/1Gqcz2eiwk/?mibextid=wwXIfr" class="hover:text-brand-red transition-colors">Facebook</a></li>
-                        <li><a target="_blank" rel="noopener noreferrer" href="https://youtube.com/@atlabo" class="hover:text-brand-red transition-colors">YouTube</a></li>
-                        <li><a href="donate.html" class="hover:text-brand-red transition-colors">Donate</a></li>
-                        <li><a href="contactus.html" class="hover:text-brand-red transition-colors">Contact Us</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="font-bold mb-4 text-white">Contact</h4>
-                    <p class="text-white/60 text-sm leading-relaxed">hello@atlabo.church<br>(555) 123-4567</p>
-                </div>
-                <div class="col-span-2 md:col-span-1 flex justify-start md:justify-end items-end">
-                    <p class="text-white/20 text-xs">© 2026 ATLABO Cathedral.</p>
-                </div>
-            </div>
-            
-            <!-- Footer Watermark -->
-            <div class="mt-20 pt-10 border-t border-white/5 flex justify-center items-center gap-0 select-none pointer-events-none">
-                 <span class="text-[12vw] leading-none font-serif font-bold text-white/5 tracking-tighter -mr-[1.8vw]">ATL</span>
-                 
-                 <!-- Cross Styled as Text -->
-                 <div class="w-[15vw] h-[20vw] flex items-center justify-center opacity-5">
-                    <!-- 
-                        CSS Filter Explanation:
-                        grayscale(100%): Removes original color
-                        contrast(1.5) & brightness(200%): Pushes the grey cross to white
-                        mix-blend-screen: Removes the black background
-                    -->
-                    <img src="cross.png" class="w-full h-full object-contain scale-140 mix-blend-screen grayscale contrast-150 brightness-200" alt="Cross">
-                 </div>
-                 
-                 <span class="text-[12vw] leading-none font-serif font-bold text-white/5 tracking-tighter -ml-[1.8vw]">ABO</span>
-            </div>
+        <div class="ab-pillar" data-reveal>
+          <button type="button" aria-expanded="false"><span class="geez ab-pillar__n" aria-hidden="true">፬</span><span class="ab-pillar__t">Holy Communion<span class="geez" lang="am">ምሥጢረ ቍርባን</span></span><i aria-hidden="true"></i></button>
+          <div class="ab-pillar__body"><p>The holy Body and precious Blood of our Lord, received by the faithful in the Divine Liturgy.</p></div>
         </div>
-    </footer>
+        <div class="ab-pillar" data-reveal>
+          <button type="button" aria-expanded="false"><span class="geez ab-pillar__n" aria-hidden="true">፭</span><span class="ab-pillar__t">The Resurrection of the Dead<span class="geez" lang="am">ምሥጢረ ትንሣኤ ሙታን</span></span><i aria-hidden="true"></i></button>
+          <div class="ab-pillar__body"><p>On the last day the dead will rise, and Christ will come again to judge the living and the dead.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <dl class="ab-nums" data-stagger=".1">
+        <div><dt class="geez" lang="am">፹፩</dt><dd><b>81 books</b> make up the Holy Scriptures of our Church.</dd></div>
+        <div><dt class="geez" lang="am">፯</dt><dd><b>Seven sacraments</b>, the holy mysteries through which we receive grace.</dd></div>
+        <div><dt class="geez" lang="am">ግዕዝ</dt><dd><b>Ge’ez</b>, the ancient language in which the Liturgy is prayed.</dd></div>
+      </dl>
+    </div>
+  </section>
 
-    <script>
-        // Init Lucide Icons
-        if (typeof lucide !== 'undefined') {
-            lucide.createIcons();
-        }
+  <!-- Mission: the picture follows the line you are reading -->
+  <section class="ab-mission" id="mission" aria-labelledby="mission-title">
+    <div class="container ab-mission__in">
+      <div class="ab-mission__media" aria-hidden="true">
+        <div class="ab-mission__stack" data-mission-stack>
+          <img src="assets/img/priest-cross-1200.webp" srcset="assets/img/priest-cross-800.webp 800w, assets/img/priest-cross-1200.webp 1200w, assets/img/priest-cross-1600.webp 1600w" sizes="(min-width: 1000px) 40vw, 100vw" alt="" loading="lazy" decoding="async" class="is-on">
+          <img src="assets/img/procession-1200.webp" srcset="assets/img/procession-800.webp 800w, assets/img/procession-1200.webp 1200w, assets/img/procession-1600.webp 1600w, assets/img/procession-2000.webp 2000w" sizes="(min-width: 1000px) 40vw, 100vw" alt="" loading="lazy" decoding="async">
+          <img src="assets/img/blue-choir-singing-1200.webp" srcset="assets/img/blue-choir-singing-800.webp 800w, assets/img/blue-choir-singing-1200.webp 1200w, assets/img/blue-choir-singing-1600.webp 1600w, assets/img/blue-choir-singing-2000.webp 2000w" sizes="(min-width: 1000px) 40vw, 100vw" alt="" loading="lazy" decoding="async">
+          <img src="assets/img/elder-women-1200.webp" srcset="assets/img/elder-women-800.webp 800w, assets/img/elder-women-1200.webp 1200w, assets/img/elder-women-1600.webp 1600w" sizes="(min-width: 1000px) 40vw, 100vw" alt="" loading="lazy" decoding="async">
+          <img src="assets/img/kebero-icons-1200.webp" srcset="assets/img/kebero-icons-800.webp 800w, assets/img/kebero-icons-1200.webp 1200w, assets/img/kebero-icons-1600.webp 1600w" sizes="(min-width: 1000px) 40vw, 100vw" alt="" loading="lazy" decoding="async">
+          <img src="assets/img/mothers-baby-1200.webp" srcset="assets/img/mothers-baby-800.webp 800w, assets/img/mothers-baby-1200.webp 1200w, assets/img/mothers-baby-1600.webp 1600w, assets/img/mothers-baby-2000.webp 2000w" sizes="(min-width: 1000px) 40vw, 100vw" alt="" loading="lazy" decoding="async">
+        </div>
+      </div>
+      <div class="ab-mission__copy">
+        <h2 class="ab-h2" id="mission-title" data-split>What we are here to do.</h2>
+        <ol class="ab-mission__list" data-mission>
+          <li class="is-on"><span class="geez" aria-hidden="true">፩</span><div><h3>Worship and the sacraments</h3><p>Provide spiritual services according to the doctrine and canons of the Ethiopian Orthodox Tewahedo Church.</p></div></li>
+          <li><span class="geez" aria-hidden="true">፪</span><div><h3>Preach the Gospel</h3><p>Share the Gospel with the Ethiopian community in and around Atlanta.</p></div></li>
+          <li><span class="geez" aria-hidden="true">፫</span><div><h3>Raise up our youth</h3><p>Educate and guide young people in the Orthodox faith and in Ethiopian history, language and culture.</p></div></li>
+          <li><span class="geez" aria-hidden="true">፬</span><div><h3>Govern well</h3><p>Care for the parish, its people and its property with good governance.</p></div></li>
+          <li><span class="geez" aria-hidden="true">፭</span><div><h3>Support the Church in Ethiopia</h3><p>Assist churches and monasteries in Ethiopia.</p></div></li>
+          <li><span class="geez" aria-hidden="true">፮</span><div><h3>Care for families in need</h3><p>Provide help to less fortunate families in our community.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
 
-        // Register GSAP
-        if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
-            gsap.registerPlugin(ScrollTrigger);
-        }
+  <!-- Governance and leadership -->
+  <section class="ab-lead" id="leadership" aria-labelledby="lead-title">
+    <div class="container">
+      <div class="ab-lead__head">
+        <h2 class="ab-h2" id="lead-title" data-split>Cared for by a Parish Council.</h2>
+        <div class="ab-lead__copy" data-reveal>
+          <p>We are a parish of the Ethiopian Orthodox Tewahedo Church Archdiocese of Washington DC and its surroundings.</p>
+          <p>The Parish Council cares for the Church, expands and enriches her services, encourages the faithful to hold firm to the faith and morals of the Christian life, and administers the finances and property of the church.</p>
+        </div>
+      </div>
+      <div class="ab-people" data-stagger=".08">
+        <article class="ab-person">
+          <div class="ab-person__photo"><img src="assets/img/clergy-1-1200.webp" srcset="assets/img/clergy-1-800.webp 800w, assets/img/clergy-1-1200.webp 1200w, assets/img/clergy-1-1600.webp 1600w, assets/img/clergy-1-2000.webp 2000w" sizes="(min-width: 1000px) 25vw, 50vw" alt="" loading="lazy" decoding="async"></div>
+          <h3 lang="am">መላከ ሕይወት ቀሲስ ዕርገተቃል ይልማ</h3>
+          <p>Administrator</p>
+        </article>
+        <article class="ab-person">
+          <div class="ab-person__photo"><img src="assets/img/clergy-2-1200.webp" srcset="assets/img/clergy-2-800.webp 800w, assets/img/clergy-2-1200.webp 1200w, assets/img/clergy-2-1600.webp 1600w, assets/img/clergy-2-2000.webp 2000w" sizes="(min-width: 1000px) 25vw, 50vw" alt="" loading="lazy" decoding="async"></div>
+          <h3 lang="am">መጋቢ ሥርዓት ቀሲስ ያዕቆብ</h3>
+          <p>Secretary</p>
+        </article>
+        <article class="ab-person">
+          <div class="ab-person__photo"><img src="assets/img/clergy-3-1200.webp" srcset="assets/img/clergy-3-800.webp 800w, assets/img/clergy-3-1200.webp 1200w, assets/img/clergy-3-1600.webp 1600w, assets/img/clergy-3-2000.webp 2000w" sizes="(min-width: 1000px) 25vw, 50vw" alt="" loading="lazy" decoding="async"></div>
+          <h3 lang="am">ሊቀ ጠበብት ሀብተ ማርያም</h3>
+          <p>Treasurer</p>
+        </article>
+        <article class="ab-person">
+          <div class="ab-person__photo"><img src="assets/img/clergy-4-1200.webp" srcset="assets/img/clergy-4-800.webp 800w, assets/img/clergy-4-1200.webp 1200w, assets/img/clergy-4-1600.webp 1600w" sizes="(min-width: 1000px) 25vw, 50vw" alt="" loading="lazy" decoding="async"></div>
+          <h3 lang="am">ሊቀ መዘምራን ቀሲስ ሳሚ</h3>
+          <p>Council member</p>
+        </article>
+      </div>
+      <a class="link-arrow ab-lead__ask" href="confession.html" data-reveal>Find a father of confession <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </section>
 
-        // --- JavaScript Logic (Defensive Coding) ---
-        
-        // 1. Navbar Color Logic
-        const nav = document.getElementById("navbar");
-        const menuBtn = document.getElementById("menu-btn");
-        
-        function updateNav() {
-            // Guard clause: if elements don't exist, stop.
-            if (!nav || !menuBtn) return;
+</main>
 
-	            if (window.scrollY > 50) {
-	                nav.classList.add("bg-brand-red", "text-white", "py-4");
-	                nav.classList.remove("py-6");
-	            } else {
-	                nav.classList.add("bg-brand-red", "text-white", "py-6");
-	                nav.classList.remove("py-4");
-	            }
-	        }
-        
-        window.addEventListener("scroll", updateNav);
-        // Run once on load to set initial state
-        updateNav();
-
-        // 2. Animations
-        if (typeof gsap !== 'undefined') {
-            gsap.utils.toArray('.gsap-fade-up').forEach(element => {
-                gsap.from(element, {
-                    scrollTrigger: { trigger: element, start: "top 85%" },
-                    y: 40, opacity: 0, duration: 1, ease: "power3.out"
-                });
-            });
-        }
-
-        // 3. Custom Cursor
-        const cursorDot = document.querySelector('.cursor-dot');
-        const cursorOutline = document.querySelector('.cursor-outline');
-        
-        if (cursorDot && cursorOutline) {
-            window.addEventListener('mousemove', (e) => {
-                cursorDot.style.left = `${e.clientX}px`; 
-                cursorDot.style.top = `${e.clientY}px`;
-                if(typeof gsap !== 'undefined') {
-                    gsap.to(cursorOutline, { x: e.clientX, y: e.clientY, duration: 0.15 });
-                }
-            });
-            document.querySelectorAll('a, button, .group').forEach(el => {
-                el.addEventListener('mouseenter', () => {
-                    if(typeof gsap !== 'undefined') gsap.to(cursorOutline, { scale: 1.5, opacity: 0.5 });
-                });
-                el.addEventListener('mouseleave', () => {
-                    if(typeof gsap !== 'undefined') gsap.to(cursorOutline, { scale: 1, opacity: 1 });
-                });
-            });
-        }
-
-        // 4. Menu Logic
-        const closeMenuBtn = document.getElementById('close-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        const mobileLinks = document.querySelectorAll('.mobile-link');
-        let isMenuOpen = false;
-        requestAnimationFrame(() => mobileMenu?.classList.remove('invisible'));
-
-        function openMenu() {
-            if (!mobileMenu) return;
-            isMenuOpen = true;
-            mobileMenu.removeAttribute("data-preload");
-            mobileMenu.style.pointerEvents = "auto";
-            mobileMenu.removeAttribute("data-preload");
-            mobileMenu.style.pointerEvents = "auto";
-mobileMenu.classList.remove('invisible');
-mobileMenu.classList.remove('translate-x-full');
-            document.body.classList.add('overflow-hidden');
-            document.documentElement.classList.add('overflow-hidden');
-
-            const bigLinks = mobileMenu.querySelectorAll('.menu-item-lg');
-            const colLinks = mobileMenu.querySelectorAll('.menu-col');
-            const allItems = [...bigLinks, ...colLinks];
-
-            if (typeof gsap !== 'undefined') {
-                gsap.fromTo(allItems.length ? allItems : mobileLinks,
-                    { y: 30, opacity: 0 },
-                    { y: 0, opacity: 1, duration: 0.6, stagger: 0.05, delay: 0.2, ease: "power2.out" }
-                );
-            }
-        }
-
-        
-        function closeMenu() {
-            if (!mobileMenu) return;
-            isMenuOpen = false;
-            mobileMenu.classList.add('translate-x-full');
-            document.body.classList.remove('overflow-hidden');
-            document.documentElement.classList.remove('overflow-hidden');
-            updateNav(); // Reset navbar color
-        }
-
-        if (menuBtn) {
-            menuBtn.addEventListener('click', openMenu);
-        }
-        if (closeMenuBtn) {
-            closeMenuBtn.addEventListener('click', closeMenu);
-        }
-        mobileLinks.forEach(link => link.addEventListener('click', closeMenu));
-
-    </script>
+<!-- chrome:footer -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-cta">
+      <h2 data-split>Worship with us this Sunday.</h2>
+      <div class="row">
+        <a class="btn btn--light" href="contactus.html"><span class="btn__roll"><span>Visit us</span></span></a>
+        <a class="btn btn--outline" href="https://youtube.com/@atlabo" target="_blank" rel="noopener"><span class="btn__roll"><span>Watch live</span></span></a>
+      </div>
+    </div>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="ATLABO home"><span class="brand__cross" aria-hidden="true"></span><span>ATLABO</span></a>
+        <span class="geez" lang="am">መካነ ሕይወት አቡነ ገብረ መንፈስ ቅዱስ ካቴድራል</span>
+        <p>Mekane Hiwot Abune Gebre Menfes Kidus Cathedral, a parish of the Ethiopian Orthodox Tewahedo Church serving Atlanta since 2010.</p>
+      </div>
+      <div>
+        <h3>Visit</h3>
+        <p>4575 Stonegate Industrial Blvd<br>Stone Mountain, GA 30083</p>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=4575+Stonegate+Industrial+Blvd+Stone+Mountain+GA+30083" target="_blank" rel="noopener">Get directions</a>
+        <a href="services.html#times">Service times</a>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <a href="aboutus.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="sermons/sermons.html">Sermons</a>
+        <a href="gallery/gallery.html">Gallery</a>
+        <a href="blog/blog.html">Blog</a>
+        <a href="donate.html">Give</a>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <a href="tel:+16786093682">(678) 609-3682</a>
+        <a href="mailto:pr@atlantaabo.org">pr@atlantaabo.org</a>
+        <a href="contactus.html#message">Send a message</a>
+        <div style="margin-top:14px"><div class="socials">
+        <a href="https://youtube.com/@atlabo" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15.1V8.9L15.5 12l-5.8 3.1Z"/></svg></a>
+        <a href="https://www.facebook.com/share/1Gqcz2eiwk/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3a21 21 0 0 0-2.3-.1c-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1Z"/></svg></a>
+        <a href="https://www.instagram.com/aboeotc" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a>
+      </div></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Mekane Hiwot Abune Gebre Menfes Kidus Cathedral EOTC</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </div>
+  <div class="wordmark" aria-hidden="true"><div class="wordmark__inner">ATL<span class="wordmark__cross"></span>ABO</div></div>
+</footer>
+<!-- /chrome:footer -->
+<!-- chrome:scripts -->
+<script src="assets/js/liturgical.js" defer></script>
+<script src="assets/js/atlabo.js" defer></script>
+<!-- /chrome:scripts -->
+<script src="assets/js/about.js" defer></script>
 </body>
 </html>

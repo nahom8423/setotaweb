@@ -1,744 +1,305 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" data-base="../">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#F4F2EE">
-    <link rel="icon" type="image/png" href="../atlabologo.png">
-    <link rel="apple-touch-icon" href="../atlabologo.png">
-    <style>
-        /* Prevent first-paint menu flash before Tailwind loads */
-        #mobile-menu[data-preload="1"] {
-            visibility: hidden;
-            transform: translateX(100%);
-            transition: none !important;
-            pointer-events: none;
-        }
-    </style>
-    <title>ATLABO | Mekane Hiwot Abune Gebre Menfes Kidus Cathedral EOTC</title>
-    
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- GSAP for Animations -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/Flip.min.js"></script>
-
-    <!-- Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            dark: '#1a1a1a',
-                            charcoal: '#2D2D2D',
-                            cream: '#F4F2EE',
-                            red: '#85151C',
-                            accent: '#A69B8F'
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['DM Sans', 'sans-serif'],
-                        serif: ['Playfair Display', 'serif'],
-                    },
-                    backgroundImage: {
-                        'grain': "url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22 opacity=%220.05%22/%3E%3C/svg%3E')",
-                    }
-                }
-            }
-        }
-    </script>
-
-    <style>
-        /* Smooth Custom Scrollbar */
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #1a1a1a; }
-        ::-webkit-scrollbar-thumb { background: #85151C; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #600f14; }
-
-
-        @media (pointer: coarse) {
-            ::-webkit-scrollbar { width: 12px; height: 12px; }
-            ::-webkit-scrollbar-thumb { border: 3px solid transparent; background-clip: padding-box; }
-        }
-        body { background-color: #F4F2EE; color: #1a1a1a; overflow-x: hidden; }
-
-        /* Custom Cursor */
-        .cursor-dot, .cursor-outline {
-            position: fixed; top: 0; left: 0;
-            transform: translate(-50%, -50%); border-radius: 50%;
-            z-index: 9999; pointer-events: none;
-        }
-        .cursor-dot { width: 8px; height: 8px; background-color: #85151C; }
-        .cursor-outline { width: 40px; height: 40px; border: 1px solid #85151C; transition: width 0.2s, height 0.2s; }
-        
-        .nav-link { position: relative; }
-        .nav-link::after {
-            content: ''; position: absolute; width: 0; height: 1px;
-            bottom: -4px; left: 0; background-color: currentColor;
-            transition: width 0.3s ease;
-        }
-        .nav-link:hover::after { width: 100%; }
-        
-        .active-link::after { width: 100%; }
-
-        /* Filter Animations */
-        .filter-container #filter-buttons { max-width: 500px; opacity: 1; margin-left: 1rem; }
-        .filter-container.collapsed #filter-buttons { max-width: 0; opacity: 0; margin-left: 0; pointer-events: none; }
-        .filter-container #filter-separator { opacity: 1; width: 1px; margin: 0 0.5rem; }
-        .filter-container.collapsed #filter-separator { opacity: 0; width: 0; margin: 0; }
-        .filter-container input { width: 120px; }
-        .filter-container.collapsed input { width: 250px; }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sermons · ATLABO Cathedral</title>
+<meta name="description" content="Sunday sermons from Mekane Hiwot Abune Gebre Menfes Kidus Cathedral in Atlanta, with summary notes and full transcripts.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sermons · ATLABO Cathedral">
+<meta property="og:description" content="Sunday sermons with summary notes and full transcripts. New sermons are added each week.">
+<meta property="og:image" content="../assets/img/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<!-- chrome:head -->
+<link rel="icon" type="image/png" href="../atlabologo.png">
+<link rel="apple-touch-icon" href="../atlabologo.png">
+<meta name="theme-color" content="#870016">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..900&amp;family=Noto+Sans+Ethiopic:wght@400..700&amp;family=Noto+Serif+Ethiopic:wght@500..700&amp;display=swap">
+<link rel="stylesheet" href="../assets/css/atlabo.css">
+<script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__atlabo)document.documentElement.classList.add("reveal-all")},3000);</script>
+<!-- /chrome:head -->
 </head>
-<body class="antialiased selection:bg-brand-red selection:text-white relative">
-
-    <!-- Grain Overlay -->
-    <div class="fixed inset-0 pointer-events-none z-50 opacity-40 bg-grain mix-blend-multiply"></div>
-
-    <!-- Custom Cursor -->
-    <div class="cursor-dot hidden md:block"></div>
-    <div class="cursor-outline hidden md:block"></div>
-
-    <!-- Navigation -->
-    <nav class="fixed w-full z-40 transition-all duration-300 py-6 px-6 md:px-12 flex justify-between items-center text-brand-cream" id="navbar">
-        <!-- Logo -->
-        <a href="../index.html" class="relative z-50 flex items-center gap-2">
-            <span class="sr-only">ATLABO Home</span>
-            <span class="w-9 h-9 rounded-full border border-white/30 bg-white/10 overflow-hidden flex-shrink-0">
-                <img src="../atlabologo.jpg" alt="ATLABO logo" class="w-full h-full object-cover">
-            </span>
-            <span class="text-2xl leading-none font-serif font-bold tracking-tighter">ATLABO.</span>
-        </a>
-
-        <div class="hidden md:flex gap-8 lg:gap-12 font-sans text-sm tracking-wide font-medium" id="nav-links">
-            <a href="../aboutus.html" class="nav-link hover:text-brand-red transition-colors">ABOUT</a>
-            <a href="../index.html#gatherings" class="nav-link hover:text-brand-red transition-colors">LIVE</a>
-            <a href="sermons.html" class="nav-link active-link text-brand-red">SERMONS</a>
-            <a href="../blog/blog.html" class="nav-link hover:text-brand-red transition-colors">BLOG</a>
-            <a href="../gallery/gallery.html" class="nav-link hover:text-brand-red transition-colors">GALLERY</a>
-            <a href="../services.html" class="nav-link hover:text-brand-red transition-colors">SERVICES</a>
-            <a href="../donate.html" class="nav-link hover:text-brand-red transition-colors hidden lg:block">DONATE</a>
-            <a href="../contactus.html" class="nav-link hover:text-brand-red transition-colors">VISIT</a>
-        </div>
-
-        <button id="menu-btn" class="z-50 relative group w-8 h-6 flex flex-col justify-between cursor-pointer">
-            <span class="w-full h-[2px] bg-current transition-all duration-300 origin-right group-hover:-translate-x-1"></span>
-            <span class="w-full h-[2px] bg-current transition-all duration-300 group-hover:w-3/4 ml-auto"></span>
-            <span class="w-full h-[2px] bg-current transition-all duration-300 origin-right group-hover:-translate-x-1"></span>
-        </button>
+<body data-page="sermons">
+<!-- chrome:header -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header is-over" id="top">
+  <div class="container site-header__inner">
+    <a class="brand" href="../index.html" aria-label="ATLABO home">
+      <span class="brand__cross" aria-hidden="true"></span>
+      <span>ATLABO</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../contactus.html" data-nav="visit">Visit us</a>
+      <a href="../aboutus.html" data-nav="about">About</a>
+      <a href="../services.html" data-nav="services">Services</a>
+      <a href="../sermons/sermons.html" data-nav="sermons" aria-current="page">Sermons</a>
+      <a href="../gallery/gallery.html" data-nav="gallery">Gallery</a>
+      <a href="../blog/blog.html" data-nav="blog">Blog</a>
     </nav>
-
-    <!-- Full Menu Overlay -->
-        <div id="mobile-menu" data-preload="1" class="fixed inset-0 bg-brand-cream z-[60] transform translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] overflow-y-auto lg:overflow-y-hidden flex flex-col invisible">
-        <div class="flex justify-between items-center p-6 md:p-12 sticky top-0 bg-brand-cream/95 backdrop-blur-sm z-10">
-            <a href="../index.html" class="text-2xl font-serif font-bold tracking-tighter text-brand-dark">ATLABO.</a>
-            <button id="close-menu-btn" class="p-2 group cursor-pointer">
-                <i data-lucide="x" class="w-10 h-10 text-brand-dark group-hover:text-brand-red rotate-0 group-hover:rotate-90 transition-all duration-300"></i>
-            </button>
-        </div>
-
-        <div class="flex-1 px-6 md:px-12 pb-10 md:pb-12 lg:pb-0 max-w-[1600px] w-full mx-auto flex flex-col justify-center lg:justify-start lg:pt-6">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24">
-                <div class="lg:col-span-5 flex flex-col gap-4 md:gap-6">
-                    <a href="../aboutus.html" class="menu-item-lg mobile-link font-serif text-5xl md:text-6xl xl:text-7xl text-brand-dark hover:text-brand-red transition-colors">About Us</a>
-                    <a href="../services.html" class="menu-item-lg mobile-link font-serif text-5xl md:text-6xl xl:text-7xl text-brand-dark hover:text-brand-red transition-colors">Services</a>
-                    <a href="../sermons/sermons.html" class="menu-item-lg mobile-link font-serif text-5xl md:text-6xl xl:text-7xl text-brand-dark hover:text-brand-red transition-colors">Sermons</a>
-                    <a href="../blog/blog.html" class="menu-item-lg mobile-link font-serif text-5xl md:text-6xl xl:text-7xl text-brand-dark hover:text-brand-red transition-colors">Blog</a>
-                    <a href="../gallery/gallery.html" class="menu-item-lg mobile-link font-serif text-5xl md:text-6xl xl:text-7xl text-brand-dark hover:text-brand-red transition-colors">Gallery</a>
-                </div>
-
-                <div class="lg:col-span-7 pt-4 border-t border-brand-dark/10 lg:border-t-0 lg:pl-12">
-                    <div class="grid grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-12">
-                        <div class="space-y-4 menu-col">
-                            <h4 class="font-bold uppercase tracking-widest text-xs text-brand-red mb-2">About</h4>
-                            <a href="../aboutus.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">Our Story</a>
-                            <a href="../aboutus.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">Leadership</a>
-                            <a href="../aboutus.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">Beliefs</a>
-                        </div>
-
-                        <div class="space-y-4 menu-col">
-                            <h4 class="font-bold uppercase tracking-widest text-xs text-brand-red mb-2">Connect</h4>
-                            <a href="../contactus.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">Contact Us</a>
-                            <a href="../services.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">Ministries</a>
-                            <a href="../services.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">Calendar</a>
-                        </div>
-
-                        <div class="space-y-4 menu-col">
-                            <h4 class="font-bold uppercase tracking-widest text-xs text-brand-red mb-2">Resources</h4>
-                            <a href="../sermons/sermons.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">Sermon Archive</a>
-                            <a href="../blog/blog.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">The Blog</a>
-                            <a href="../gallery/gallery.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">Gallery</a>
-                        </div>
-
-                        <div class="col-span-2 md:col-span-3 mt-4 border-t border-brand-dark/10 pt-8 menu-col">
-                             <div class="flex flex-col md:flex-row justify-between gap-8">
-                                 <div>
-                                     <p class="font-bold text-brand-dark mb-1 font-serif text-lg">4575 Stonegate Industrial Blvd</p>
-                                     <p class="text-brand-dark/60 text-sm">Stone Mountain, GA 30083</p>
-                                 </div>
-                                 <div>
-                                     <p class="font-bold text-brand-dark mb-1 font-serif text-lg">Contact</p>
-                                     <p class="text-brand-dark/60 text-sm">hello@atlabo.church</p>
-                                     <p class="text-brand-dark/60 text-sm">(555) 123-4567</p>
-                                 </div>
-                                 <div class="flex gap-4">
-                                     <a target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/aboeotc" class="w-12 h-12 rounded-full border border-brand-dark/20 flex items-center justify-center text-brand-dark hover:bg-brand-red hover:border-brand-red hover:text-white transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i>
-                                     </a>
-                                     <a target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/share/1Gqcz2eiwk/?mibextid=wwXIfr" class="w-12 h-12 rounded-full border border-brand-dark/20 flex items-center justify-center text-brand-dark hover:bg-brand-red hover:border-brand-red hover:text-white transition-colors"><i data-lucide="facebook" class="w-5 h-5"></i>
-                                     </a>
-                                     <a target="_blank" rel="noopener noreferrer" href="https://youtube.com/@atlabo" class="w-12 h-12 rounded-full border border-brand-dark/20 flex items-center justify-center text-brand-dark hover:bg-brand-red hover:border-brand-red hover:text-white transition-colors"><i data-lucide="youtube" class="w-5 h-5"></i>
-                                     </a>
-                                 </div>
-                             </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <div class="header-actions">
+      <a class="btn btn--outline btn--sm" href="../donate.html" data-nav="give"><span class="btn__roll"><span>Give</span></span></a>
+      <button class="menu-btn" type="button" data-menu-open aria-controls="menu" aria-expanded="false" aria-label="Open menu">
+        <span class="menu-btn__lines" aria-hidden="true"></span>
+      </button>
     </div>
+  </div>
+</header>
+<div class="menu-scrim" data-menu-scrim aria-hidden="true"></div>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Site menu" aria-hidden="true">
+  <div class="menu__top">
+    <p class="menu__status" data-today><span class="status__dot" aria-hidden="true"></span><span data-today-next>Sunday Divine Liturgy, 5:00 – 11:00 AM</span></p>
+    <button class="menu-close" type="button" data-menu-close aria-label="Close menu"><span class="menu-btn__lines" aria-hidden="true"></span></button>
+  </div>
+  <nav class="menu__primary" aria-label="Menu">
+    <a href="../contactus.html" data-nav="visit" style="--i:0">Visit us</a>
+    <a href="../aboutus.html" data-nav="about" style="--i:1">About</a>
+    <a href="../services.html" data-nav="services" style="--i:2">Services</a>
+    <a href="../sermons/sermons.html" data-nav="sermons" aria-current="page" style="--i:3">Sermons</a>
+    <a href="../gallery/gallery.html" data-nav="gallery" style="--i:4">Gallery</a>
+    <a href="../blog/blog.html" data-nav="blog" style="--i:5">Blog</a>
+  </nav>
+  <div class="menu__links" style="--i:6">
+    <a href="../services.html#times">Service times</a>
+    <a href="../services.html#calendar">Liturgical calendar</a>
+    <a href="../sundayschool/index.html">Sunday School</a>
+    <a href="../services.html#sacraments">Sacraments</a>
+  </div>
+  <div class="menu__ctas" style="--i:7">
+    <a class="btn btn--light" href="../donate.html"><span class="btn__roll"><span>Give</span></span></a>
+    <a class="btn btn--glass" href="https://youtube.com/@atlabo" target="_blank" rel="noopener"><span class="btn__roll"><span>Watch live</span></span></a>
+  </div>
+  <div class="menu__foot" style="--i:8">
+    <p><a href="https://www.google.com/maps/search/?api=1&amp;query=4575+Stonegate+Industrial+Blvd+Stone+Mountain+GA+30083" target="_blank" rel="noopener">4575 Stonegate Industrial Blvd<br>Stone Mountain, GA 30083</a></p>
+    <div class="socials">
+        <a href="https://youtube.com/@atlabo" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15.1V8.9L15.5 12l-5.8 3.1Z"/></svg></a>
+        <a href="https://www.facebook.com/share/1Gqcz2eiwk/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3a21 21 0 0 0-2.3-.1c-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1Z"/></svg></a>
+        <a href="https://www.instagram.com/aboeotc" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a>
+      </div>
+  </div>
+</div>
+<!-- /chrome:header -->
 
-    <!-- Hero Section (Current Series) -->
-    <header class="relative h-[85vh] min-h-[600px] flex items-center justify-center px-6 md:px-12 bg-brand-dark overflow-hidden">
-        
-        <!-- Hero Background -->
-        <div class="absolute inset-0 z-0">
-            <img src="../images/06FFCA09-C084-4CC7-A6FE-6B97E0CE80A6.jpeg" class="w-full h-full object-cover opacity-40 parallax-img" alt="Worship">
-            <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/20 to-transparent"></div>
-            <div class="absolute inset-0 bg-gradient-to-b from-brand-dark/60 to-transparent"></div>
+<main id="main" class="sx" data-hero>
+
+  <section class="sx-head" aria-labelledby="sermons-title">
+    <div class="container sx-head__in">
+      <div class="sx-head__copy">
+        <h1 class="sx-head__title" id="sermons-title" data-split>Hear the Word preached.</h1>
+        <p class="sx-head__lede" data-reveal style="--d:.3s">Sunday sermons from the cathedral. Watch them, read along with every word, or search everything that has been preached.</p>
+      </div>
+      <!-- The four most recent sermons as a small stack of pictures; filled in by sermons.js from the list below -->
+      <div class="sx-deck" data-deck hidden>
+        <div class="sx-deck__stack" data-deck-stack></div>
+        <p class="sx-deck__cap" data-deck-cap aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sx-feature" aria-label="The latest sermon">
+    <div class="container">
+<!-- sermons:featured:start -->
+<div class="sx-latest">
+  <div class="video sx-latest__media" data-yt="bmYeL0Qtp8E" data-title="Tempest on the Sea" data-magnet data-reveal-img>
+    <img src="https://i.ytimg.com/vi/bmYeL0Qtp8E/sddefault.jpg" alt="" decoding="async">
+    <button type="button" aria-label="Play the sermon Tempest on the Sea"><span class="video__play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"/></svg></span></button>
+  </div>
+  <div class="sx-latest__body" data-reveal style="--d:.15s">
+    <h2 class="sx-latest__title">Tempest on the Sea</h2>
+    <p class="sx-latest__by">Kesis Yosef Semegn on Matthew 8:23–27</p>
+    <p class="sx-latest__when">The latest sermon, from November 29, 2026. 14 minutes.</p>
+    <p class="sx-latest__intro">Preached during Tsome Nebiyat, this message on Matthew 8:23-27 reflects on faith through life&#x27;s trials and anxiety, reminding believers that the Church is a hospital where we cast all our cares upon Christ.</p>
+    <a class="btn btn--light" href="2026-11-29-tempest-on-the-sea.html"><span class="btn__roll"><span>Watch and read along</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</div>
+<!-- sermons:featured:end -->
+    </div>
+  </section>
+
+  <section class="sx-index" id="archive" aria-labelledby="archive-title" data-sermon-archive>
+    <div class="container">
+      <div class="sx-index__head">
+        <h2 class="sx-index__title" id="archive-title" data-split>Every sermon.</h2>
+        <label class="sx-search" data-reveal>
+          <span class="sr-only">Search the sermons, including every word that was preached</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input class="sx-search__input" type="search" placeholder="Search a word, verse or preacher" autocomplete="off" spellcheck="false" data-sermon-search>
+          <kbd class="sx-search__key" aria-hidden="true">/</kbd>
+        </label>
+      </div>
+      <div class="sx-bar" data-reveal>
+        <div class="sx-tabs" role="group" aria-label="Show sermons from" data-glide>
+<!-- sermons:filters:start -->
+<button class="sx-tab" type="button" data-filter="all" aria-pressed="true">All<sup>11</sup></button>
+<button class="sx-tab" type="button" data-filter="matthew" aria-pressed="false">Matthew<sup>6</sup></button>
+<button class="sx-tab" type="button" data-filter="john" aria-pressed="false">John<sup>4</sup></button>
+<button class="sx-tab" type="button" data-filter="psalm" aria-pressed="false">Psalm<sup>1</sup></button>
+<button class="sx-tab" type="button" data-filter="great-lent" aria-pressed="false">Great Lent<sup>2</sup></button>
+<!-- sermons:filters:end -->
+          <span class="sx-tabs__glide" aria-hidden="true"></span>
         </div>
-
-        <!-- Content -->
-        <div class="relative z-10 text-center max-w-4xl w-full gsap-fade-up">
-            <p class="text-brand-red uppercase tracking-[0.3em] text-xs mb-6 font-sans font-medium">Latest Sunday Sermons</p>
-            <h1 class="font-serif text-6xl md:text-8xl lg:text-9xl leading-[0.9] text-white mb-8">
-                Weekly Sunday <br> <span class="italic text-brand-red">Messages.</span>
-            </h1>
-            <p class="text-white/70 text-lg md:text-xl leading-relaxed max-w-2xl mx-auto mb-10">
-                Watch each week's sermon, then open the dedicated sermon page for transcript and notes.
-            </p>
-            <div class="flex flex-col md:flex-row gap-4 justify-center">
-                <a href="#latest" class="px-8 py-4 bg-white text-brand-dark rounded-full font-bold text-sm uppercase tracking-wide hover:bg-brand-red hover:text-white transition-colors duration-300 shadow-lg shadow-white/5">
-                    Watch Latest
-                </a>
-                <a href="#archive" class="px-8 py-4 border border-white/30 text-white rounded-full font-bold text-sm uppercase tracking-wide hover:bg-white hover:text-brand-dark transition-colors duration-300">
-                    Browse Series
-                </a>
-            </div>
+        <div class="sx-view" role="group" aria-label="Layout" data-glide>
+          <button type="button" data-view="list" aria-pressed="true">List</button>
+          <button type="button" data-view="grid" aria-pressed="false">Grid</button>
+          <span class="sx-tabs__glide" aria-hidden="true"></span>
         </div>
+      </div>
+      <p class="sx-count" data-sermon-status aria-live="polite"><span data-sermon-total>11</span> sermons</p>
+      <div class="sx-list" data-sermon-list>
+<!-- sermons:cards:start -->
+<a class="sx-row" href="2026-11-29-tempest-on-the-sea.html" data-slug="2026-11-29-tempest-on-the-sea" data-tags="matthew" data-search="tempest on the sea kesis yosef semegn matthew 8:23–27 tsome nebiyat preached during tsome nebiyat, this message on matthew 8:23-27 reflects on faith through life&#x27;s trials and anxiety, reminding believers that the church is a hospital where we cast all our cares upon christ." data-iso="2026-11-29" data-thumb="https://i.ytimg.com/vi/bmYeL0Qtp8E/sddefault.jpg">
+  <span class="sx-row__media"><img src="https://i.ytimg.com/vi/bmYeL0Qtp8E/sddefault.jpg" alt="" loading="lazy" decoding="async"></span>
+  <span class="sx-row__date"><b>Nov 29</b> 2026<span class="geez" lang="am" data-eth></span></span>
+  <span class="sx-row__main"><span class="sx-row__title">Tempest on the Sea</span><span class="sx-row__hit" data-hit hidden></span></span>
+  <span class="sx-row__ref">Matthew 8:23–27</span>
+  <span class="sx-row__by">Kesis Yosef Semegn</span>
+  <span class="sx-row__len">14 min</span>
+</a>
+<a class="sx-row" href="2026-11-22-the-divinity-of-christ.html" data-slug="2026-11-22-the-divinity-of-christ" data-tags="john" data-search="the divinity of christ kesis yosef semegn john 5:16 john preached on the healing of the paralytic and the discourse in john 5, this message affirms the full divinity and co-equality of christ with the father." data-iso="2026-11-22" data-thumb="https://i.ytimg.com/vi/DFWzcP45zRo/sddefault.jpg">
+  <span class="sx-row__media"><img src="https://i.ytimg.com/vi/DFWzcP45zRo/sddefault.jpg" alt="" loading="lazy" decoding="async"></span>
+  <span class="sx-row__date"><b>Nov 22</b> 2026<span class="geez" lang="am" data-eth></span></span>
+  <span class="sx-row__main"><span class="sx-row__title">The Divinity of Christ</span><span class="sx-row__hit" data-hit hidden></span></span>
+  <span class="sx-row__ref">John 5:16</span>
+  <span class="sx-row__by">Kesis Yosef Semegn</span>
+  <span class="sx-row__len">13 min</span>
+</a>
+<a class="sx-row" href="2026-11-15-the-power-of-forgiveness.html" data-slug="2026-11-15-the-power-of-forgiveness" data-tags="matthew" data-search="the power of forgiveness deacon heryakos matthew 6:5–16 matthew this message on matthew 6:5-16 explores christ&#x27;s teaching on prayer and forgiveness, reminding believers that we must forgive one another just as egziabher has forgiven us." data-iso="2026-11-15" data-thumb="https://i.ytimg.com/vi/zccf68VVNTw/sddefault.jpg">
+  <span class="sx-row__media"><img src="https://i.ytimg.com/vi/zccf68VVNTw/sddefault.jpg" alt="" loading="lazy" decoding="async"></span>
+  <span class="sx-row__date"><b>Nov 15</b> 2026<span class="geez" lang="am" data-eth></span></span>
+  <span class="sx-row__main"><span class="sx-row__title">The Power of Forgiveness</span><span class="sx-row__hit" data-hit hidden></span></span>
+  <span class="sx-row__ref">Matthew 6:5–16</span>
+  <span class="sx-row__by">Deacon Heryakos</span>
+  <span class="sx-row__len">9 min</span>
+</a>
+<a class="sx-row" href="2026-11-12-praise-in-zion.html" data-slug="2026-11-12-praise-in-zion" data-tags="psalm" data-search="praise in zion megabe haymanot kesis yacob tekle psalm 9:11 zemene tsige a message during zemene tsige that reflects on the psalms of david and the prophecy of isaiah, reminding believers to offer unceasing praise to egziabher and find refuge under the shelter of the theotokos kidist dingil mariam." data-iso="2026-11-12" data-thumb="https://i.ytimg.com/vi/IE85VlTpiDc/sddefault.jpg">
+  <span class="sx-row__media"><img src="https://i.ytimg.com/vi/IE85VlTpiDc/sddefault.jpg" alt="" loading="lazy" decoding="async"></span>
+  <span class="sx-row__date"><b>Nov 12</b> 2026<span class="geez" lang="am" data-eth></span></span>
+  <span class="sx-row__main"><span class="sx-row__title">Praise in Zion</span><span class="sx-row__hit" data-hit hidden></span></span>
+  <span class="sx-row__ref">Psalm 9:11</span>
+  <span class="sx-row__by">Megabe Haymanot Kesis Yacob Tekle</span>
+  <span class="sx-row__len">41 min</span>
+</a>
+<a class="sx-row" href="2026-03-01-mukrab-the-temple-within.html" data-slug="2026-03-01-mukrab-the-temple-within" data-tags="john great-lent" data-search="mukrab: the temple within deacon alazar john 2:13–25 great lent: mukrab a great lent message on mukrab: christ cleanses the temple, and by baptism we are called to keep the temple of our bodies holy through fasting and the sacraments." data-iso="2026-03-01" data-thumb="https://i.ytimg.com/vi/hu8VvRs6oXU/sddefault.jpg">
+  <span class="sx-row__media"><img src="https://i.ytimg.com/vi/hu8VvRs6oXU/sddefault.jpg" alt="" loading="lazy" decoding="async"></span>
+  <span class="sx-row__date"><b>Mar 1</b> 2026<span class="geez" lang="am" data-eth></span></span>
+  <span class="sx-row__main"><span class="sx-row__title">Mukrab: The Temple Within</span><span class="sx-row__hit" data-hit hidden></span></span>
+  <span class="sx-row__ref">John 2:13–25</span>
+  <span class="sx-row__by">Deacon Alazar</span>
+  <span class="sx-row__len">12 min</span>
+</a>
+<a class="sx-row" href="2026-02-22-a-holy-fast.html" data-slug="2026-02-22-a-holy-fast" data-tags="matthew great-lent" data-search="a holy fast kesis yosef semegn matthew 6:16 great lent a great lent message on matthew 6:16: fasting that leads to holiness, humility, and worship in spirit and truth." data-iso="2026-02-22" data-thumb="https://i.ytimg.com/vi/zEXbZ_Hf1sU/sddefault.jpg">
+  <span class="sx-row__media"><img src="https://i.ytimg.com/vi/zEXbZ_Hf1sU/sddefault.jpg" alt="" loading="lazy" decoding="async"></span>
+  <span class="sx-row__date"><b>Feb 22</b> 2026<span class="geez" lang="am" data-eth></span></span>
+  <span class="sx-row__main"><span class="sx-row__title">A Holy Fast</span><span class="sx-row__hit" data-hit hidden></span></span>
+  <span class="sx-row__ref">Matthew 6:16</span>
+  <span class="sx-row__by">Kesis Yosef Semegn</span>
+  <span class="sx-row__len">13 min</span>
+</a>
+<a class="sx-row" href="2026-01-18-matthew-2-19.html" data-slug="2026-01-18-matthew-2-19" data-tags="matthew" data-search="from egypt to nazareth kesis yosef semegn matthew 2:19–23 matthew matthew 2:19-23 follows the holy family&#x27;s return from egypt and shows how christ&#x27;s life fulfills prophecy, culminating in nazareth." data-iso="2026-01-18" data-thumb="https://i.ytimg.com/vi/CIBX8-ZjaFM/sddefault.jpg">
+  <span class="sx-row__media"><img src="https://i.ytimg.com/vi/CIBX8-ZjaFM/sddefault.jpg" alt="" loading="lazy" decoding="async"></span>
+  <span class="sx-row__date"><b>Jan 18</b> 2026<span class="geez" lang="am" data-eth></span></span>
+  <span class="sx-row__main"><span class="sx-row__title">From Egypt to Nazareth</span><span class="sx-row__hit" data-hit hidden></span></span>
+  <span class="sx-row__ref">Matthew 2:19–23</span>
+  <span class="sx-row__by">Kesis Yosef Semegn</span>
+  <span class="sx-row__len">10 min</span>
+</a>
+<a class="sx-row" href="2026-01-11-the-wise-men-and-the-star.html" data-slug="2026-01-11-the-wise-men-and-the-star" data-tags="matthew" data-search="the wise men and the star kesis yosef semegn matthew 2:1–13 matthew matthew 2:1-13 shows the wise men following the star to worship christ, while herod reveals the danger of false worship and hardened hearts." data-iso="2026-01-11" data-thumb="https://i.ytimg.com/vi/puqh89DuJv0/sddefault.jpg">
+  <span class="sx-row__media"><img src="https://i.ytimg.com/vi/puqh89DuJv0/sddefault.jpg" alt="" loading="lazy" decoding="async"></span>
+  <span class="sx-row__date"><b>Jan 11</b> 2026<span class="geez" lang="am" data-eth></span></span>
+  <span class="sx-row__main"><span class="sx-row__title">The Wise Men and the Star</span><span class="sx-row__hit" data-hit hidden></span></span>
+  <span class="sx-row__ref">Matthew 2:1–13</span>
+  <span class="sx-row__by">Kesis Yosef Semegn</span>
+  <span class="sx-row__len">14 min</span>
+</a>
+<a class="sx-row" href="2026-01-04-the-good-shepherd-and-his-sheep.html" data-slug="2026-01-04-the-good-shepherd-and-his-sheep" data-tags="john" data-search="the good shepherd and his sheep deacon wosen asfaw john 10:1–14 john john 10 reveals christ as the good shepherd who knows his sheep, calls them by name, and leads them by his voice." data-iso="2026-01-04" data-thumb="https://i.ytimg.com/vi/AIj_52xJ3to/sddefault.jpg">
+  <span class="sx-row__media"><img src="https://i.ytimg.com/vi/AIj_52xJ3to/sddefault.jpg" alt="" loading="lazy" decoding="async"></span>
+  <span class="sx-row__date"><b>Jan 4</b> 2026<span class="geez" lang="am" data-eth></span></span>
+  <span class="sx-row__main"><span class="sx-row__title">The Good Shepherd and His Sheep</span><span class="sx-row__hit" data-hit hidden></span></span>
+  <span class="sx-row__ref">John 10:1–14</span>
+  <span class="sx-row__by">Deacon Wosen Asfaw</span>
+  <span class="sx-row__len">15 min</span>
+</a>
+<a class="sx-row" href="2025-12-07-the-man-born-blind.html" data-slug="2025-12-07-the-man-born-blind" data-tags="john" data-search="the man born blind deacon wosen asfaw john 9:1–41 john john 9 shifts the question from blame to god&#x27;s work as christ heals the man born blind and exposes spiritual blindness." data-iso="2025-12-07" data-thumb="https://i.ytimg.com/vi/WntOCoYuF6Y/sddefault.jpg">
+  <span class="sx-row__media"><img src="https://i.ytimg.com/vi/WntOCoYuF6Y/sddefault.jpg" alt="" loading="lazy" decoding="async"></span>
+  <span class="sx-row__date"><b>Dec 7</b> 2025<span class="geez" lang="am" data-eth></span></span>
+  <span class="sx-row__main"><span class="sx-row__title">The Man Born Blind</span><span class="sx-row__hit" data-hit hidden></span></span>
+  <span class="sx-row__ref">John 9:1–41</span>
+  <span class="sx-row__by">Deacon Wosen Asfaw</span>
+  <span class="sx-row__len">16 min</span>
+</a>
+<a class="sx-row" href="2025-11-30-the-rejected-stone-and-the-cornerstone.html" data-slug="2025-11-30-the-rejected-stone-and-the-cornerstone" data-tags="matthew" data-search="the rejected stone and the cornerstone deacon yosyas assefa matthew 21:42–46 matthew matthew 21:42-46 presents christ as the rejected stone who becomes the cornerstone, calling us to build on him with humility and fruitfulness." data-iso="2025-11-30" data-thumb="https://i.ytimg.com/vi/Xq9-H-aXC_0/sddefault.jpg">
+  <span class="sx-row__media"><img src="https://i.ytimg.com/vi/Xq9-H-aXC_0/sddefault.jpg" alt="" loading="lazy" decoding="async"></span>
+  <span class="sx-row__date"><b>Nov 30</b> 2025<span class="geez" lang="am" data-eth></span></span>
+  <span class="sx-row__main"><span class="sx-row__title">The Rejected Stone and the Cornerstone</span><span class="sx-row__hit" data-hit hidden></span></span>
+  <span class="sx-row__ref">Matthew 21:42–46</span>
+  <span class="sx-row__by">Deacon Yosyas Assefa</span>
+  <span class="sx-row__len">11 min</span>
+</a>
+<!-- sermons:cards:end -->
+      </div>
+      <p class="sx-empty" data-sermon-empty hidden>Nothing matches that yet. Try a preacher’s name, a book like John, or a word such as “shepherd”.</p>
+    </div>
+    <div class="sx-peek" aria-hidden="true"><img alt=""></div>
+  </section>
 
-        <!-- Scroll Indicator -->
-        <div class="absolute bottom-12 left-1/2 -translate-x-1/2 animate-bounce text-white/30">
-            <i data-lucide="arrow-down" class="w-6 h-6"></i>
-        </div>
-    </header>
+</main>
 
-    <!-- Latest Sermon Player -->
-    <section id="latest" class="py-24 bg-brand-charcoal text-white border-b border-white/5">
-        <div class="max-w-7xl mx-auto px-6 md:px-12">
-            
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                <!-- Video Area -->
-	                <div class="lg:col-span-8">
-	                    <div class="relative aspect-video bg-black rounded-2xl overflow-hidden shadow-2xl border border-white/10">
-	                        <iframe
-	                            class="w-full h-full"
-	                            src="https://www.youtube.com/embed/hu8VvRs6oXU"
-	                            title="Sunday Sermon - Gospel of John 2:13-25 by Deacon Alazar"
-	                            frameborder="0"
-	                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-	                            referrerpolicy="strict-origin-when-cross-origin"
-	                            allowfullscreen>
-	                        </iframe>
-                    </div>
-                </div>
-
-                <!-- Info Area -->
-	                <div class="lg:col-span-4 flex flex-col justify-center h-full">
-	                    <span class="text-brand-red text-xs font-bold uppercase tracking-widest mb-4">Latest Message</span>
-	                    <h2 class="font-serif text-4xl mb-4">Mukrab: The Temple Within</h2>
-	                    <p class="text-white/60 text-lg leading-relaxed mb-6">
-	                        John 2:13-25 points us to Christ cleansing the temple and to our calling, by Baptism, to keep the temple of our bodies holy through fasting and the sacraments.
-	                    </p>
-                    
-	                    <div class="flex items-center gap-4 text-sm text-white/40 mb-8 border-y border-white/10 py-4">
-	                        <div class="flex items-center gap-2">
-	                            <i data-lucide="calendar" class="w-4 h-4"></i> Mar 1, 2026
-	                        </div>
-	                        <div class="flex items-center gap-2">
-	                            <i data-lucide="user" class="w-4 h-4"></i> Deacon Alazar
-	                        </div>
-	                    </div>
-
-	                    <div class="flex flex-col gap-3">
-	                        <a href="2026-03-01-mukrab-the-temple-within.html#notes" class="flex items-center justify-between w-full p-4 rounded-xl bg-white/5 hover:bg-white/10 transition-colors border border-white/5 text-left group">
-	                            <div class="flex items-center gap-3">
-	                                <i data-lucide="file-text" class="w-5 h-5 text-brand-red"></i>
-	                                <span class="font-bold text-sm">Sermon Notes</span>
-	                            </div>
-	                            <i data-lucide="arrow-right" class="w-4 h-4 text-white/30 group-hover:text-white transition-colors"></i>
-	                        </a>
-	                        <a href="https://youtu.be/hu8VvRs6oXU" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between w-full p-4 rounded-xl bg-white/5 hover:bg-white/10 transition-colors border border-white/5 text-left group">
-	                            <div class="flex items-center gap-3">
-	                                <i data-lucide="headphones" class="w-5 h-5 text-brand-red"></i>
-	                                <span class="font-bold text-sm">Watch on YouTube</span>
-	                            </div>
-                            <i data-lucide="external-link" class="w-4 h-4 text-white/30 group-hover:text-white transition-colors"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- Sermon Series (Dark Mode Grid) -->
-    <section id="archive" class="bg-brand-dark relative min-h-screen text-white">
-        
-        <!-- Filter Bar (Dark Mode) -->
-        <div id="filter-bar-container" class="sticky top-28 z-30 px-6 md:px-12 py-8 pointer-events-none transition-all duration-300">
-            <div class="max-w-fit mx-auto pointer-events-auto">
-                <div id="filter-inner" class="flex items-center justify-center bg-brand-charcoal/80 backdrop-blur-xl border border-white/10 shadow-xl shadow-black/20 rounded-full p-2 pr-2 transition-all duration-500 filter-container">
-                    
-                    <!-- Search -->
-                    <div class="relative group flex items-center h-10 transition-all duration-500" id="search-wrapper">
-                        <div class="absolute left-3 text-white/40 group-focus-within:text-brand-red transition-colors">
-                             <i data-lucide="search" class="w-4 h-4"></i>
-                        </div>
-                        <input type="text" id="sermon-search" placeholder="Search sermons..." 
-                            class="bg-transparent border-none text-sm text-white placeholder-white/40 focus:outline-none pl-9 pr-4 rounded-full h-full transition-all duration-500">
-                    </div>
-
-                    <!-- Separator -->
-                    <div class="h-6 w-px bg-white/10 transition-all duration-300" id="filter-separator"></div>
-
-                    <!-- Filters -->
-                    <div id="filter-buttons" class="flex items-center gap-1 overflow-hidden whitespace-nowrap transition-all duration-500">
-                        <button class="filter-btn active px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wide transition-all bg-white text-brand-dark shadow-sm" data-filter="all">All</button>
-                        <button class="filter-btn px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wide text-white/60 hover:bg-white/10 hover:text-white transition-all" data-filter="weekly-sunday">Weekly Sunday</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="max-w-7xl mx-auto px-6 md:px-12 pb-32">
-            
-            <div class="text-center mb-16">
-                <h2 class="font-serif text-4xl md:text-5xl text-white">Sermon Archive</h2>
-            </div>
-
-            <!-- Grid Layout -->
-	            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="sermon-list">
-	                
-	                <!-- Latest Weekly Sermon -->
-	                <div class="sermon-card group bg-brand-charcoal rounded-2xl border border-white/5 overflow-hidden hover:shadow-2xl hover:shadow-brand-red/10 transition-all duration-300 cursor-pointer flex flex-col" data-title="Mukrab: The Temple Within" data-speaker="Deacon Alazar" data-category="weekly-sunday">
-	                    <div class="aspect-[16/9] overflow-hidden relative">
-	                        <img src="https://i.ytimg.com/vi/hu8VvRs6oXU/hqdefault.jpg" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500" alt="Mukrab: The Temple Within">
-	                        <div class="absolute inset-0 bg-gradient-to-t from-brand-charcoal via-transparent to-transparent"></div>
-	                    </div>
-	                    <div class="p-6 md:p-8 flex-1 flex flex-col justify-between">
-	                        <div>
-	                            <h3 class="font-serif text-2xl text-white mb-2 group-hover:text-brand-red transition-colors">Mukrab: The Temple Within</h3>
-	                            <p class="text-white/40 text-xs font-bold uppercase tracking-wider mb-2">Mar 1, 2026</p>
-	                            <p class="text-white/50 text-xs font-bold uppercase tracking-wider mb-6">Deacon Alazar</p>
-	                        </div>
-	                        <a href="2026-03-01-mukrab-the-temple-within.html" class="inline-flex items-center text-xs font-bold uppercase tracking-widest text-white group-hover:text-brand-red transition-colors">
-	                            View Sermon <i data-lucide="arrow-right" class="w-3 h-3 ml-2 group-hover:translate-x-1 transition-transform"></i>
-	                        </a>
-	                    </div>
-	                </div>
-
-	                <div class="sermon-card group bg-brand-charcoal rounded-2xl border border-white/5 overflow-hidden hover:shadow-2xl hover:shadow-brand-red/10 transition-all duration-300 cursor-pointer flex flex-col" data-title="A Holy Fast" data-speaker="Deacon Yosef Simgen" data-category="weekly-sunday">
-	                    <div class="aspect-[16/9] overflow-hidden relative">
-	                        <img src="https://i.ytimg.com/vi/zEXbZ_Hf1sU/hqdefault.jpg" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500" alt="A Holy Fast">
-	                        <div class="absolute inset-0 bg-gradient-to-t from-brand-charcoal via-transparent to-transparent"></div>
-	                    </div>
-	                    <div class="p-6 md:p-8 flex-1 flex flex-col justify-between">
-	                        <div>
-	                            <h3 class="font-serif text-2xl text-white mb-2 group-hover:text-brand-red transition-colors">A Holy Fast</h3>
-	                            <p class="text-white/40 text-xs font-bold uppercase tracking-wider mb-2">Feb 22, 2026</p>
-	                            <p class="text-white/50 text-xs font-bold uppercase tracking-wider mb-6">Deacon Yosef Simgen</p>
-	                        </div>
-	                        <a href="2026-02-22-a-holy-fast.html" class="inline-flex items-center text-xs font-bold uppercase tracking-widest text-white group-hover:text-brand-red transition-colors">
-	                            View Sermon <i data-lucide="arrow-right" class="w-3 h-3 ml-2 group-hover:translate-x-1 transition-transform"></i>
-	                        </a>
-	                    </div>
-	                </div>
-
-	                <div class="sermon-card group bg-brand-charcoal rounded-2xl border border-white/5 overflow-hidden hover:shadow-2xl hover:shadow-brand-red/10 transition-all duration-300 cursor-pointer flex flex-col" data-title="From Egypt to Nazareth" data-speaker="Deacon Yosef Simgen" data-category="weekly-sunday">
-	                    <div class="aspect-[16/9] overflow-hidden relative">
-	                        <img src="https://i.ytimg.com/vi/CIBX8-ZjaFM/hqdefault.jpg" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500" alt="From Egypt to Nazareth">
-                        <div class="absolute inset-0 bg-gradient-to-t from-brand-charcoal via-transparent to-transparent"></div>
-                    </div>
-                    <div class="p-6 md:p-8 flex-1 flex flex-col justify-between">
-                        <div>
-                            <h3 class="font-serif text-2xl text-white mb-2 group-hover:text-brand-red transition-colors">From Egypt to Nazareth</h3>
-                            <p class="text-white/40 text-xs font-bold uppercase tracking-wider mb-2">Jan 18, 2026</p>
-                            <p class="text-white/50 text-xs font-bold uppercase tracking-wider mb-6">Deacon Yosef Simgen</p>
-                        </div>
-                        <a href="2026-01-18-matthew-2-19.html" class="inline-flex items-center text-xs font-bold uppercase tracking-widest text-white group-hover:text-brand-red transition-colors">
-                            View Sermon <i data-lucide="arrow-right" class="w-3 h-3 ml-2 group-hover:translate-x-1 transition-transform"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="sermon-card group bg-brand-charcoal rounded-2xl border border-white/5 overflow-hidden hover:shadow-2xl hover:shadow-brand-red/10 transition-all duration-300 cursor-pointer flex flex-col" data-title="The Wise Men and the Star" data-speaker="Deacon Yosef Simgen" data-category="weekly-sunday">
-                    <div class="aspect-[16/9] overflow-hidden relative">
-                        <img src="https://i.ytimg.com/vi/puqh89DuJv0/hqdefault.jpg" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500" alt="The Wise Men and the Star">
-                        <div class="absolute inset-0 bg-gradient-to-t from-brand-charcoal via-transparent to-transparent"></div>
-                    </div>
-                    <div class="p-6 md:p-8 flex-1 flex flex-col justify-between">
-                        <div>
-                            <h3 class="font-serif text-2xl text-white mb-2 group-hover:text-brand-red transition-colors">The Wise Men and the Star</h3>
-                            <p class="text-white/40 text-xs font-bold uppercase tracking-wider mb-2">Jan 11, 2026</p>
-                            <p class="text-white/50 text-xs font-bold uppercase tracking-wider mb-6">Deacon Yosef Simgen</p>
-                        </div>
-                        <a href="2026-01-11-the-wise-men-and-the-star.html" class="inline-flex items-center text-xs font-bold uppercase tracking-widest text-white group-hover:text-brand-red transition-colors">
-                            View Sermon <i data-lucide="arrow-right" class="w-3 h-3 ml-2 group-hover:translate-x-1 transition-transform"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="sermon-card group bg-brand-charcoal rounded-2xl border border-white/5 overflow-hidden hover:shadow-2xl hover:shadow-brand-red/10 transition-all duration-300 cursor-pointer flex flex-col" data-title="The Good Shepherd and His Sheep" data-speaker="Deacon Wosen Asfaw" data-category="weekly-sunday">
-                    <div class="aspect-[16/9] overflow-hidden relative">
-                        <img src="https://i.ytimg.com/vi/AIj_52xJ3to/hqdefault.jpg" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500" alt="The Good Shepherd and His Sheep">
-                        <div class="absolute inset-0 bg-gradient-to-t from-brand-charcoal via-transparent to-transparent"></div>
-                    </div>
-                    <div class="p-6 md:p-8 flex-1 flex flex-col justify-between">
-                        <div>
-                            <h3 class="font-serif text-2xl text-white mb-2 group-hover:text-brand-red transition-colors">The Good Shepherd and His Sheep</h3>
-                            <p class="text-white/40 text-xs font-bold uppercase tracking-wider mb-2">Jan 4, 2026</p>
-                            <p class="text-white/50 text-xs font-bold uppercase tracking-wider mb-6">Deacon Wosen Asfaw</p>
-                        </div>
-                        <a href="2026-01-04-the-good-shepherd-and-his-sheep.html" class="inline-flex items-center text-xs font-bold uppercase tracking-widest text-white group-hover:text-brand-red transition-colors">
-                            View Sermon <i data-lucide="arrow-right" class="w-3 h-3 ml-2 group-hover:translate-x-1 transition-transform"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="sermon-card group bg-brand-charcoal rounded-2xl border border-white/5 overflow-hidden hover:shadow-2xl hover:shadow-brand-red/10 transition-all duration-300 cursor-pointer flex flex-col" data-title="The Man Born Blind" data-speaker="Deacon Wosen Asfaw" data-category="weekly-sunday">
-                    <div class="aspect-[16/9] overflow-hidden relative">
-                        <img src="https://i.ytimg.com/vi/WntOCoYuF6Y/hqdefault.jpg" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500" alt="The Man Born Blind">
-                        <div class="absolute inset-0 bg-gradient-to-t from-brand-charcoal via-transparent to-transparent"></div>
-                    </div>
-                    <div class="p-6 md:p-8 flex-1 flex flex-col justify-between">
-                        <div>
-                            <h3 class="font-serif text-2xl text-white mb-2 group-hover:text-brand-red transition-colors">The Man Born Blind</h3>
-                            <p class="text-white/40 text-xs font-bold uppercase tracking-wider mb-2">Dec 7, 2025</p>
-                            <p class="text-white/50 text-xs font-bold uppercase tracking-wider mb-6">Deacon Wosen Asfaw</p>
-                        </div>
-                        <a href="2025-12-07-the-man-born-blind.html" class="inline-flex items-center text-xs font-bold uppercase tracking-widest text-white group-hover:text-brand-red transition-colors">
-                            View Sermon <i data-lucide="arrow-right" class="w-3 h-3 ml-2 group-hover:translate-x-1 transition-transform"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="sermon-card group bg-brand-charcoal rounded-2xl border border-white/5 overflow-hidden hover:shadow-2xl hover:shadow-brand-red/10 transition-all duration-300 cursor-pointer flex flex-col" data-title="The Rejected Stone and the Cornerstone" data-speaker="Deacon Yosyas Assefa" data-category="weekly-sunday">
-                    <div class="aspect-[16/9] overflow-hidden relative">
-                        <img src="https://i.ytimg.com/vi/Xq9-H-aXC_0/hqdefault.jpg" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500" alt="The Rejected Stone and the Cornerstone">
-                        <div class="absolute inset-0 bg-gradient-to-t from-brand-charcoal via-transparent to-transparent"></div>
-                    </div>
-                    <div class="p-6 md:p-8 flex-1 flex flex-col justify-between">
-                        <div>
-                            <h3 class="font-serif text-2xl text-white mb-2 group-hover:text-brand-red transition-colors">The Rejected Stone and the Cornerstone</h3>
-                            <p class="text-white/40 text-xs font-bold uppercase tracking-wider mb-2">Nov 30, 2025</p>
-                            <p class="text-white/50 text-xs font-bold uppercase tracking-wider mb-6">Deacon Yosyas Assefa</p>
-                        </div>
-                        <a href="2025-11-30-the-rejected-stone-and-the-cornerstone.html" class="inline-flex items-center text-xs font-bold uppercase tracking-widest text-white group-hover:text-brand-red transition-colors">
-                            View Sermon <i data-lucide="arrow-right" class="w-3 h-3 ml-2 group-hover:translate-x-1 transition-transform"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="sermon-card bg-brand-charcoal rounded-2xl border border-white/5 p-8 flex flex-col justify-center" data-title="More Weekly Sermons" data-speaker="ATL Cathedral EOTC" data-category="weekly-sunday">
-                    <h3 class="font-serif text-2xl text-white mb-3">More Weekly Sermons</h3>
-                    <p class="text-white/60 text-sm leading-relaxed">
-                        New Sunday sermons are added weekly. Use this archive to open each week's page with summary notes and transcript.
-                    </p>
-                </div>
-
-            </div>
-
-	             <div class="text-center mt-12">
-	                <a href="https://youtu.be/hu8VvRs6oXU" target="_blank" rel="noopener noreferrer" class="inline-flex px-8 py-3 border border-white/20 rounded-full text-white font-bold text-xs uppercase tracking-widest hover:bg-white hover:text-brand-dark transition-colors">
-	                    Open Latest on YouTube
-	                </a>
-	            </div>
-        </div>
-    </section>
-
-    <!-- Podcast/Subscribe -->
-    <section class="py-24 bg-brand-red text-white text-center">
-        <div class="max-w-4xl mx-auto px-6">
-            <h2 class="font-serif text-4xl md:text-5xl mb-6">Take the Word with you.</h2>
-            <p class="text-white/80 text-lg mb-10">Subscribe to our podcast and listen to sermons on the go.</p>
-            <div class="flex flex-col sm:flex-row justify-center gap-4">
-                <a href="#" class="flex items-center justify-center gap-3 bg-white text-brand-red px-8 py-4 rounded-xl font-bold hover:bg-brand-dark hover:text-white transition-colors shadow-lg">
-                    <i data-lucide="mic" class="w-5 h-5"></i> Apple Podcasts
-                </a>
-                <a href="#" class="flex items-center justify-center gap-3 bg-brand-dark text-white px-8 py-4 rounded-xl font-bold hover:bg-white hover:text-brand-dark transition-colors shadow-lg">
-                    <i data-lucide="music" class="w-5 h-5"></i> Spotify
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer id="contact" class="bg-brand-dark text-brand-cream pt-24 pb-12 rounded-t-[3rem] mt-[-2rem] relative z-20">
-        <div class="max-w-7xl mx-auto px-6 md:px-12">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mb-20">
-                <div>
-                    <h2 class="font-serif text-6xl md:text-7xl mb-6">You belong<br><span class="text-white italic">here.</span></h2>
-                </div>
-                <div class="flex flex-col justify-end items-start md:items-end">
-                    <p class="text-brand-accent mb-6 max-w-sm md:text-right">Sign up for our weekly newsletter to stay updated on events, news, and inspiration.</p>
-                    <form class="flex w-full max-w-sm border-b border-white/20 pb-2">
-                        <input type="email" placeholder="Email Address" class="bg-transparent w-full outline-none placeholder-white/30 text-white">
-                        <button type="button" class="text-sm font-bold uppercase tracking-widest text-brand-red hover:text-white transition-colors">Send</button>
-                    </form>
-                </div>
-            </div>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 border-t border-white/10 pt-12">
-                <div>
-                    <h4 class="font-bold mb-4 text-white">Visit</h4>
-                    <p class="text-white/60 text-sm leading-relaxed">
-                        4575 Stonegate Industrial Blvd,<br>Stone Mountain, GA 30083<br>Sundays @ 10AM
-                    </p>
-                </div>
-                <div>
-                    <h4 class="font-bold mb-4 text-white">Connect</h4>
-                    <ul class="text-white/60 text-sm space-y-2">
-                        <li><a target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/aboeotc" class="hover:text-brand-red transition-colors">Instagram</a></li>
-                        <li><a target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/share/1Gqcz2eiwk/?mibextid=wwXIfr" class="hover:text-brand-red transition-colors">Facebook</a></li>
-                        <li><a target="_blank" rel="noopener noreferrer" href="https://youtube.com/@atlabo" class="hover:text-brand-red transition-colors">YouTube</a></li>
-                        <li><a href="../donate.html" class="hover:text-brand-red transition-colors">Donate</a></li>
-                        <li><a href="../contactus.html" class="hover:text-brand-red transition-colors">Contact Us</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="font-bold mb-4 text-white">Contact</h4>
-                    <p class="text-white/60 text-sm leading-relaxed">hello@atlabo.church<br>(555) 123-4567</p>
-                </div>
-                <div class="col-span-2 md:col-span-1 flex justify-start md:justify-end items-end">
-                    <p class="text-white/20 text-xs">© 2026 ATLABO Cathedral.</p>
-                </div>
-            </div>
-            
-            <!-- Footer Watermark -->
-            <div class="mt-20 pt-10 border-t border-white/5 flex justify-center items-center gap-0 select-none pointer-events-none">
-                 <span class="text-[12vw] leading-none font-serif font-bold text-white/5 tracking-tighter -mr-[1.8vw]">ATL</span>
-                 
-                 <!-- Cross Styled as Text -->
-                 <div class="w-[15vw] h-[20vw] flex items-center justify-center opacity-5">
-                    <!-- 
-                        CSS Filter Explanation:
-                        grayscale(100%): Removes original color
-                        contrast(1.5) & brightness(200%): Pushes the grey cross to white
-                        mix-blend-screen: Removes the black background
-                    -->
-                    <img src="../cross.png" class="w-full h-full object-contain scale-140 mix-blend-screen grayscale contrast-150 brightness-200" alt="Cross">
-                 </div>
-                 
-                 <span class="text-[12vw] leading-none font-serif font-bold text-white/5 tracking-tighter -ml-[1.8vw]">ABO</span>
-            </div>
-        </div>
-    </footer>
-
-    <script>
-        lucide.createIcons();
-        gsap.registerPlugin(ScrollTrigger, Flip);
-
-        // --- Navbar Color Logic (Index-style: transparent on hero, glass after scroll) ---
-        const nav = document.getElementById("navbar");
-        const menuBtn = document.getElementById("menu-btn");
-        
-        function updateNav() {
-            if (!nav || !menuBtn) return;
-            if (window.scrollY > 50) {
-                nav.classList.add("bg-white/80", "backdrop-blur-md", "py-4", "text-brand-dark");
-                nav.classList.remove("py-6", "text-brand-cream");
-            } else {
-                nav.classList.remove("bg-white/80", "backdrop-blur-md", "py-4", "text-brand-dark");
-                nav.classList.add("py-6", "text-brand-cream");
-            }
-        }
-        window.addEventListener("scroll", updateNav, { passive: true });
-        updateNav();
-
-        // --- Animations ---
-        gsap.utils.toArray('.gsap-fade-up').forEach(element => {
-            gsap.from(element, {
-                scrollTrigger: { trigger: element, start: "top 85%" },
-                y: 40, opacity: 0, duration: 1, ease: "power3.out"
-            });
-        });
-        
-        gsap.to(".parallax-img", {
-            scrollTrigger: {
-                trigger: "header",
-                start: "top top",
-                end: "bottom top",
-                scrub: true
-            },
-            y: 50,
-            ease: "none"
-        });
-
-        // --- Sticky Filter Logic (Collapse/Expand) ---
-        const filterBarContainer = document.getElementById('filter-bar-container');
-        const filterInner = document.getElementById('filter-inner');
-        
-        if (filterBarContainer && filterInner) {
-            window.addEventListener('scroll', () => {
-                const rect = filterBarContainer.getBoundingClientRect();
-                const isSticky = rect.top <= 114; 
-                
-                if (isSticky) {
-                    filterInner.classList.add('collapsed');
-                } else {
-                    filterInner.classList.remove('collapsed');
-                }
-            });
-        }
-
-        // --- Search Logic (Simple Filter) ---
-        const searchInput = document.getElementById('sermon-search');
-        const items = document.querySelectorAll('.sermon-card');
-        const filterButtons = document.querySelectorAll('.filter-btn');
-        let activeSermonFilter = 'all';
-
-        function setActiveFilterButton(nextFilter) {
-            filterButtons.forEach(btn => {
-                const isActive = btn.dataset.filter === nextFilter;
-                btn.classList.toggle('active', isActive);
-                btn.classList.toggle('bg-white', isActive);
-                btn.classList.toggle('text-brand-dark', isActive);
-                btn.classList.toggle('shadow-sm', isActive);
-                btn.classList.toggle('text-white/60', !isActive);
-            });
-        }
-
-        function applyArchiveFilters() {
-            const term = (searchInput?.value || '').toLowerCase().trim();
-
-            items.forEach(item => {
-                const title = (item.getAttribute('data-title') || '').toLowerCase();
-                const speaker = (item.getAttribute('data-speaker') || '').toLowerCase();
-                const category = (item.getAttribute('data-category') || 'uncategorized').toLowerCase();
-
-                const matchesSearch = !term || title.includes(term) || speaker.includes(term);
-                const matchesCategory = activeSermonFilter === 'all' || category === activeSermonFilter;
-
-                item.style.display = (matchesSearch && matchesCategory) ? 'flex' : 'none';
-            });
-        }
-
-        filterButtons.forEach(btn => {
-            btn.addEventListener('click', () => {
-                activeSermonFilter = btn.dataset.filter || 'all';
-                setActiveFilterButton(activeSermonFilter);
-                applyArchiveFilters();
-            });
-        });
-
-	        if (searchInput) {
-	            searchInput.addEventListener('input', applyArchiveFilters);
-	        }
-	        applyArchiveFilters();
-
-	        // --- Make Sermon Cards Clickable ---
-	        // Clicking anywhere on a card should open its sermon page (not only the "View Sermon" link).
-	        items.forEach((card) => {
-	            const link = card.querySelector('a[href]');
-	            if (!link) return;
-
-	            card.setAttribute('role', 'link');
-	            card.tabIndex = 0;
-
-	            function navigateToCardLink() {
-	                const href = link.getAttribute('href');
-	                if (!href) return;
-	                window.location.href = href;
-	            }
-
-	            card.addEventListener('click', (e) => {
-	                // Allow native link/button interactions without double-handling.
-	                if (e.target && e.target.closest && e.target.closest('a,button,input,textarea,select,label')) return;
-	                navigateToCardLink();
-	            });
-
-	            card.addEventListener('keydown', (e) => {
-	                if (e.key === 'Enter' || e.key === ' ') {
-	                    e.preventDefault();
-	                    navigateToCardLink();
-	                }
-	            });
-	        });
-
-	        // --- Menu Logic ---
-	        const closeMenuBtn = document.getElementById('close-menu-btn');
-	        const mobileMenu = document.getElementById('mobile-menu');
-        const mobileLinks = document.querySelectorAll('.mobile-link');
-        let isMenuOpen = false;
-        requestAnimationFrame(() => mobileMenu?.classList.remove('invisible'));
-
-        function openMenu() {
-            if (!mobileMenu) return;
-            isMenuOpen = true;
-            mobileMenu.removeAttribute("data-preload");
-            mobileMenu.style.pointerEvents = "auto";
-            mobileMenu.removeAttribute("data-preload");
-            mobileMenu.style.pointerEvents = "auto";
-mobileMenu.classList.remove('invisible');
-mobileMenu.classList.remove('translate-x-full');
-            document.body.classList.add('overflow-hidden');
-            document.documentElement.classList.add('overflow-hidden');
-
-            const bigLinks = mobileMenu.querySelectorAll('.menu-item-lg');
-            const colLinks = mobileMenu.querySelectorAll('.menu-col');
-            const allItems = [...bigLinks, ...colLinks];
-
-            if (typeof gsap !== 'undefined') {
-                gsap.fromTo(allItems.length ? allItems : mobileLinks,
-                    { y: 30, opacity: 0 },
-                    { y: 0, opacity: 1, duration: 0.6, stagger: 0.05, delay: 0.2, ease: "power2.out" }
-                );
-            }
-        }
-        function closeMenu() {
-            isMenuOpen = false;
-            mobileMenu.classList.add('translate-x-full');
-            document.body.classList.remove('overflow-hidden');
-            document.documentElement.classList.remove('overflow-hidden');
-            updateNav();
-        }
-        if (menuBtn) menuBtn.addEventListener('click', openMenu);
-        if (closeMenuBtn) closeMenuBtn.addEventListener('click', closeMenu);
-        mobileLinks.forEach(link => link.addEventListener('click', closeMenu));
-
-        // --- Custom Cursor ---
-        const cursorDot = document.querySelector('.cursor-dot');
-        const cursorOutline = document.querySelector('.cursor-outline');
-        if (cursorDot && cursorOutline) {
-            window.addEventListener('mousemove', (e) => {
-                cursorDot.style.left = `${e.clientX}px`; cursorDot.style.top = `${e.clientY}px`;
-                gsap.to(cursorOutline, { x: e.clientX, y: e.clientY, duration: 0.15 });
-            });
-            document.querySelectorAll('a, button, .filter-btn, .sermon-card').forEach(el => {
-                el.addEventListener('mouseenter', () => gsap.to(cursorOutline, { scale: 1.5, opacity: 0.5 }));
-                el.addEventListener('mouseleave', () => gsap.to(cursorOutline, { scale: 1, opacity: 1 }));
-            });
-        }
-
-    </script>
+<!-- chrome:footer -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-cta">
+      <h2 data-split>Worship with us this Sunday.</h2>
+      <div class="row">
+        <a class="btn btn--light" href="../contactus.html"><span class="btn__roll"><span>Visit us</span></span></a>
+        <a class="btn btn--outline" href="https://youtube.com/@atlabo" target="_blank" rel="noopener"><span class="btn__roll"><span>Watch live</span></span></a>
+      </div>
+    </div>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html" aria-label="ATLABO home"><span class="brand__cross" aria-hidden="true"></span><span>ATLABO</span></a>
+        <span class="geez" lang="am">መካነ ሕይወት አቡነ ገብረ መንፈስ ቅዱስ ካቴድራል</span>
+        <p>Mekane Hiwot Abune Gebre Menfes Kidus Cathedral, a parish of the Ethiopian Orthodox Tewahedo Church serving Atlanta since 2010.</p>
+      </div>
+      <div>
+        <h3>Visit</h3>
+        <p>4575 Stonegate Industrial Blvd<br>Stone Mountain, GA 30083</p>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=4575+Stonegate+Industrial+Blvd+Stone+Mountain+GA+30083" target="_blank" rel="noopener">Get directions</a>
+        <a href="../services.html#times">Service times</a>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <a href="../aboutus.html">About</a>
+        <a href="../services.html">Services</a>
+        <a href="../sermons/sermons.html">Sermons</a>
+        <a href="../gallery/gallery.html">Gallery</a>
+        <a href="../blog/blog.html">Blog</a>
+        <a href="../donate.html">Give</a>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <a href="tel:+16786093682">(678) 609-3682</a>
+        <a href="mailto:pr@atlantaabo.org">pr@atlantaabo.org</a>
+        <a href="../contactus.html#message">Send a message</a>
+        <div style="margin-top:14px"><div class="socials">
+        <a href="https://youtube.com/@atlabo" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15.1V8.9L15.5 12l-5.8 3.1Z"/></svg></a>
+        <a href="https://www.facebook.com/share/1Gqcz2eiwk/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3a21 21 0 0 0-2.3-.1c-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1Z"/></svg></a>
+        <a href="https://www.instagram.com/aboeotc" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a>
+      </div></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Mekane Hiwot Abune Gebre Menfes Kidus Cathedral EOTC</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </div>
+  <div class="wordmark" aria-hidden="true"><div class="wordmark__inner">ATL<span class="wordmark__cross"></span>ABO</div></div>
+</footer>
+<!-- /chrome:footer -->
+<!-- chrome:scripts -->
+<script src="../assets/js/liturgical.js" defer></script>
+<script src="../assets/js/atlabo.js" defer></script>
+<!-- /chrome:scripts -->
+<script src="../assets/js/sermons.js" defer></script>
 </body>
 </html>

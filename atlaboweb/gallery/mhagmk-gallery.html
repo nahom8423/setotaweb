@@ -1,639 +1,421 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" data-base="../">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#F4F2EE">
-    <link rel="icon" type="image/png" href="../atlabologo.png">
-    <link rel="apple-touch-icon" href="../atlabologo.png">
-    <style>
-        /* Prevent first-paint menu flash before Tailwind loads */
-        #mobile-menu[data-preload="1"] {
-            visibility: hidden;
-            transform: translateX(100%);
-            transition: none !important;
-            pointer-events: none;
-        }
-    </style>
-    <title>ATLABO | Mekane Hiwot Abune Gebre Menfes Kidus Cathedral EOTC</title>
-    
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- GSAP for Animations -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-
-    <!-- Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            dark: '#1a1a1a',
-                            charcoal: '#2D2D2D',
-                            cream: '#F4F2EE',
-                            red: '#85151C',
-                            accent: '#A69B8F'
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['DM Sans', 'sans-serif'],
-                        serif: ['Playfair Display', 'serif'],
-                    },
-                    backgroundImage: {
-                        'grain': "url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22 opacity=%220.05%22/%3E%3C/svg%3E')",
-                    }
-                }
-            }
-        }
-    </script>
-
-    <style>
-        /* Smooth Custom Scrollbar */
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #F4F2EE; }
-        ::-webkit-scrollbar-thumb { background: #85151C; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #600f14; }
-
-
-        @media (pointer: coarse) {
-            ::-webkit-scrollbar { width: 12px; height: 12px; }
-            ::-webkit-scrollbar-thumb { border: 3px solid transparent; background-clip: padding-box; }
-        }
-        body { background-color: #F4F2EE; color: #1a1a1a; overflow-x: hidden; }
-
-        /* Custom Cursor */
-        .cursor-dot, .cursor-outline {
-            position: fixed; top: 0; left: 0;
-            transform: translate(-50%, -50%); border-radius: 50%;
-            z-index: 9999; pointer-events: none;
-        }
-        .cursor-dot { width: 8px; height: 8px; background-color: #85151C; }
-        .cursor-outline { width: 40px; height: 40px; border: 1px solid #85151C; transition: width 0.2s, height 0.2s; }
-        
-        .nav-link { position: relative; }
-        .nav-link::after {
-            content: ''; position: absolute; width: 0; height: 1px;
-            bottom: -4px; left: 0; background-color: currentColor;
-            transition: width 0.3s ease;
-        }
-        .nav-link:hover::after { width: 100%; }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- album:meta:start -->
+<title>Cathedral Highlights · Gallery · ATLABO Cathedral</title>
+<meta name="description" content="Moments from services and feasts at the cathedral.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cathedral Highlights · ATLABO Cathedral">
+<meta property="og:description" content="Moments from services and feasts at the cathedral.">
+<meta property="og:image" content="mhagmk-photo-download-1of1/Highlights/0A3F1568-A912-472A-82DE-FC5CED64657B.jpeg">
+<!-- album:meta:end -->
+<meta name="twitter:card" content="summary_large_image">
+<!-- chrome:head -->
+<link rel="icon" type="image/png" href="../atlabologo.png">
+<link rel="apple-touch-icon" href="../atlabologo.png">
+<meta name="theme-color" content="#870016">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..900&amp;family=Noto+Sans+Ethiopic:wght@400..700&amp;family=Noto+Serif+Ethiopic:wght@500..700&amp;display=swap">
+<link rel="stylesheet" href="../assets/css/atlabo.css">
+<script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__atlabo)document.documentElement.classList.add("reveal-all")},3000);</script>
+<!-- /chrome:head -->
 </head>
-<body class="antialiased selection:bg-brand-red selection:text-white relative">
-
-    <!-- Grain Overlay -->
-    <div class="fixed inset-0 pointer-events-none z-50 opacity-40 bg-grain mix-blend-multiply"></div>
-
-    <!-- Custom Cursor -->
-    <div class="cursor-dot hidden md:block"></div>
-    <div class="cursor-outline hidden md:block"></div>
-
-    <!-- Navigation -->
-    <nav class="fixed w-full z-40 transition-all duration-300 py-6 px-6 md:px-12 flex justify-between items-center text-brand-cream" id="navbar">
-        <a href="../index.html" class="relative z-50 flex items-center gap-2">
-            <span class="sr-only">ATLABO Home</span>
-            <span class="w-9 h-9 rounded-full border border-white/30 bg-white/10 overflow-hidden flex-shrink-0">
-                <img src="../atlabologo.jpg" alt="ATLABO logo" class="w-full h-full object-cover">
-            </span>
-            <span class="text-2xl leading-none font-serif font-bold tracking-tighter">ATLABO.</span>
-        </a>
-
-        <div class="hidden md:flex gap-8 lg:gap-12 font-sans text-sm tracking-wide font-medium" id="nav-links">
-            <a href="../aboutus.html" class="nav-link hover:text-brand-red transition-colors">ABOUT</a>
-            <a href="../index.html#gatherings" class="nav-link hover:text-brand-red transition-colors">LIVE</a>
-            <a href="../sermons/sermons.html" class="nav-link hover:text-brand-red transition-colors">SERMONS</a>
-            <a href="../blog/blog.html" class="nav-link hover:text-brand-red transition-colors">BLOG</a>
-            <a href="gallery.html" class="nav-link active-link border-b border-brand-red text-brand-red">GALLERY</a>
-            <a href="../services.html" class="nav-link hover:text-brand-red transition-colors">SERVICES</a>
-            <a href="../donate.html" class="nav-link hover:text-brand-red transition-colors hidden lg:block">DONATE</a>
-            <a href="../contactus.html" class="nav-link hover:text-brand-red transition-colors">VISIT</a>
-        </div>
-
-        <button id="menu-btn" class="z-50 relative group w-8 h-6 flex flex-col justify-between cursor-pointer">
-            <span class="w-full h-[2px] bg-current transition-all duration-300 origin-right group-hover:-translate-x-1"></span>
-            <span class="w-full h-[2px] bg-current transition-all duration-300 group-hover:w-3/4 ml-auto"></span>
-            <span class="w-full h-[2px] bg-current transition-all duration-300 origin-right group-hover:-translate-x-1"></span>
-        </button>
+<body data-page="gallery">
+<!-- chrome:header -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" id="top">
+  <div class="container site-header__inner">
+    <a class="brand" href="../index.html" aria-label="ATLABO home">
+      <span class="brand__cross" aria-hidden="true"></span>
+      <span>ATLABO</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../contactus.html" data-nav="visit">Visit us</a>
+      <a href="../aboutus.html" data-nav="about">About</a>
+      <a href="../services.html" data-nav="services">Services</a>
+      <a href="../sermons/sermons.html" data-nav="sermons">Sermons</a>
+      <a href="../gallery/gallery.html" data-nav="gallery" aria-current="page">Gallery</a>
+      <a href="../blog/blog.html" data-nav="blog">Blog</a>
     </nav>
-
-    <!-- Mobile Menu Overlay -->
-        <div id="mobile-menu" data-preload="1" class="fixed inset-0 bg-brand-cream z-[60] transform translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] overflow-y-auto lg:overflow-y-hidden flex flex-col invisible">
-        <div class="flex justify-between items-center p-6 md:p-12 sticky top-0 bg-brand-cream/95 backdrop-blur-sm z-10">
-            <a href="../index.html" class="text-2xl font-serif font-bold tracking-tighter text-brand-dark">ATLABO.</a>
-            <button id="close-menu-btn" class="p-2 group cursor-pointer">
-                <i data-lucide="x" class="w-10 h-10 text-brand-dark group-hover:text-brand-red rotate-0 group-hover:rotate-90 transition-all duration-300"></i>
-            </button>
-        </div>
-
-        <div class="flex-1 px-6 md:px-12 pb-10 md:pb-12 lg:pb-0 max-w-[1600px] w-full mx-auto flex flex-col justify-center lg:justify-start lg:pt-6">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24">
-                <div class="lg:col-span-5 flex flex-col gap-4 md:gap-6">
-                    <a href="../aboutus.html" class="menu-item-lg mobile-link font-serif text-5xl md:text-6xl xl:text-7xl text-brand-dark hover:text-brand-red transition-colors">About Us</a>
-                    <a href="../services.html" class="menu-item-lg mobile-link font-serif text-5xl md:text-6xl xl:text-7xl text-brand-dark hover:text-brand-red transition-colors">Services</a>
-                    <a href="../sermons/sermons.html" class="menu-item-lg mobile-link font-serif text-5xl md:text-6xl xl:text-7xl text-brand-dark hover:text-brand-red transition-colors">Sermons</a>
-                    <a href="../blog/blog.html" class="menu-item-lg mobile-link font-serif text-5xl md:text-6xl xl:text-7xl text-brand-dark hover:text-brand-red transition-colors">Blog</a>
-                    <a href="../gallery/gallery.html" class="menu-item-lg mobile-link font-serif text-5xl md:text-6xl xl:text-7xl text-brand-dark hover:text-brand-red transition-colors">Gallery</a>
-                </div>
-
-                <div class="lg:col-span-7 pt-4 border-t border-brand-dark/10 lg:border-t-0 lg:pl-12">
-                    <div class="grid grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-12">
-                        <div class="space-y-4 menu-col">
-                            <h4 class="font-bold uppercase tracking-widest text-xs text-brand-red mb-2">About</h4>
-                            <a href="../aboutus.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">Our Story</a>
-                            <a href="../aboutus.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">Leadership</a>
-                            <a href="../aboutus.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">Beliefs</a>
-                        </div>
-
-                        <div class="space-y-4 menu-col">
-                            <h4 class="font-bold uppercase tracking-widest text-xs text-brand-red mb-2">Connect</h4>
-                            <a href="../contactus.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">Contact Us</a>
-                            <a href="../services.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">Ministries</a>
-                            <a href="../services.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">Calendar</a>
-                        </div>
-
-                        <div class="space-y-4 menu-col">
-                            <h4 class="font-bold uppercase tracking-widest text-xs text-brand-red mb-2">Resources</h4>
-                            <a href="../sermons/sermons.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">Sermon Archive</a>
-                            <a href="../blog/blog.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">The Blog</a>
-                            <a href="../gallery/gallery.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">Gallery</a>
-                        </div>
-
-                        <div class="col-span-2 md:col-span-3 mt-4 border-t border-brand-dark/10 pt-8 menu-col">
-                             <div class="flex flex-col md:flex-row justify-between gap-8">
-                                 <div>
-                                     <p class="font-bold text-brand-dark mb-1 font-serif text-lg">4575 Stonegate Industrial Blvd</p>
-                                     <p class="text-brand-dark/60 text-sm">Stone Mountain, GA 30083</p>
-                                 </div>
-                                 <div>
-                                     <p class="font-bold text-brand-dark mb-1 font-serif text-lg">Contact</p>
-                                     <p class="text-brand-dark/60 text-sm">hello@atlabo.church</p>
-                                     <p class="text-brand-dark/60 text-sm">(555) 123-4567</p>
-                                 </div>
-                                 <div class="flex gap-4">
-                                     <a target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/aboeotc" class="w-12 h-12 rounded-full border border-brand-dark/20 flex items-center justify-center text-brand-dark hover:bg-brand-red hover:border-brand-red hover:text-white transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i>
-                                     </a>
-                                     <a target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/share/1Gqcz2eiwk/?mibextid=wwXIfr" class="w-12 h-12 rounded-full border border-brand-dark/20 flex items-center justify-center text-brand-dark hover:bg-brand-red hover:border-brand-red hover:text-white transition-colors"><i data-lucide="facebook" class="w-5 h-5"></i>
-                                     </a>
-                                     <a target="_blank" rel="noopener noreferrer" href="https://youtube.com/@atlabo" class="w-12 h-12 rounded-full border border-brand-dark/20 flex items-center justify-center text-brand-dark hover:bg-brand-red hover:border-brand-red hover:text-white transition-colors"><i data-lucide="youtube" class="w-5 h-5"></i>
-                                     </a>
-                                 </div>
-                             </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <div class="header-actions">
+      <a class="btn btn--outline btn--sm" href="../donate.html" data-nav="give"><span class="btn__roll"><span>Give</span></span></a>
+      <button class="menu-btn" type="button" data-menu-open aria-controls="menu" aria-expanded="false" aria-label="Open menu">
+        <span class="menu-btn__lines" aria-hidden="true"></span>
+      </button>
     </div>
+  </div>
+</header>
+<div class="menu-scrim" data-menu-scrim aria-hidden="true"></div>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Site menu" aria-hidden="true">
+  <div class="menu__top">
+    <p class="menu__status" data-today><span class="status__dot" aria-hidden="true"></span><span data-today-next>Sunday Divine Liturgy, 5:00 – 11:00 AM</span></p>
+    <button class="menu-close" type="button" data-menu-close aria-label="Close menu"><span class="menu-btn__lines" aria-hidden="true"></span></button>
+  </div>
+  <nav class="menu__primary" aria-label="Menu">
+    <a href="../contactus.html" data-nav="visit" style="--i:0">Visit us</a>
+    <a href="../aboutus.html" data-nav="about" style="--i:1">About</a>
+    <a href="../services.html" data-nav="services" style="--i:2">Services</a>
+    <a href="../sermons/sermons.html" data-nav="sermons" style="--i:3">Sermons</a>
+    <a href="../gallery/gallery.html" data-nav="gallery" aria-current="page" style="--i:4">Gallery</a>
+    <a href="../blog/blog.html" data-nav="blog" style="--i:5">Blog</a>
+  </nav>
+  <div class="menu__links" style="--i:6">
+    <a href="../services.html#times">Service times</a>
+    <a href="../services.html#calendar">Liturgical calendar</a>
+    <a href="../sundayschool/index.html">Sunday School</a>
+    <a href="../services.html#sacraments">Sacraments</a>
+  </div>
+  <div class="menu__ctas" style="--i:7">
+    <a class="btn btn--light" href="../donate.html"><span class="btn__roll"><span>Give</span></span></a>
+    <a class="btn btn--glass" href="https://youtube.com/@atlabo" target="_blank" rel="noopener"><span class="btn__roll"><span>Watch live</span></span></a>
+  </div>
+  <div class="menu__foot" style="--i:8">
+    <p><a href="https://www.google.com/maps/search/?api=1&amp;query=4575+Stonegate+Industrial+Blvd+Stone+Mountain+GA+30083" target="_blank" rel="noopener">4575 Stonegate Industrial Blvd<br>Stone Mountain, GA 30083</a></p>
+    <div class="socials">
+        <a href="https://youtube.com/@atlabo" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15.1V8.9L15.5 12l-5.8 3.1Z"/></svg></a>
+        <a href="https://www.facebook.com/share/1Gqcz2eiwk/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3a21 21 0 0 0-2.3-.1c-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1Z"/></svg></a>
+        <a href="https://www.instagram.com/aboeotc" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a>
+      </div>
+  </div>
+</div>
+<!-- /chrome:header -->
 
-    <!-- Album Header -->
-    <header class="relative h-[60vh] min-h-[500px] flex flex-col justify-end px-6 md:px-12 pb-16 bg-brand-dark overflow-hidden">
-        <!-- Hero Image with Gradient -->
-        <div class="absolute inset-0 z-0">
-            <img id="album-hero-image" src="mhagmk-photo-download-1of1/Highlights/02AA45AB-CDF2-4C37-843C-DF44F7F17D90.jpeg" class="w-full h-full object-cover opacity-60 parallax-img" alt="mhagmk highlights">
-            <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/40 to-transparent"></div>
-        </div>
+<!--
+  Album page template. Every gallery/<page>.html is built from this file by
+    python3 tools/build_gallery.py
+  To change an album's title, date or description, edit its manifest.json and run the script.
+-->
+<main id="main">
 
-        <!-- Content -->
-        <div class="relative z-10 max-w-7xl mx-auto w-full gsap-fade-up">
-            <a href="gallery.html" class="inline-flex items-center gap-2 text-white/60 hover:text-brand-red transition-colors mb-6 text-sm font-bold uppercase tracking-widest">
-                <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Gallery
-            </a>
-            <div class="flex flex-col md:flex-row justify-between items-end gap-8">
-                <div>
-                    <h1 id="album-title" class="font-serif text-5xl md:text-6xl xl:text-7xl text-white mb-4">mhagmk highlights</h1>
-                    <p id="album-meta" class="text-white/60 text-lg">MHAGMK Collection &bull; <span id="album-photo-count">126</span> Photos</p>
-                </div>
-                <p id="album-description" class="text-white/80 max-w-md text-lg leading-relaxed md:text-right">
-                    Highlights from church gubaye on MHAGMK Collection. Photo credit: mareshots.
-                </p>
-            </div>
-        </div>
-    </header>
-
-    <!-- Photo Grid (Mosaic / Sharp Edges) -->
-    <section class="py-24 px-6 md:px-12 max-w-[1800px] mx-auto min-h-screen">
-        
-        <!-- Grid Layout: Uses CSS Grid for dynamic sizing -->
-        <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 auto-rows-[300px]" id="gallery-container">
-            <div class="col-span-full text-center py-12 text-brand-dark/50" id="gallery-loading">Loading photos...</div>
-        </div>
-    </section>
-
-    <!-- Photo Credit -->
-    <section id="photo-credit" data-scroll-target="photo-credit" class="bg-brand-charcoal py-24 text-center relative overflow-hidden">
-        <div class="absolute inset-0 opacity-20 group-hover:opacity-30 transition-opacity duration-700">
-            <img src="mhagmk-photo-download-1of1/Highlights/039EADE8-BA9D-4ED5-BE71-E1E73E5E2C76.jpeg" class="w-full h-full object-cover grayscale transition-all duration-700 scale-105">
-        </div>
-        <div class="relative z-10 max-w-4xl mx-auto px-6">
-            <p class="text-brand-red text-xs font-bold uppercase tracking-widest mb-4">Photo Credit</p>
-            <h2 id="album-credit-footer" class="font-serif text-5xl md:text-6xl xl:text-7xl text-white mb-6">mareshots</h2>
-            <p class="text-white/75 mb-8 text-lg">mhagmk highlights highlights</p>
-            <a href="gallery.html" class="inline-flex items-center gap-2 text-white border-b border-white/30 pb-1 hover:text-brand-red hover:border-brand-red transition-colors">
-                Back to Gallery <i data-lucide="arrow-right" class="w-4 h-4"></i>
-            </a>
-        </div>
-    </section>
-
-    <!-- Lightbox -->
-    <div id="lightbox" class="fixed inset-0 z-[100] bg-black/95 hidden flex flex-col justify-center items-center opacity-0 transition-opacity duration-300 backdrop-blur-sm">
-        <!-- Toolbar -->
-        <div class="absolute top-0 w-full p-6 flex justify-between items-center z-20">
-            <span id="lightbox-counter" class="text-white/50 font-sans text-sm tracking-widest">1 / 6</span>
-            <div class="flex gap-4">
-                 <!-- Download/Share could go here -->
-                <button id="lightbox-close" class="text-white hover:text-brand-red transition-colors p-2 rounded-full hover:bg-white/10">
-                    <i data-lucide="x" class="w-8 h-8"></i>
-                </button>
-            </div>
-        </div>
-
-        <!-- Main Image -->
-        <div class="relative w-full h-full flex justify-center items-center px-4 md:px-16">
-            <button id="lightbox-prev" class="absolute left-4 md:left-8 text-white hover:text-brand-red transition-colors p-4 hover:bg-white/10 rounded-full z-20">
-                <i data-lucide="chevron-left" class="w-10 h-10"></i>
-            </button>
-            
-            <img id="lightbox-img" src="" alt="Gallery View" class="max-w-full max-h-[85vh] object-contain shadow-2xl select-none">
-            
-            <button id="lightbox-next" class="absolute right-4 md:right-8 text-white hover:text-brand-red transition-colors p-4 hover:bg-white/10 rounded-full z-20">
-                <i data-lucide="chevron-right" class="w-10 h-10"></i>
-            </button>
-        </div>
+  <section class="phead" aria-label="Album">
+    <div class="container">
+<!-- album:head:start -->
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="gallery.html">Gallery</a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span>Cathedral Highlights</span></nav>
+      <p class="label" data-reveal>203 photos</p>
+      <h1 class="h1" data-split style="--d:.1s">Cathedral Highlights</h1>
+      <p class="lede measure" data-reveal style="--d:.3s">Moments from services and feasts at the cathedral.</p>
+      <p class="small muted album-credit" data-reveal style="--d:.4s">Photos by mareshots. Tap a photo to see it full size.</p>
+<!-- album:head:end -->
     </div>
+  </section>
 
-    <!-- Footer Container (Wrapper to fix corner gaps) -->
-    <div class="bg-brand-charcoal">
-        <footer id="contact" class="bg-brand-dark text-brand-cream pt-24 pb-12 rounded-t-[3rem] mt-[-2rem] relative z-20">
-        <div class="max-w-7xl mx-auto px-6 md:px-12">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mb-20">
-                <div>
-                    <h2 class="font-serif text-6xl md:text-7xl mb-6">You belong<br><span class="text-white italic">here.</span></h2>
-                </div>
-                <div class="flex flex-col justify-end items-start md:items-end">
-                    <p class="text-brand-accent mb-6 max-w-sm md:text-right">Sign up for our weekly newsletter to stay updated on events, news, and inspiration.</p>
-                    <form class="flex w-full max-w-sm border-b border-white/20 pb-2">
-                        <input type="email" placeholder="Email Address" class="bg-transparent w-full outline-none placeholder-white/30 text-white">
-                        <button type="button" class="text-sm font-bold uppercase tracking-widest text-brand-red hover:text-white transition-colors">Send</button>
-                    </form>
-                </div>
-            </div>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 border-t border-white/10 pt-12">
-                <div>
-                    <h4 class="font-bold mb-4 text-white">Visit</h4>
-                    <p class="text-white/60 text-sm leading-relaxed">
-                        4575 Stonegate Industrial Blvd,<br>Stone Mountain, GA 30083<br>Sundays @ 10AM
-                    </p>
-                </div>
-                <div>
-                    <h4 class="font-bold mb-4 text-white">Connect</h4>
-                    <ul class="text-white/60 text-sm space-y-2">
-                        <li><a target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/aboeotc" class="hover:text-brand-red transition-colors">Instagram</a></li>
-                        <li><a target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/share/1Gqcz2eiwk/?mibextid=wwXIfr" class="hover:text-brand-red transition-colors">Facebook</a></li>
-                        <li><a target="_blank" rel="noopener noreferrer" href="https://youtube.com/@atlabo" class="hover:text-brand-red transition-colors">YouTube</a></li>
-                        <li><a href="../donate.html" class="hover:text-brand-red transition-colors">Donate</a></li>
-                        <li><a href="../contactus.html" class="hover:text-brand-red transition-colors">Contact Us</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="font-bold mb-4 text-white">Contact</h4>
-                    <p class="text-white/60 text-sm leading-relaxed">hello@atlabo.church<br>(555) 123-4567</p>
-                </div>
-                <div class="col-span-2 md:col-span-1 flex justify-start md:justify-end items-end">
-                    <p class="text-white/20 text-xs">© 2026 ATLABO Cathedral.</p>
-                </div>
-            </div>
-            
-            <!-- Footer Watermark -->
-            <div class="mt-20 pt-10 border-t border-white/5 flex justify-center items-center gap-0 select-none pointer-events-none">
-                 <span class="text-[12vw] leading-none font-serif font-bold text-white/5 tracking-tighter -mr-[1.8vw]">ATL</span>
-                 
-                 <!-- Cross Styled as Text -->
-                 <div class="w-[15vw] h-[20vw] flex items-center justify-center opacity-5">
-                    <!-- 
-                        CSS Filter Explanation:
-                        grayscale(100%): Removes original color
-                        contrast(1.5) & brightness(200%): Pushes the grey cross to white
-                        mix-blend-screen: Removes the black background
-                    -->
-                    <img src="../cross.png" class="w-full h-full object-contain scale-140 mix-blend-screen grayscale contrast-150 brightness-200" alt="Cross">
-                 </div>
-                 
-                 <span class="text-[12vw] leading-none font-serif font-bold text-white/5 tracking-tighter -ml-[1.8vw]">ABO</span>
-            </div>
-        </div>
-    </footer>
+  <section class="section section--flush-top" aria-label="Photos">
+    <div class="container">
+<!-- album:grid:start -->
+<div class="masonry" data-album-grid data-title="Cathedral Highlights" data-credit="mareshots">
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/0A3F1568-A912-472A-82DE-FC5CED64657B.jpeg" aria-label="Photo 1 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/0A3F1568-A912-472A-82DE-FC5CED64657B.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/0AFA117F-76AC-424F-BDC6-9EFEF05B5278.jpeg" aria-label="Photo 2 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/0AFA117F-76AC-424F-BDC6-9EFEF05B5278.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/0B91790A-A8A1-4768-8102-90A56EBCDA3C.jpeg" aria-label="Photo 3 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/0B91790A-A8A1-4768-8102-90A56EBCDA3C.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/0D50E5FB-5A3F-4551-8AFD-E0C4D34602AF.jpeg" aria-label="Photo 4 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/0D50E5FB-5A3F-4551-8AFD-E0C4D34602AF.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/0D1429E2-8432-4196-89BE-50CB75BC984E.jpeg" aria-label="Photo 5 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/0D1429E2-8432-4196-89BE-50CB75BC984E.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/0E95A26B-6087-44DF-A736-B49E4A12A572.jpeg" aria-label="Photo 6 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/0E95A26B-6087-44DF-A736-B49E4A12A572.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/1BA78696-2817-4095-8622-477C56300746.jpeg" aria-label="Photo 7 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/1BA78696-2817-4095-8622-477C56300746.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/1F79DD8F-5AA5-4601-8368-CD03252D6361.jpeg" aria-label="Photo 8 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/1F79DD8F-5AA5-4601-8368-CD03252D6361.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/2A09306C-9026-4152-BF18-9D2223436FBD.jpeg" aria-label="Photo 9 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/2A09306C-9026-4152-BF18-9D2223436FBD.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/02AA45AB-CDF2-4C37-843C-DF44F7F17D90.jpeg" aria-label="Photo 10 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/02AA45AB-CDF2-4C37-843C-DF44F7F17D90.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/2C6FCEA4-9F6F-4D61-92FF-52DE262ADBC6.jpeg" aria-label="Photo 11 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/2C6FCEA4-9F6F-4D61-92FF-52DE262ADBC6.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/2D9F490B-F64D-4512-A773-27611694F802.jpeg" aria-label="Photo 12 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/2D9F490B-F64D-4512-A773-27611694F802.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/2F35F917-5755-4212-9530-F1B7317F8638.jpeg" aria-label="Photo 13 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/2F35F917-5755-4212-9530-F1B7317F8638.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/3A4F80EF-B9BC-4E43-85CF-BF5479362E99.jpeg" aria-label="Photo 14 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/3A4F80EF-B9BC-4E43-85CF-BF5479362E99.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/3A98E783-002E-4DF6-B551-6319A213FC42.jpeg" aria-label="Photo 15 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/3A98E783-002E-4DF6-B551-6319A213FC42.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/3B9E338D-8279-4CC6-8F9D-DCDCA16ECE8A.jpeg" aria-label="Photo 16 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/3B9E338D-8279-4CC6-8F9D-DCDCA16ECE8A.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/3DD3BC72-9865-41B1-8A87-D19FA07672EB.jpeg" aria-label="Photo 17 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/3DD3BC72-9865-41B1-8A87-D19FA07672EB.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/3E05C8D8-182B-45E7-97D8-569D8D165A76.jpeg" aria-label="Photo 18 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/3E05C8D8-182B-45E7-97D8-569D8D165A76.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/3E9D199C-80E4-4063-9B03-3908DA3CD00F.jpeg" aria-label="Photo 19 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/3E9D199C-80E4-4063-9B03-3908DA3CD00F.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/3E9417A6-FF7B-42CD-9239-DCDF70FF948E.jpeg" aria-label="Photo 20 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/3E9417A6-FF7B-42CD-9239-DCDF70FF948E.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/3FDA07C5-FF20-4349-BBFA-2A1EBDB331B8.jpeg" aria-label="Photo 21 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/3FDA07C5-FF20-4349-BBFA-2A1EBDB331B8.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/4A9F1670-573C-485C-8167-D6947F30B9A9.jpeg" aria-label="Photo 22 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/4A9F1670-573C-485C-8167-D6947F30B9A9.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/4DA366B7-3F24-4395-B56A-882BE15D9EB3.jpeg" aria-label="Photo 23 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/4DA366B7-3F24-4395-B56A-882BE15D9EB3.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/4F1569CA-14F1-4AF8-B0EA-7A0AE0845FB0.jpeg" aria-label="Photo 24 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/4F1569CA-14F1-4AF8-B0EA-7A0AE0845FB0.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/4FB0D071-7554-41B0-BD15-36D34B6D8F44.jpeg" aria-label="Photo 25 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/4FB0D071-7554-41B0-BD15-36D34B6D8F44.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/5BE0C3D9-C4AC-49B9-91F3-FC3B8348527A.jpeg" aria-label="Photo 26 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/5BE0C3D9-C4AC-49B9-91F3-FC3B8348527A.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/05ED2770-D497-4C82-9EB2-05A61735B49B.jpeg" aria-label="Photo 27 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/05ED2770-D497-4C82-9EB2-05A61735B49B.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/5F1E05CF-3212-472E-B42C-F8F3D4CB81F9.jpeg" aria-label="Photo 28 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/5F1E05CF-3212-472E-B42C-F8F3D4CB81F9.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/05F2F12B-4064-4298-A974-5F6CCCCA1E30.jpeg" aria-label="Photo 29 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/05F2F12B-4064-4298-A974-5F6CCCCA1E30.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/5F9EC3FE-AD01-4BE9-94AD-848169A7AFF7.jpeg" aria-label="Photo 30 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/5F9EC3FE-AD01-4BE9-94AD-848169A7AFF7.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/6A1EFAE8-EF9B-4340-87D4-CF968EDD9EDC.jpeg" aria-label="Photo 31 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/6A1EFAE8-EF9B-4340-87D4-CF968EDD9EDC.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/6B87FC7F-FBE6-4825-AE00-C7FC95D777CF.jpeg" aria-label="Photo 32 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/6B87FC7F-FBE6-4825-AE00-C7FC95D777CF.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/7D31CD3E-2263-4D31-BFDA-DA8F1602E1BE.jpeg" aria-label="Photo 33 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/7D31CD3E-2263-4D31-BFDA-DA8F1602E1BE.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/7D929F29-7702-4CBA-B356-4567331809E2.jpeg" aria-label="Photo 34 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/7D929F29-7702-4CBA-B356-4567331809E2.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/7DC8ED02-A3F9-4676-842D-FF5104BD72C1.jpeg" aria-label="Photo 35 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/7DC8ED02-A3F9-4676-842D-FF5104BD72C1.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/7EF2A474-4201-4B16-965E-166818325C07.jpeg" aria-label="Photo 36 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/7EF2A474-4201-4B16-965E-166818325C07.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/07F7C8F3-10E5-43F2-8E71-1A763E38ECD6.jpeg" aria-label="Photo 37 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/07F7C8F3-10E5-43F2-8E71-1A763E38ECD6.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/7F219A10-BF57-4B41-9308-711241A2F3B2.jpeg" aria-label="Photo 38 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/7F219A10-BF57-4B41-9308-711241A2F3B2.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/7FBEB2DA-9131-473E-9E42-E559DFE01271.jpeg" aria-label="Photo 39 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/7FBEB2DA-9131-473E-9E42-E559DFE01271.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/7FD4B01D-5F7C-4C2A-9ED2-A9F1C5E4FCAA.jpeg" aria-label="Photo 40 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/7FD4B01D-5F7C-4C2A-9ED2-A9F1C5E4FCAA.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/7FEA14AD-A3DF-4F83-9A10-BB454EE304B6.jpeg" aria-label="Photo 41 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/7FEA14AD-A3DF-4F83-9A10-BB454EE304B6.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/8AA046F8-D5EB-469B-A62D-233D0A06C1D5.jpeg" aria-label="Photo 42 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/8AA046F8-D5EB-469B-A62D-233D0A06C1D5.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/8AE19E4A-7BE5-48F9-8E81-2482D462EBE7.jpeg" aria-label="Photo 43 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/8AE19E4A-7BE5-48F9-8E81-2482D462EBE7.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/8B1D6A63-CE9F-48D1-B193-202D16816467.jpeg" aria-label="Photo 44 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/8B1D6A63-CE9F-48D1-B193-202D16816467.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/8B1722A7-DA57-4BE8-81C2-1633E981836A.jpeg" aria-label="Photo 45 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/8B1722A7-DA57-4BE8-81C2-1633E981836A.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/8B776076-F51C-4983-B2D3-F338F37796A4.jpeg" aria-label="Photo 46 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/8B776076-F51C-4983-B2D3-F338F37796A4.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/8BDBE391-DD81-4ADA-B6D1-0808BB2C4FB4.jpeg" aria-label="Photo 47 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/8BDBE391-DD81-4ADA-B6D1-0808BB2C4FB4.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/8D1B3865-16A9-4D58-AA70-65FA6FEA14AD.jpeg" aria-label="Photo 48 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/8D1B3865-16A9-4D58-AA70-65FA6FEA14AD.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/8DB20996-AB78-4B73-8BA2-6A059B957FC7.jpeg" aria-label="Photo 49 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/8DB20996-AB78-4B73-8BA2-6A059B957FC7.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/8E622FE1-1377-420F-85B8-D9B02DE28EFF.jpeg" aria-label="Photo 50 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/8E622FE1-1377-420F-85B8-D9B02DE28EFF.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/8EC6018E-ABDA-4AB2-9863-28EA64834CD4.jpeg" aria-label="Photo 51 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/8EC6018E-ABDA-4AB2-9863-28EA64834CD4.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/9A1D2CDF-2951-4F2B-A07A-2F5D4D9D758C.jpeg" aria-label="Photo 52 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/9A1D2CDF-2951-4F2B-A07A-2F5D4D9D758C.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/9A4B84B5-8B2D-45AB-B6A0-7EE8804B1F16.jpeg" aria-label="Photo 53 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/9A4B84B5-8B2D-45AB-B6A0-7EE8804B1F16.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/9A6DB47F-5683-4D2C-AA73-FEB66D276FF9.jpeg" aria-label="Photo 54 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/9A6DB47F-5683-4D2C-AA73-FEB66D276FF9.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/9B16F83E-1422-4229-95D7-FC6E3EAA16CA.jpeg" aria-label="Photo 55 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/9B16F83E-1422-4229-95D7-FC6E3EAA16CA.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/9D24A41F-A589-4488-8E4E-11640FCAF93E.jpeg" aria-label="Photo 56 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/9D24A41F-A589-4488-8E4E-11640FCAF93E.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/9E884596-EFDB-444B-9FA1-30CACBF443D0.jpeg" aria-label="Photo 57 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/9E884596-EFDB-444B-9FA1-30CACBF443D0.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/9ED3C0B3-D0E2-4C38-864E-2891A8224150.jpeg" aria-label="Photo 58 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/9ED3C0B3-D0E2-4C38-864E-2891A8224150.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/9EF40397-9640-46CD-B6E8-BD6BE7CEF838.jpeg" aria-label="Photo 59 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/9EF40397-9640-46CD-B6E8-BD6BE7CEF838.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/9FE54CE1-3FBB-477C-BA17-67995CE18DF9.jpeg" aria-label="Photo 60 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/9FE54CE1-3FBB-477C-BA17-67995CE18DF9.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/12A33E6C-F030-4364-B192-00179A649C59.jpeg" aria-label="Photo 61 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/12A33E6C-F030-4364-B192-00179A649C59.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/19D32B6B-18CE-43E1-9EA3-1EBBEB212BDA.jpeg" aria-label="Photo 62 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/19D32B6B-18CE-43E1-9EA3-1EBBEB212BDA.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/32D49D2D-451D-4E12-A53E-EE60EAD03CF7.jpeg" aria-label="Photo 63 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/32D49D2D-451D-4E12-A53E-EE60EAD03CF7.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/33C430D7-E4B9-494D-8DE5-F05CFCE288C4.jpeg" aria-label="Photo 64 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/33C430D7-E4B9-494D-8DE5-F05CFCE288C4.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/34E7E881-BE89-4366-BF63-24C7102E8506.jpeg" aria-label="Photo 65 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/34E7E881-BE89-4366-BF63-24C7102E8506.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/34E9086F-CCD8-4027-9AC1-6AF7984633A3.jpeg" aria-label="Photo 66 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/34E9086F-CCD8-4027-9AC1-6AF7984633A3.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/35C53639-632D-411F-8B41-8D547D65BA6B.jpeg" aria-label="Photo 67 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/35C53639-632D-411F-8B41-8D547D65BA6B.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/37BFEC1B-726C-430C-A2AC-ABB15F5C3262.jpeg" aria-label="Photo 68 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/37BFEC1B-726C-430C-A2AC-ABB15F5C3262.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/039EADE8-BA9D-4ED5-BE71-E1E73E5E2C76.jpeg" aria-label="Photo 69 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/039EADE8-BA9D-4ED5-BE71-E1E73E5E2C76.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/49E81CC6-EFE3-421D-8F0F-B86E858BD916.jpeg" aria-label="Photo 70 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/49E81CC6-EFE3-421D-8F0F-B86E858BD916.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/53F00DBA-66AF-4A9E-9FB6-3022A2C6A6BE.jpeg" aria-label="Photo 71 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/53F00DBA-66AF-4A9E-9FB6-3022A2C6A6BE.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/58CE84CE-7827-4480-AC58-F19805C098DA.jpeg" aria-label="Photo 72 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/58CE84CE-7827-4480-AC58-F19805C098DA.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/64CCB031-D3AC-4162-AD56-B788EA3B21F7.jpeg" aria-label="Photo 73 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/64CCB031-D3AC-4162-AD56-B788EA3B21F7.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/64FBB0EA-2B8A-4E9B-AB84-96A0A43D27D1.jpeg" aria-label="Photo 74 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/64FBB0EA-2B8A-4E9B-AB84-96A0A43D27D1.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/069E17F2-ABCF-48B3-B7ED-993F93137A3E.jpeg" aria-label="Photo 75 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/069E17F2-ABCF-48B3-B7ED-993F93137A3E.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/73AB94C0-E5CA-477A-87CE-75F87530FAF1.jpeg" aria-label="Photo 76 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/73AB94C0-E5CA-477A-87CE-75F87530FAF1.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/78F34077-ECC2-49AB-94DD-151C06246462.jpeg" aria-label="Photo 77 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/78F34077-ECC2-49AB-94DD-151C06246462.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/79A34C9C-8D1E-4681-9A45-8611C6E29A79.jpeg" aria-label="Photo 78 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/79A34C9C-8D1E-4681-9A45-8611C6E29A79.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/86D97C0A-FED9-47DB-83ED-DA11BEAE663F.jpeg" aria-label="Photo 79 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/86D97C0A-FED9-47DB-83ED-DA11BEAE663F.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/88CBD360-0950-43B5-968A-B515310F7649.jpeg" aria-label="Photo 80 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/88CBD360-0950-43B5-968A-B515310F7649.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/90F45180-140A-460E-A2CD-FC221DA4DF83.jpeg" aria-label="Photo 81 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/90F45180-140A-460E-A2CD-FC221DA4DF83.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/91C58059-CB84-4A73-AAAE-892C0AA1A714.jpeg" aria-label="Photo 82 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/91C58059-CB84-4A73-AAAE-892C0AA1A714.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/94AEA1C2-4A11-4D9A-9B18-D4D617448C3D.jpeg" aria-label="Photo 83 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/94AEA1C2-4A11-4D9A-9B18-D4D617448C3D.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/95D73B14-64D8-42DE-9143-DCF2169ACE0A.jpeg" aria-label="Photo 84 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/95D73B14-64D8-42DE-9143-DCF2169ACE0A.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/98DC5005-6DE9-4863-8A03-AC938F5E1FBA.jpeg" aria-label="Photo 85 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/98DC5005-6DE9-4863-8A03-AC938F5E1FBA.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/130C55E5-1F78-43AD-AD08-149421AB0E48.jpeg" aria-label="Photo 86 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/130C55E5-1F78-43AD-AD08-149421AB0E48.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/143AFD73-0C49-4144-8E85-DD34D1439AB8.jpeg" aria-label="Photo 87 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/143AFD73-0C49-4144-8E85-DD34D1439AB8.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/210E559C-D06D-43F1-9D05-7B8B1C0ADA0A.jpeg" aria-label="Photo 88 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/210E559C-D06D-43F1-9D05-7B8B1C0ADA0A.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/213FDFFE-4265-4392-B570-39E5943E99AB.jpeg" aria-label="Photo 89 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/213FDFFE-4265-4392-B570-39E5943E99AB.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/358E17FC-DB50-4271-B328-A90B4B02158D.jpeg" aria-label="Photo 90 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/358E17FC-DB50-4271-B328-A90B4B02158D.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/380C10DC-B4A7-4E0A-B4F0-A0C001959C2D.jpeg" aria-label="Photo 91 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/380C10DC-B4A7-4E0A-B4F0-A0C001959C2D.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/422DB1AA-68A5-49B3-91CD-49CF432ED65B.jpeg" aria-label="Photo 92 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/422DB1AA-68A5-49B3-91CD-49CF432ED65B.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/457A4734-0A1F-4600-B5FC-89A3BA9BC43E.jpeg" aria-label="Photo 93 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/457A4734-0A1F-4600-B5FC-89A3BA9BC43E.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/497D4E6D-4492-4937-AEDC-2E4026E94203.jpeg" aria-label="Photo 94 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/497D4E6D-4492-4937-AEDC-2E4026E94203.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/612FEC72-DDEF-40C6-A999-4AEE77EA5A9A.jpeg" aria-label="Photo 95 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/612FEC72-DDEF-40C6-A999-4AEE77EA5A9A.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/720A9A43-6EB4-4EF5-81F3-2F35982BC3FD.jpeg" aria-label="Photo 96 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/720A9A43-6EB4-4EF5-81F3-2F35982BC3FD.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/791C8FEF-B4B3-46F8-BB6D-26B10D1D308C.jpeg" aria-label="Photo 97 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/791C8FEF-B4B3-46F8-BB6D-26B10D1D308C.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/802BDC8A-EE5B-4C30-B540-174C47B69057.jpeg" aria-label="Photo 98 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/802BDC8A-EE5B-4C30-B540-174C47B69057.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/853B3A48-CDDF-4D5B-9AC3-534D66C6B8BF.jpeg" aria-label="Photo 99 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/853B3A48-CDDF-4D5B-9AC3-534D66C6B8BF.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/936F2893-06F0-46F5-A65C-DB975C3E5469.jpeg" aria-label="Photo 100 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/936F2893-06F0-46F5-A65C-DB975C3E5469.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/972BEFF5-3B8B-44E8-8805-1F4A81526805.jpeg" aria-label="Photo 101 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/972BEFF5-3B8B-44E8-8805-1F4A81526805.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/982C4A28-B314-434E-88E1-9D5D17DA6FA3.jpeg" aria-label="Photo 102 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/982C4A28-B314-434E-88E1-9D5D17DA6FA3.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/2009E757-15C3-4E3D-99BF-00E3CAEB9190.jpeg" aria-label="Photo 103 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/2009E757-15C3-4E3D-99BF-00E3CAEB9190.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/3222E72A-387B-43CE-A856-CC48F949BEBC.jpeg" aria-label="Photo 104 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/3222E72A-387B-43CE-A856-CC48F949BEBC.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/3254BE4F-3953-4E77-9D9A-D676C89626B6.jpeg" aria-label="Photo 105 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/3254BE4F-3953-4E77-9D9A-D676C89626B6.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/4549F283-6A82-4172-86E0-872AB401AA21.jpeg" aria-label="Photo 106 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/4549F283-6A82-4172-86E0-872AB401AA21.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/5113ECEA-3DF0-437C-B3C1-6D59D7868DF2.jpeg" aria-label="Photo 107 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/5113ECEA-3DF0-437C-B3C1-6D59D7868DF2.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/6503DBD6-C8FF-4266-B994-C91AB413F318.jpeg" aria-label="Photo 108 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/6503DBD6-C8FF-4266-B994-C91AB413F318.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/6656A8F8-75DC-41BE-B48F-DC3839D2A142.jpeg" aria-label="Photo 109 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/6656A8F8-75DC-41BE-B48F-DC3839D2A142.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/6901ECFD-2696-4FB6-9671-3C5FC9189E5E.jpeg" aria-label="Photo 110 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/6901ECFD-2696-4FB6-9671-3C5FC9189E5E.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/8179BD4C-05F5-43D4-B5F6-64457013DAEA.jpeg" aria-label="Photo 111 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/8179BD4C-05F5-43D4-B5F6-64457013DAEA.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/9455AB88-392C-4331-9E53-70D5E92B7A2B.jpeg" aria-label="Photo 112 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/9455AB88-392C-4331-9E53-70D5E92B7A2B.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/23765A36-537E-47E7-8860-36D0E1A4C8F0.jpeg" aria-label="Photo 113 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/23765A36-537E-47E7-8860-36D0E1A4C8F0.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/35561AC4-37B0-47E7-A4A3-70FE23724B20.jpeg" aria-label="Photo 114 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/35561AC4-37B0-47E7-A4A3-70FE23724B20.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/47235D30-C1CD-4BF0-A340-4F2A107FA139.jpeg" aria-label="Photo 115 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/47235D30-C1CD-4BF0-A340-4F2A107FA139.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/79360F3B-D4F6-4F8F-A32A-B9BCB15166CF.jpeg" aria-label="Photo 116 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/79360F3B-D4F6-4F8F-A32A-B9BCB15166CF.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/80636E46-5B50-4E53-A5EB-A23147FF3D93.jpeg" aria-label="Photo 117 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/80636E46-5B50-4E53-A5EB-A23147FF3D93.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/133837F5-7F02-4670-AF0B-C97E90A3643A.jpeg" aria-label="Photo 118 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/133837F5-7F02-4670-AF0B-C97E90A3643A.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/297540F5-8B07-47D1-8F4C-6BE8E18DEF7C.jpeg" aria-label="Photo 119 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/297540F5-8B07-47D1-8F4C-6BE8E18DEF7C.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/318159E1-3896-478C-8756-1DB0C0931F84.jpeg" aria-label="Photo 120 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/318159E1-3896-478C-8756-1DB0C0931F84.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/6144181D-00E2-4EAE-A3F8-8B4A92107E61.jpeg" aria-label="Photo 121 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/6144181D-00E2-4EAE-A3F8-8B4A92107E61.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/7190237E-379E-41EC-BCD2-A999E3425B33.jpeg" aria-label="Photo 122 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/7190237E-379E-41EC-BCD2-A999E3425B33.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/8584521E-6A95-4547-A66C-868ACE3C7066.jpeg" aria-label="Photo 123 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/8584521E-6A95-4547-A66C-868ACE3C7066.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/14982857-9C5C-4074-9DFC-299D4DAA4958.jpeg" aria-label="Photo 124 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/14982857-9C5C-4074-9DFC-299D4DAA4958.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/28066615-F409-4336-96A3-DF9C10B29D92.jpeg" aria-label="Photo 125 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/28066615-F409-4336-96A3-DF9C10B29D92.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/38446283-F5B0-4345-98F4-5DCA56D7F1F4.jpeg" aria-label="Photo 126 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/38446283-F5B0-4345-98F4-5DCA56D7F1F4.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/56932026-02C9-4BB4-85AA-A75EAF1B7F11.jpeg" aria-label="Photo 127 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/56932026-02C9-4BB4-85AA-A75EAF1B7F11.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/71793320-E462-4D9B-B2EA-C75052DC7B91.jpeg" aria-label="Photo 128 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/71793320-E462-4D9B-B2EA-C75052DC7B91.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/83258523-C354-45FD-862D-A23D306FD795.jpeg" aria-label="Photo 129 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/83258523-C354-45FD-862D-A23D306FD795.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/A0E03119-E296-4ABF-BE4F-50519159E292.jpeg" aria-label="Photo 130 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/A0E03119-E296-4ABF-BE4F-50519159E292.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/A2F551F0-4598-4F20-A0ED-501B2C507A4C.jpeg" aria-label="Photo 131 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/A2F551F0-4598-4F20-A0ED-501B2C507A4C.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/A07C8992-6827-41A6-97A8-A0A4EF22779E.jpeg" aria-label="Photo 132 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/A07C8992-6827-41A6-97A8-A0A4EF22779E.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/A9D731AA-2CA8-4F2E-A923-38495CB3E734.jpeg" aria-label="Photo 133 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/A9D731AA-2CA8-4F2E-A923-38495CB3E734.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/A43AA3E5-37B0-46E6-8904-7311BEB7F133.jpeg" aria-label="Photo 134 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/A43AA3E5-37B0-46E6-8904-7311BEB7F133.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/A64EBA74-EA30-46D4-A0DF-26470B11F9BF.jpeg" aria-label="Photo 135 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/A64EBA74-EA30-46D4-A0DF-26470B11F9BF.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/A66F54CD-FCD0-430D-B21A-26FE7629E891.jpeg" aria-label="Photo 136 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/A66F54CD-FCD0-430D-B21A-26FE7629E891.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/A81AA96B-CD3C-4327-B575-2775E6551F81.jpeg" aria-label="Photo 137 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/A81AA96B-CD3C-4327-B575-2775E6551F81.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/AAB45F77-3553-4DE2-B8E3-F6E7681A2511.jpeg" aria-label="Photo 138 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/AAB45F77-3553-4DE2-B8E3-F6E7681A2511.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/AC399077-2101-41BE-9E16-560582C1B1C3.jpeg" aria-label="Photo 139 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/AC399077-2101-41BE-9E16-560582C1B1C3.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/ACA4781C-B88D-4302-8324-F76D6EA27309.jpeg" aria-label="Photo 140 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/ACA4781C-B88D-4302-8324-F76D6EA27309.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/B1ACCADE-ACF6-423B-92F4-3F11F9732871.jpeg" aria-label="Photo 141 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/B1ACCADE-ACF6-423B-92F4-3F11F9732871.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/B4E648D1-AF12-4391-8B30-DDBD621D5A00.jpeg" aria-label="Photo 142 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/B4E648D1-AF12-4391-8B30-DDBD621D5A00.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/B82B77F6-4F4C-4AF4-A57C-ABEB748447B7.jpeg" aria-label="Photo 143 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/B82B77F6-4F4C-4AF4-A57C-ABEB748447B7.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/B0953FC3-C7B3-4D80-88A1-90B6B295905E.jpeg" aria-label="Photo 144 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/B0953FC3-C7B3-4D80-88A1-90B6B295905E.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/B3547469-69F0-4762-8A3F-545D7B99ED70.jpeg" aria-label="Photo 145 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/B3547469-69F0-4762-8A3F-545D7B99ED70.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/BA48A775-5D3F-41E1-958A-BD7F1E87AABF.jpeg" aria-label="Photo 146 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/BA48A775-5D3F-41E1-958A-BD7F1E87AABF.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/BAA27E78-BF2A-4317-B4ED-DEE17C2283A0.jpeg" aria-label="Photo 147 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/BAA27E78-BF2A-4317-B4ED-DEE17C2283A0.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/BAFB22DE-B09C-4891-B777-70233E9B3CF0.jpeg" aria-label="Photo 148 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/BAFB22DE-B09C-4891-B777-70233E9B3CF0.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/BD813BF9-CF9D-4180-AE0B-7856193DC80C.jpeg" aria-label="Photo 149 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/BD813BF9-CF9D-4180-AE0B-7856193DC80C.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/BFBF2829-1267-462D-A259-07F82ADB0014.jpeg" aria-label="Photo 150 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/BFBF2829-1267-462D-A259-07F82ADB0014.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/C5D0739C-73A8-42A1-B089-FF2EF5A04D90.jpeg" aria-label="Photo 151 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/C5D0739C-73A8-42A1-B089-FF2EF5A04D90.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/C21A54BC-4BBB-42BB-9FCB-5643C156984F.jpeg" aria-label="Photo 152 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/C21A54BC-4BBB-42BB-9FCB-5643C156984F.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/C23A3D5C-A8B7-4DBD-A15C-768A4DFF474A.jpeg" aria-label="Photo 153 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/C23A3D5C-A8B7-4DBD-A15C-768A4DFF474A.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/C63EC488-C779-4696-84BF-73814F53BF94.jpeg" aria-label="Photo 154 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/C63EC488-C779-4696-84BF-73814F53BF94.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/C93D0165-82C8-41C1-A025-E30C2098719B.jpeg" aria-label="Photo 155 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/C93D0165-82C8-41C1-A025-E30C2098719B.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/C755038C-66BD-4BF3-A234-DB377778AAF2.jpeg" aria-label="Photo 156 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/C755038C-66BD-4BF3-A234-DB377778AAF2.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/CA6C23EF-2266-4F48-AB0C-703F18EED66B.jpeg" aria-label="Photo 157 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/CA6C23EF-2266-4F48-AB0C-703F18EED66B.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/CA703AB1-2C0A-47B7-96B6-E64A689C9371.jpeg" aria-label="Photo 158 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/CA703AB1-2C0A-47B7-96B6-E64A689C9371.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/CAAEC85F-ED77-48E8-B59E-67F79FD3A3A7.jpeg" aria-label="Photo 159 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/CAAEC85F-ED77-48E8-B59E-67F79FD3A3A7.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/CAE955D3-B1F8-42F2-9860-6A1385DB0750.jpeg" aria-label="Photo 160 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/CAE955D3-B1F8-42F2-9860-6A1385DB0750.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/CB5777F7-9BD1-497A-8B6C-9602B39F4CA1.jpeg" aria-label="Photo 161 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/CB5777F7-9BD1-497A-8B6C-9602B39F4CA1.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/CBA73636-BB6D-4E04-B8ED-09F473E36B98.jpeg" aria-label="Photo 162 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/CBA73636-BB6D-4E04-B8ED-09F473E36B98.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/CCA7EFBD-1F0D-47C0-8FDA-0F5D2691D397.jpeg" aria-label="Photo 163 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/CCA7EFBD-1F0D-47C0-8FDA-0F5D2691D397.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/CCF0F7D0-350F-4449-82EB-9C139F19730A.jpeg" aria-label="Photo 164 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/CCF0F7D0-350F-4449-82EB-9C139F19730A.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/CDB88840-013D-482D-A907-6721BA16400A.jpeg" aria-label="Photo 165 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/CDB88840-013D-482D-A907-6721BA16400A.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/CEE42E35-B1EE-496A-BF83-4D0E5096D028.jpeg" aria-label="Photo 166 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/CEE42E35-B1EE-496A-BF83-4D0E5096D028.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/CF61ABB4-E50D-45DB-9669-B58B0A65D714.jpeg" aria-label="Photo 167 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/CF61ABB4-E50D-45DB-9669-B58B0A65D714.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/D0D3555F-C898-4008-A6FE-AC5F8C3994F7.jpeg" aria-label="Photo 168 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/D0D3555F-C898-4008-A6FE-AC5F8C3994F7.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/D1DDBF0D-5177-4A12-9C46-AE68037F86C3.jpeg" aria-label="Photo 169 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/D1DDBF0D-5177-4A12-9C46-AE68037F86C3.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/D2D2A763-9E3C-4D73-BE0F-9F3478F15388.jpeg" aria-label="Photo 170 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/D2D2A763-9E3C-4D73-BE0F-9F3478F15388.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/D6EA2B8F-8A41-4562-9D37-554D91BCD37A.jpeg" aria-label="Photo 171 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/D6EA2B8F-8A41-4562-9D37-554D91BCD37A.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/D016BBE5-4BAF-4C7E-98DD-8F6387C3D8B2.jpeg" aria-label="Photo 172 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/D016BBE5-4BAF-4C7E-98DD-8F6387C3D8B2.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/D24EAB1A-18CD-4886-ADE5-99D3C4EFE463.jpeg" aria-label="Photo 173 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/D24EAB1A-18CD-4886-ADE5-99D3C4EFE463.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/D97A603A-023B-438C-92F5-372BD095397B.jpeg" aria-label="Photo 174 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/D97A603A-023B-438C-92F5-372BD095397B.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/D99B1106-89EB-4DE3-9BAE-34555F2016BF.jpeg" aria-label="Photo 175 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/D99B1106-89EB-4DE3-9BAE-34555F2016BF.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/D443E63E-A8F2-4781-81F8-9393C1297DC1.jpeg" aria-label="Photo 176 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/D443E63E-A8F2-4781-81F8-9393C1297DC1.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/D07410B3-01CF-4C06-ABC0-F45E50A72144.jpeg" aria-label="Photo 177 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/D07410B3-01CF-4C06-ABC0-F45E50A72144.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/D38280E3-6FB2-4557-BAED-CB37B20A8AF3.jpeg" aria-label="Photo 178 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/D38280E3-6FB2-4557-BAED-CB37B20A8AF3.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/DB0CFDCC-AC8F-4733-9FD8-E13D8EE5C2F3.jpeg" aria-label="Photo 179 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/DB0CFDCC-AC8F-4733-9FD8-E13D8EE5C2F3.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/DCA4A369-D447-47FC-BEF6-0EE10DFDE2B2.jpeg" aria-label="Photo 180 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/DCA4A369-D447-47FC-BEF6-0EE10DFDE2B2.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/DD68BD1B-8AD5-4950-B8AC-FF038BB3A36B.jpeg" aria-label="Photo 181 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/DD68BD1B-8AD5-4950-B8AC-FF038BB3A36B.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/DF9D6210-7649-40B0-A355-48CEE6428968.jpeg" aria-label="Photo 182 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/DF9D6210-7649-40B0-A355-48CEE6428968.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/DF385FAA-31B9-420D-B3A3-65F376C50D34.jpeg" aria-label="Photo 183 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/DF385FAA-31B9-420D-B3A3-65F376C50D34.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/E1E3360A-7865-418D-AD14-FFA54B18DE4F.jpeg" aria-label="Photo 184 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/E1E3360A-7865-418D-AD14-FFA54B18DE4F.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/E5ECD6CF-B53E-49D3-A87A-5853280A5E09.jpeg" aria-label="Photo 185 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/E5ECD6CF-B53E-49D3-A87A-5853280A5E09.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/E19E20C8-7607-4BB2-BEE9-678BDF1069F6.jpeg" aria-label="Photo 186 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/E19E20C8-7607-4BB2-BEE9-678BDF1069F6.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/E6207FFB-AAA0-4D4A-93D0-B5018B9EA4EB.jpeg" aria-label="Photo 187 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/E6207FFB-AAA0-4D4A-93D0-B5018B9EA4EB.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/E31370C1-F7ED-4663-B32E-293CC18AD5FC.jpeg" aria-label="Photo 188 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/E31370C1-F7ED-4663-B32E-293CC18AD5FC.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/EA060EA4-7083-4BB4-8FC0-1B93B471FEC8.jpeg" aria-label="Photo 189 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/EA060EA4-7083-4BB4-8FC0-1B93B471FEC8.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/ED3B50F0-E1BD-4D0E-8522-35BE8C0DFEF7.jpeg" aria-label="Photo 190 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/ED3B50F0-E1BD-4D0E-8522-35BE8C0DFEF7.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/EFAB8316-85B5-4C4A-BC3F-595285ECF013.jpeg" aria-label="Photo 191 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/EFAB8316-85B5-4C4A-BC3F-595285ECF013.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/F1C0D387-88F8-4A61-8A8C-30895759CA0B.jpeg" aria-label="Photo 192 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/F1C0D387-88F8-4A61-8A8C-30895759CA0B.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/F7DEBDDA-B75F-4CE4-9ECD-0841139CD8EB.jpeg" aria-label="Photo 193 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/F7DEBDDA-B75F-4CE4-9ECD-0841139CD8EB.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/F91AE257-DF61-4171-B33C-E8F37CDE4B9A.jpeg" aria-label="Photo 194 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/F91AE257-DF61-4171-B33C-E8F37CDE4B9A.webp" width="321" height="480" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/F366D454-7FC5-4679-9F38-84AE05A97199.jpeg" aria-label="Photo 195 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/F366D454-7FC5-4679-9F38-84AE05A97199.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/F51670E2-2B8A-48EE-81DE-F41A9DA17400.jpeg" aria-label="Photo 196 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/F51670E2-2B8A-48EE-81DE-F41A9DA17400.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/F8816186-4EAA-4CAB-A67C-330372439913.jpeg" aria-label="Photo 197 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/F8816186-4EAA-4CAB-A67C-330372439913.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/FBE9034F-A185-45B9-A59A-89CD1C6A97E4.jpeg" aria-label="Photo 198 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/FBE9034F-A185-45B9-A59A-89CD1C6A97E4.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/FC55E1DE-81A0-454D-8172-49C7868F1BEA.jpeg" aria-label="Photo 199 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/FC55E1DE-81A0-454D-8172-49C7868F1BEA.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/FCBA6E98-80B4-4381-B794-0991014A1BAE.jpeg" aria-label="Photo 200 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/FCBA6E98-80B4-4381-B794-0991014A1BAE.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/FE5E754B-2BCE-4B5A-932D-7055688355A5.jpeg" aria-label="Photo 201 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/FE5E754B-2BCE-4B5A-932D-7055688355A5.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/FF36C421-1EFC-4936-B881-78CFE3607BDF.jpeg" aria-label="Photo 202 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/FF36C421-1EFC-4936-B881-78CFE3607BDF.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+<button type="button" data-full="mhagmk-photo-download-1of1/Highlights/FF564A6C-3865-46FD-B620-4CE364195D68.jpeg" aria-label="Photo 203 of 203"><img src="mhagmk-photo-download-1of1/Highlights/thumbs/FF564A6C-3865-46FD-B620-4CE364195D68.webp" width="480" height="321" alt="" loading="lazy" decoding="async"></button>
+</div>
+<!-- album:grid:end -->
     </div>
+  </section>
 
+  <section class="section bg-mist" aria-labelledby="more-albums">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="h2" id="more-albums" data-split>More albums.</h2>
+        <a class="link-arrow" href="gallery.html" data-reveal>Photo wall <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="grid-3">
+<!-- album:more:start -->
+<a class="acard" href="abo-ametu-beal-3-16-25.html" data-reveal style="--d:0.00s">
+  <div class="acard__media"><img src="aboametubeal-31625-photo-download-1of1/Highlights/0BB5B896-DCEE-46CE-BB5B-74627133BD69.jpeg" alt="" loading="lazy" decoding="async"></div>
+  <p class="scard__meta"><span>March 16, 2025</span><span>338 photos</span></p>
+  <h3>Abo Ametu Beal</h3>
+</a>
+<a class="acard" href="church-gubaye-3-1-25.html" data-reveal style="--d:0.08s">
+  <div class="acard__media"><img src="churchgubaye-3125-photo-download-1of1/Highlights/0DC5BFCA-DAC5-4CFA-9E07-AD26293AD06B.jpeg" alt="" loading="lazy" decoding="async"></div>
+  <p class="scard__meta"><span>March 1, 2025</span><span>126 photos</span></p>
+  <h3>Church Gubaye</h3>
+</a>
+<a class="acard" href="abo-chuch-beal.html" data-reveal style="--d:0.16s">
+  <div class="acard__media"><img src="abochuchbeal-photo-download-1of1/Highlights/0D3C525B-66DE-44F2-8095-4BD2E2A5590C.jpeg" alt="" loading="lazy" decoding="async"></div>
+  <p class="scard__meta"><span>159 photos</span></p>
+  <h3>Abo Chuch Beal</h3>
+</a>
+<!-- album:more:end -->
+      </div>
+    </div>
+  </section>
 
-    <!-- Scroll To Bottom Button -->
-    <button id="scroll-bottom-btn" type="button"
-        class="fixed left-1/2 -translate-x-1/2 z-40 w-12 h-12 rounded-full border border-brand-dark/15 bg-white/80 backdrop-blur-md text-brand-dark shadow-sm hover:bg-brand-dark hover:text-white hover:border-brand-dark transition-all opacity-0 pointer-events-none translate-y-2"
-        style="bottom: calc(env(safe-area-inset-bottom, 0px) + 1.25rem);"
-        aria-label="Scroll to bottom">
-        <i data-lucide="chevron-down" class="w-5 h-5 mx-auto"></i>
-    </button>
+</main>
 
-    <script>
-        lucide.createIcons();
-        gsap.registerPlugin(ScrollTrigger);
+<!-- chrome:footer -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-cta">
+      <h2 data-split>Worship with us this Sunday.</h2>
+      <div class="row">
+        <a class="btn btn--light" href="../contactus.html"><span class="btn__roll"><span>Visit us</span></span></a>
+        <a class="btn btn--outline" href="https://youtube.com/@atlabo" target="_blank" rel="noopener"><span class="btn__roll"><span>Watch live</span></span></a>
+      </div>
+    </div>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html" aria-label="ATLABO home"><span class="brand__cross" aria-hidden="true"></span><span>ATLABO</span></a>
+        <span class="geez" lang="am">መካነ ሕይወት አቡነ ገብረ መንፈስ ቅዱስ ካቴድራል</span>
+        <p>Mekane Hiwot Abune Gebre Menfes Kidus Cathedral, a parish of the Ethiopian Orthodox Tewahedo Church serving Atlanta since 2010.</p>
+      </div>
+      <div>
+        <h3>Visit</h3>
+        <p>4575 Stonegate Industrial Blvd<br>Stone Mountain, GA 30083</p>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=4575+Stonegate+Industrial+Blvd+Stone+Mountain+GA+30083" target="_blank" rel="noopener">Get directions</a>
+        <a href="../services.html#times">Service times</a>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <a href="../aboutus.html">About</a>
+        <a href="../services.html">Services</a>
+        <a href="../sermons/sermons.html">Sermons</a>
+        <a href="../gallery/gallery.html">Gallery</a>
+        <a href="../blog/blog.html">Blog</a>
+        <a href="../donate.html">Give</a>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <a href="tel:+16786093682">(678) 609-3682</a>
+        <a href="mailto:pr@atlantaabo.org">pr@atlantaabo.org</a>
+        <a href="../contactus.html#message">Send a message</a>
+        <div style="margin-top:14px"><div class="socials">
+        <a href="https://youtube.com/@atlabo" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15.1V8.9L15.5 12l-5.8 3.1Z"/></svg></a>
+        <a href="https://www.facebook.com/share/1Gqcz2eiwk/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3a21 21 0 0 0-2.3-.1c-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1Z"/></svg></a>
+        <a href="https://www.instagram.com/aboeotc" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a>
+      </div></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Mekane Hiwot Abune Gebre Menfes Kidus Cathedral EOTC</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </div>
+  <div class="wordmark" aria-hidden="true"><div class="wordmark__inner">ATL<span class="wordmark__cross"></span>ABO</div></div>
+</footer>
+<!-- /chrome:footer -->
 
-        // --- Navbar Color Logic (Index-style: transparent on hero, glass after scroll) ---
-        const nav = document.getElementById("navbar");
-        const menuBtn = document.getElementById("menu-btn");
-        
-        function updateNav() {
-            if (!nav) return;
-            if (window.scrollY > 50) {
-                nav.classList.add("bg-white/80", "backdrop-blur-md", "shadow-sm", "py-4", "text-brand-dark");
-                nav.classList.remove("py-6", "text-brand-cream");
-            } else {
-                nav.classList.remove("bg-white/80", "backdrop-blur-md", "shadow-sm", "py-4", "text-brand-dark");
-                nav.classList.add("py-6", "text-brand-cream");
-            }
-        }
-        window.addEventListener("scroll", updateNav, { passive: true });
-        updateNav();
+<div class="lightbox" data-lightbox role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <div class="lightbox__top">
+    <p class="lightbox__title" data-lb-title></p>
+    <button class="icon-btn" type="button" data-lb-close aria-label="Close the photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="lightbox__stage" data-lb-stage>
+    <img data-lb-img alt="">
+    <button class="icon-btn lightbox__prev" type="button" data-lb-prev aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+    <button class="icon-btn lightbox__next" type="button" data-lb-next aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+  </div>
+  <div class="lightbox__bottom">
+    <span data-lb-count></span>
+    <span data-lb-credit></span>
+  </div>
+</div>
 
-        // --- Animations ---
-        gsap.utils.toArray('.gsap-fade-up').forEach(element => {
-            gsap.from(element, {
-                scrollTrigger: { trigger: element, start: "top 85%" },
-                y: 40, opacity: 0, duration: 1, ease: "power3.out"
-            });
-        });
-        
-        gsap.to(".parallax-img", {
-            scrollTrigger: {
-                trigger: "header",
-                start: "top top",
-                end: "bottom top",
-                scrub: true
-            },
-            y: 50,
-            ease: "none"
-        });
-
-        // --- Album Data / Grid Render ---
-        const albumManifestUrl = 'mhagmk-photo-download-1of1/Highlights/manifest.json';
-        const albumImageBasePath = 'mhagmk-photo-download-1of1/Highlights/';
-        const albumFallbackImages = [
-            '02AA45AB-CDF2-4C37-843C-DF44F7F17D90.jpeg',
-            '039EADE8-BA9D-4ED5-BE71-E1E73E5E2C76.jpeg',
-            '05ED2770-D497-4C82-9EB2-05A61735B49B.jpeg'
-        ];
-        const galleryContainer = document.getElementById('gallery-container');
-        const galleryLoading = document.getElementById('gallery-loading');
-        const albumHeroImage = document.getElementById('album-hero-image');
-        const albumPhotoCount = document.getElementById('album-photo-count');
-        const albumTitle = document.getElementById('album-title');
-        const albumDescription = document.getElementById('album-description');
-        const albumCreditFooter = document.getElementById('album-credit-footer');
-
-        let items = [];
-        let currentIndex = 0;
-
-        function getGallerySizeClasses(index) {
-            const pattern = [
-                'md:col-span-2 md:row-span-2',
-                'md:row-span-2',
-                '',
-                '',
-                'md:col-span-2',
-                '',
-                'md:row-span-2',
-                '',
-                'md:col-span-2 md:row-span-2',
-                ''
-            ];
-            return pattern[index % pattern.length];
-        }
-
-        function renderAlbumGrid(images) {
-            if (!galleryContainer) return;
-            if (!images.length) {
-                galleryContainer.innerHTML = '<div class="col-span-full text-center py-12 text-brand-dark/50">No photos found in this album.</div>';
-                items = [];
-                return;
-            }
-
-            galleryContainer.innerHTML = images.map((fileName, index) => {
-                const sizeClasses = getGallerySizeClasses(index);
-                const imgPath = `${albumImageBasePath}${fileName}`;
-                const alt = `mhagmk highlights photo ${index + 1}`;
-                return `
-                    <div class="gallery-item group relative overflow-hidden cursor-zoom-in ${sizeClasses}">
-                        <img src="${imgPath}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="${alt}" loading="lazy">
-                        <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                    </div>
-                `;
-            }).join('');
-
-            items = Array.from(document.querySelectorAll('.gallery-item'));
-            items.forEach((item, index) => {
-                item.addEventListener('click', () => openLightbox(index));
-            });
-
-            if (cursorDot && cursorOutline) {
-                items.forEach(el => {
-                    el.addEventListener('mouseenter', () => {
-                        if (typeof gsap !== 'undefined') gsap.to(cursorOutline, { scale: 1.5, opacity: 0.5 });
-                    });
-                    el.addEventListener('mouseleave', () => {
-                        if (typeof gsap !== 'undefined') gsap.to(cursorOutline, { scale: 1, opacity: 1 });
-                    });
-                });
-            }
-        }
-
-        async function loadAlbumManifest() {
-            try {
-                const res = await fetch(albumManifestUrl, { cache: 'no-store' });
-                if (!res.ok) throw new Error(`Manifest request failed (${res.status})`);
-                const manifest = await res.json();
-                const images = Array.isArray(manifest?.images) ? manifest.images.filter(Boolean) : [];
-
-                if (manifest?.title && albumTitle) albumTitle.textContent = `${manifest.title} 📝`;
-                if (manifest?.credit && albumCreditFooter) albumCreditFooter.textContent = manifest.credit;
-                if (manifest?.credit && albumDescription) albumDescription.textContent = `Highlights from church gubaye on MHAGMK Collection. Photo credit: ${manifest.credit}.`;
-                if (albumPhotoCount) albumPhotoCount.textContent = String(images.length);
-
-                const preferredHero = images.includes('06FFCA09-C084-4CC7-A6FE-6B97E0CE80A6.jpeg')
-                    ? '06FFCA09-C084-4CC7-A6FE-6B97E0CE80A6.jpeg'
-                    : images[0];
-                if (albumHeroImage && preferredHero) albumHeroImage.src = `${albumImageBasePath}${preferredHero}`;
-
-                renderAlbumGrid(images);
-            } catch (error) {
-                console.warn('Album manifest load failed:', error);
-                if (albumPhotoCount) albumPhotoCount.textContent = String(albumFallbackImages.length);
-                renderAlbumGrid(albumFallbackImages);
-            } finally {
-                if (galleryLoading) galleryLoading.remove();
-            }
-        }
-
-        // --- Lightbox Logic ---
-        const lightbox = document.getElementById('lightbox');
-        const lightboxImg = document.getElementById('lightbox-img');
-        const lightboxCounter = document.getElementById('lightbox-counter');
-        const lightboxClose = document.getElementById('lightbox-close');
-        const lightboxNext = document.getElementById('lightbox-next');
-        const lightboxPrev = document.getElementById('lightbox-prev');
-
-        function openLightbox(index) {
-            if (!items.length) return;
-            currentIndex = index;
-            updateLightboxContent();
-            lightbox.classList.remove('hidden');
-            setTimeout(() => lightbox.classList.remove('opacity-0'), 10);
-            document.body.style.overflow = 'hidden';
-        }
-
-        function updateLightboxContent() {
-            if (!items.length) return;
-            const item = items[currentIndex];
-            const imgSrc = item.querySelector('img').src;
-            lightboxImg.src = imgSrc;
-            lightboxCounter.innerText = `${currentIndex + 1} / ${items.length}`;
-        }
-
-        function nextImage() {
-            if (!items.length) return;
-            currentIndex = (currentIndex + 1) % items.length;
-            updateLightboxContent();
-        }
-
-        function prevImage() {
-            if (!items.length) return;
-            currentIndex = (currentIndex - 1 + items.length) % items.length;
-            updateLightboxContent();
-        }
-
-        if (lightboxNext) lightboxNext.addEventListener('click', (e) => { e.stopPropagation(); nextImage(); });
-        if (lightboxPrev) lightboxPrev.addEventListener('click', (e) => { e.stopPropagation(); prevImage(); });
-        
-        function closeLightbox() {
-            lightbox.classList.add('opacity-0');
-            setTimeout(() => {
-                lightbox.classList.add('hidden');
-                document.body.style.overflow = 'auto';
-            }, 300);
-        }
-        if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
-        if (lightbox) lightbox.addEventListener('click', (e) => {
-            if(e.target === lightbox) closeLightbox();
-        });
-        
-        document.addEventListener('keydown', (e) => {
-            if (lightbox && lightbox.classList.contains('hidden')) return;
-            if (e.key === 'Escape') closeLightbox();
-            if (e.key === 'ArrowRight') nextImage();
-            if (e.key === 'ArrowLeft') prevImage();
-        });
-
-        loadAlbumManifest();
-
-        // --- Custom Cursor ---
-        const cursorDot = document.querySelector('.cursor-dot');
-        const cursorOutline = document.querySelector('.cursor-outline');
-        if (cursorDot && cursorOutline) {
-            window.addEventListener('mousemove', (e) => {
-                cursorDot.style.left = `${e.clientX}px`; cursorDot.style.top = `${e.clientY}px`;
-                gsap.to(cursorOutline, { x: e.clientX, y: e.clientY, duration: 0.15 });
-            });
-            document.querySelectorAll('a, button, .gallery-item').forEach(el => {
-                el.addEventListener('mouseenter', () => {
-                    if(typeof gsap !== 'undefined') gsap.to(cursorOutline, { scale: 1.5, opacity: 0.5 });
-                });
-                el.addEventListener('mouseleave', () => {
-                    if(typeof gsap !== 'undefined') gsap.to(cursorOutline, { scale: 1, opacity: 1 });
-                });
-            });
-        }
-        
-        // --- Menu Logic ---
-        const closeMenuBtn = document.getElementById('close-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        const mobileLinks = document.querySelectorAll('.mobile-link');
-        let isMenuOpen = false;
-        requestAnimationFrame(() => mobileMenu?.classList.remove('invisible'));
-
-        function openMenu() {
-            if (!mobileMenu) return;
-            isMenuOpen = true;
-            mobileMenu.removeAttribute("data-preload");
-            mobileMenu.style.pointerEvents = "auto";
-            mobileMenu.removeAttribute("data-preload");
-            mobileMenu.style.pointerEvents = "auto";
-mobileMenu.classList.remove('invisible');
-mobileMenu.classList.remove('translate-x-full');
-            document.body.classList.add('overflow-hidden');
-            document.documentElement.classList.add('overflow-hidden');
-
-            const bigLinks = mobileMenu.querySelectorAll('.menu-item-lg');
-            const colLinks = mobileMenu.querySelectorAll('.menu-col');
-            const allItems = [...bigLinks, ...colLinks];
-
-            if (typeof gsap !== 'undefined') {
-                gsap.fromTo(allItems.length ? allItems : mobileLinks,
-                    { y: 30, opacity: 0 },
-                    { y: 0, opacity: 1, duration: 0.6, stagger: 0.05, delay: 0.2, ease: "power2.out" }
-                );
-            }
-        }
-        function closeMenu() {
-            isMenuOpen = false;
-            mobileMenu.classList.add('translate-x-full');
-            document.body.classList.remove('overflow-hidden');
-            document.documentElement.classList.remove('overflow-hidden');
-            updateNav();
-        }
-	        if (menuBtn) menuBtn.addEventListener('click', openMenu);
-	        if (closeMenuBtn) closeMenuBtn.addEventListener('click', closeMenu);
-	        mobileLinks.forEach(link => link.addEventListener('click', closeMenu));
-
-	        // --- Scroll To Photo Credit ---
-	        const scrollBottomBtn = document.getElementById('scroll-bottom-btn');
-	        function getPhotoCreditTargetY() {
-	            const target = document.getElementById('photo-credit') || document.querySelector('[data-scroll-target="photo-credit"]');
-	            if (!target) return document.documentElement.scrollHeight || 0;
-	            return target.getBoundingClientRect().top + (window.scrollY || 0);
-	        }
-	        function updateScrollBottomBtn() {
-	            if (!scrollBottomBtn) return;
-	            const y = window.scrollY || document.documentElement.scrollTop || 0;
-	            const targetY = getPhotoCreditTargetY();
-	            const nearTarget = (targetY - y) < 220;
-	            const shouldShow = y > 600 && !nearTarget;
-	            scrollBottomBtn.classList.toggle('opacity-0', !shouldShow);
-	            scrollBottomBtn.classList.toggle('pointer-events-none', !shouldShow);
-	            scrollBottomBtn.classList.toggle('translate-y-2', !shouldShow);
-	        }
-	        if (scrollBottomBtn) {
-	            scrollBottomBtn.addEventListener('click', () => {
-	                const target = document.getElementById('photo-credit') || document.querySelector('[data-scroll-target="photo-credit"]');
-	                if (target) {
-	                    const top = (target.getBoundingClientRect().top + window.scrollY) - 24;
-	                    window.scrollTo({ top, behavior: 'smooth' });
-	                    return;
-	                }
-	                const doc = document.documentElement;
-	                window.scrollTo({ top: doc.scrollHeight, behavior: 'smooth' });
-	            });
-	            window.addEventListener('scroll', updateScrollBottomBtn, { passive: true });
-	            window.addEventListener('resize', updateScrollBottomBtn);
-	            updateScrollBottomBtn();
-	        }
-	    </script>
-	</body>
-	</html>
+<!-- chrome:scripts -->
+<script src="../assets/js/liturgical.js" defer></script>
+<script src="../assets/js/atlabo.js" defer></script>
+<!-- /chrome:scripts -->
+<script src="../assets/js/gallery.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "_help": "Settings for tools/sermon_bot.py. speakers: if the YouTube title contains a 'match' text, the sermon's speaker is 'name' (first hit wins; use full names, since a first name alone can be a saint in a sermon title). ignore: YouTube video ids the bot must never draft. models: Gemini models tried in order.",
+  "channel_id": "UCL3U7ihh8qm89sNgPar6xYA",
+  "models": ["gemini-2.5-flash", "gemini-3.8-flash", "gemini-flash-latest"],
+  "clip_days": 21,
+  "livestream_wait_days": 7,
+  "max_per_run": 6,
+  "speakers": [
+    {"match": ["Yosef Simgen", "Yosef Semegn", "Yosef Simegn", "ዮሴፍ ስምኝ", "ዮሴፍ ሰመኝ"], "name": "Kesis Yosef Semegn"},
+    {"match": ["Wosen Asfaw", "Wosen Asefa", "ወሰን አስፋው", "ወሰን አሰፋው", "ወሰን አሰፋ"], "name": "Deacon Wosen Asfaw"},
+    {"match": ["Alazar"], "name": "Deacon Alazar"},
+    {"match": ["Heryakos"], "name": "Deacon Heryakos"},
+    {"match": ["Agnathios"], "name": "Deacon Agnathios"},
+    {"match": ["Leamlak"], "name": "Deacon Leamlak"},
+    {"match": ["Yadel"], "name": "Deacon Yadel"},
+    {"match": ["Yosyas"], "name": "Deacon Yosyas Assefa"},
+    {"match": ["Tewodros"], "name": "Kesis Dr. Tewodros"},
+    {"match": ["ያዕቆብ ተክሌ", "ያቆብ ተክሌ", "Yacob Tekle", "Yaekob Tekle"], "name": "Megabe Haymanot Kesis Yacob Tekle"},
+    {"match": ["ዕርገተቃል ይልማ", "ዕርገተ ቃል ይልማ", "Ergetekal Yilma"], "name": "Melake Hiwot Kesis Ergetekal Yilma"},
+    {"match": ["ሙሴ አረጋሽ", "Muse Aregash"], "name": "Kesis Muse Aregash"},
+    {"match": ["ወንደሰን", "Wondesen"], "name": "Kesis Wondesen"}
+  ],
+  "ignore": []
+}

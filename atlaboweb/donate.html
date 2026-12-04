@@ -1,572 +1,319 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#1a1a1a">
-    <link rel="icon" type="image/png" href="atlabologo.png">
-    <link rel="apple-touch-icon" href="atlabologo.png">
-    <style>
-        /* Prevent first-paint menu flash before Tailwind loads */
-        #mobile-menu[data-preload="1"] {
-            visibility: hidden;
-            transform: translateX(100%);
-            transition: none !important;
-            pointer-events: none;
-        }
-    </style>
-    <title>ATLABO | Mekane Hiwot Abune Gebre Menfes Kidus Cathedral EOTC</title>
-    
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- GSAP for Animations -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-
-    <!-- Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            dark: '#1a1a1a',
-                            charcoal: '#2D2D2D',
-                            cream: '#F4F2EE',
-                            red: '#85151C',
-                            accent: '#A69B8F'
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['DM Sans', 'sans-serif'],
-                        serif: ['Playfair Display', 'serif'],
-                    },
-                    backgroundImage: {
-                        'grain': "url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22 opacity=%220.05%22/%3E%3C/svg%3E')",
-                    }
-                }
-            }
-        }
-    </script>
-
-    <style>
-        /* Smooth Custom Scrollbar */
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #1a1a1a; }
-        ::-webkit-scrollbar-thumb { background: #85151C; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #600f14; }
-
-
-        @media (pointer: coarse) {
-            ::-webkit-scrollbar { width: 12px; height: 12px; }
-            ::-webkit-scrollbar-thumb { border: 3px solid transparent; background-clip: padding-box; }
-        }
-        body { background-color: #1a1a1a; color: white; overflow-x: hidden; }
-
-        /* Custom Cursor */
-        .cursor-dot, .cursor-outline {
-            position: fixed; top: 0; left: 0;
-            transform: translate(-50%, -50%); border-radius: 50%;
-            z-index: 9999; pointer-events: none;
-        }
-        .cursor-dot { width: 8px; height: 8px; background-color: #85151C; }
-        .cursor-outline { width: 40px; height: 40px; border: 1px solid #85151C; transition: width 0.2s, height 0.2s; }
-        
-        .nav-link { position: relative; }
-        .nav-link::after {
-            content: ''; position: absolute; width: 0; height: 1px;
-            bottom: -4px; left: 0; background-color: currentColor;
-            transition: width 0.3s ease;
-        }
-        .nav-link:hover::after { width: 100%; }
-
-        /* Form Styling */
-        .form-input {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            color: white;
-            padding: 1rem;
-            border-radius: 0.75rem;
-            width: 100%;
-            transition: all 0.3s ease;
-        }
-        .form-input:focus {
-            outline: none;
-            border-color: #85151C;
-            background: rgba(255, 255, 255, 0.1);
-        }
-        .form-input::placeholder { color: rgba(255, 255, 255, 0.3); }
-        
-        .give-btn.active {
-            background-color: #85151C;
-            border-color: #85151C;
-            color: white;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Give · ATLABO Cathedral</title>
+<meta name="description" content="Support Mekane Hiwot Abune Gebre Menfes Kidus Cathedral: give online through the church's giving page, or in person at any service. Tithe, monthly contribution, oblation, pledge, vow and fithat.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Give · ATLABO Cathedral">
+<meta property="og:description" content="Your offering keeps the cathedral serving and reaches churches, monasteries and families in need.">
+<meta property="og:image" content="assets/img/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<!-- chrome:head -->
+<link rel="icon" type="image/png" href="atlabologo.png">
+<link rel="apple-touch-icon" href="atlabologo.png">
+<meta name="theme-color" content="#870016">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..900&amp;family=Noto+Sans+Ethiopic:wght@400..700&amp;family=Noto+Serif+Ethiopic:wght@500..700&amp;display=swap">
+<link rel="stylesheet" href="assets/css/atlabo.css">
+<script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__atlabo)document.documentElement.classList.add("reveal-all")},3000);</script>
+<!-- /chrome:head -->
 </head>
-<body class="antialiased selection:bg-brand-red selection:text-white relative">
-
-    <!-- Grain Overlay -->
-    <div class="fixed inset-0 pointer-events-none z-50 opacity-40 bg-grain mix-blend-multiply"></div>
-
-    <!-- Custom Cursor -->
-    <div class="cursor-dot hidden md:block"></div>
-    <div class="cursor-outline hidden md:block"></div>
-
-    <!-- Navigation -->
-    <nav class="fixed w-full z-40 transition-all duration-300 py-6 px-6 md:px-12 flex justify-between items-center text-white bg-brand-dark text-white" id="navbar">
-        <a href="index.html" class="text-2xl font-serif font-bold tracking-tighter relative z-50">
-            ATLABO.
-        </a>
-
-        <div class="hidden md:flex gap-8 lg:gap-12 font-sans text-sm tracking-wide font-medium" id="nav-links">
-            <a href="aboutus.html" class="nav-link hover:text-brand-red transition-colors">ABOUT</a>
-            <a href="index.html#gatherings" class="nav-link hover:text-brand-red transition-colors">LIVE</a>
-            <a href="sermons/sermons.html" class="nav-link hover:text-brand-red transition-colors">SERMONS</a>
-            <a href="blog/blog.html" class="nav-link hover:text-brand-red transition-colors">BLOG</a>
-            <a href="gallery/gallery.html" class="nav-link hover:text-brand-red transition-colors">GALLERY</a>
-            <a href="services.html" class="nav-link hover:text-brand-red transition-colors">SERVICES</a>
-            <a href="donate.html" class="nav-link hover:text-brand-red transition-colors hidden lg:block">DONATE</a>
-            <a href="contactus.html" class="nav-link hover:text-brand-red transition-colors">VISIT</a>
-        </div>
-
-        <div class="flex items-center gap-4">
-            <a href="donate.html" class="hidden md:block px-6 py-2 bg-brand-red text-white text-xs font-bold uppercase tracking-widest rounded-full hover:bg-white hover:text-brand-red transition-colors shadow-lg shadow-brand-red/20">
-                Give
-            </a>
-            <button id="menu-btn" class="z-50 relative group w-8 h-6 flex flex-col justify-between cursor-pointer text-white">
-                <span class="w-full h-[2px] bg-current transition-all duration-300 origin-right group-hover:-translate-x-1"></span>
-                <span class="w-full h-[2px] bg-current transition-all duration-300 group-hover:w-3/4 ml-auto"></span>
-                <span class="w-full h-[2px] bg-current transition-all duration-300 origin-right group-hover:-translate-x-1"></span>
-            </button>
-        </div>
+<body data-page="give">
+<!-- chrome:header -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header is-over" id="top">
+  <div class="container site-header__inner">
+    <a class="brand" href="index.html" aria-label="ATLABO home">
+      <span class="brand__cross" aria-hidden="true"></span>
+      <span>ATLABO</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="contactus.html" data-nav="visit">Visit us</a>
+      <a href="aboutus.html" data-nav="about">About</a>
+      <a href="services.html" data-nav="services">Services</a>
+      <a href="sermons/sermons.html" data-nav="sermons">Sermons</a>
+      <a href="gallery/gallery.html" data-nav="gallery">Gallery</a>
+      <a href="blog/blog.html" data-nav="blog">Blog</a>
     </nav>
-
-    <!-- Full Menu Overlay -->
-        <div id="mobile-menu" data-preload="1" class="fixed inset-0 bg-brand-cream z-[60] transform translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] overflow-y-auto lg:overflow-y-hidden flex flex-col invisible">
-        <div class="flex justify-between items-center p-6 md:p-12 sticky top-0 bg-brand-cream/95 backdrop-blur-sm z-10">
-            <a href="index.html" class="text-2xl font-serif font-bold tracking-tighter text-brand-dark">ATLABO.</a>
-            <button id="close-menu-btn" class="p-2 group cursor-pointer">
-                <i data-lucide="x" class="w-10 h-10 text-brand-dark group-hover:text-brand-red rotate-0 group-hover:rotate-90 transition-all duration-300"></i>
-            </button>
-        </div>
-
-        <div class="flex-1 px-6 md:px-12 pb-10 md:pb-12 lg:pb-0 max-w-[1600px] w-full mx-auto flex flex-col justify-center lg:justify-start lg:pt-6">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24">
-                <div class="lg:col-span-5 flex flex-col gap-4 md:gap-6">
-                    <a href="aboutus.html" class="menu-item-lg mobile-link font-serif text-5xl md:text-6xl xl:text-7xl text-brand-dark hover:text-brand-red transition-colors">About Us</a>
-                    <a href="services.html" class="menu-item-lg mobile-link font-serif text-5xl md:text-6xl xl:text-7xl text-brand-dark hover:text-brand-red transition-colors">Services</a>
-                    <a href="sermons/sermons.html" class="menu-item-lg mobile-link font-serif text-5xl md:text-6xl xl:text-7xl text-brand-dark hover:text-brand-red transition-colors">Sermons</a>
-                    <a href="blog/blog.html" class="menu-item-lg mobile-link font-serif text-5xl md:text-6xl xl:text-7xl text-brand-dark hover:text-brand-red transition-colors">Blog</a>
-                    <a href="gallery/gallery.html" class="menu-item-lg mobile-link font-serif text-5xl md:text-6xl xl:text-7xl text-brand-dark hover:text-brand-red transition-colors">Gallery</a>
-                </div>
-
-                <div class="lg:col-span-7 pt-4 border-t border-brand-dark/10 lg:border-t-0 lg:pl-12">
-                    <div class="grid grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-12">
-                        <div class="space-y-4 menu-col">
-                            <h4 class="font-bold uppercase tracking-widest text-xs text-brand-red mb-2">About</h4>
-                            <a href="aboutus.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">Our Story</a>
-                            <a href="aboutus.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">Leadership</a>
-                            <a href="aboutus.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">Beliefs</a>
-                        </div>
-
-                        <div class="space-y-4 menu-col">
-                            <h4 class="font-bold uppercase tracking-widest text-xs text-brand-red mb-2">Connect</h4>
-                            <a href="contactus.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">Contact Us</a>
-                            <a href="services.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">Ministries</a>
-                            <a href="services.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">Calendar</a>
-                        </div>
-
-                        <div class="space-y-4 menu-col">
-                            <h4 class="font-bold uppercase tracking-widest text-xs text-brand-red mb-2">Resources</h4>
-                            <a href="sermons/sermons.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">Sermon Archive</a>
-                            <a href="blog/blog.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">The Blog</a>
-                            <a href="gallery/gallery.html" class="mobile-link block text-brand-dark/70 hover:text-brand-dark hover:translate-x-1 transition-all">Gallery</a>
-                        </div>
-
-                        <div class="col-span-2 md:col-span-3 mt-4 border-t border-brand-dark/10 pt-8 menu-col">
-                             <div class="flex flex-col md:flex-row justify-between gap-8">
-                                 <div>
-                                     <p class="font-bold text-brand-dark mb-1 font-serif text-lg">4575 Stonegate Industrial Blvd</p>
-                                     <p class="text-brand-dark/60 text-sm">Stone Mountain, GA 30083</p>
-                                 </div>
-                                 <div>
-                                     <p class="font-bold text-brand-dark mb-1 font-serif text-lg">Contact</p>
-                                     <p class="text-brand-dark/60 text-sm">hello@atlabo.church</p>
-                                     <p class="text-brand-dark/60 text-sm">(555) 123-4567</p>
-                                 </div>
-                                 <div class="flex gap-4">
-                                     <a target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/aboeotc" class="w-12 h-12 rounded-full border border-brand-dark/20 flex items-center justify-center text-brand-dark hover:bg-brand-red hover:border-brand-red hover:text-white transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i>
-                                     </a>
-                                     <a target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/share/1Gqcz2eiwk/?mibextid=wwXIfr" class="w-12 h-12 rounded-full border border-brand-dark/20 flex items-center justify-center text-brand-dark hover:bg-brand-red hover:border-brand-red hover:text-white transition-colors"><i data-lucide="facebook" class="w-5 h-5"></i>
-                                     </a>
-                                     <a target="_blank" rel="noopener noreferrer" href="https://youtube.com/@atlabo" class="w-12 h-12 rounded-full border border-brand-dark/20 flex items-center justify-center text-brand-dark hover:bg-brand-red hover:border-brand-red hover:text-white transition-colors"><i data-lucide="youtube" class="w-5 h-5"></i>
-                                     </a>
-                                 </div>
-                             </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <div class="header-actions">
+      <a class="btn btn--outline btn--sm" href="donate.html" data-nav="give" aria-current="page"><span class="btn__roll"><span>Give</span></span></a>
+      <button class="menu-btn" type="button" data-menu-open aria-controls="menu" aria-expanded="false" aria-label="Open menu">
+        <span class="menu-btn__lines" aria-hidden="true"></span>
+      </button>
     </div>
+  </div>
+</header>
+<div class="menu-scrim" data-menu-scrim aria-hidden="true"></div>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Site menu" aria-hidden="true">
+  <div class="menu__top">
+    <p class="menu__status" data-today><span class="status__dot" aria-hidden="true"></span><span data-today-next>Sunday Divine Liturgy, 5:00 – 11:00 AM</span></p>
+    <button class="menu-close" type="button" data-menu-close aria-label="Close menu"><span class="menu-btn__lines" aria-hidden="true"></span></button>
+  </div>
+  <nav class="menu__primary" aria-label="Menu">
+    <a href="contactus.html" data-nav="visit" style="--i:0">Visit us</a>
+    <a href="aboutus.html" data-nav="about" style="--i:1">About</a>
+    <a href="services.html" data-nav="services" style="--i:2">Services</a>
+    <a href="sermons/sermons.html" data-nav="sermons" style="--i:3">Sermons</a>
+    <a href="gallery/gallery.html" data-nav="gallery" style="--i:4">Gallery</a>
+    <a href="blog/blog.html" data-nav="blog" style="--i:5">Blog</a>
+  </nav>
+  <div class="menu__links" style="--i:6">
+    <a href="services.html#times">Service times</a>
+    <a href="services.html#calendar">Liturgical calendar</a>
+    <a href="sundayschool/index.html">Sunday School</a>
+    <a href="services.html#sacraments">Sacraments</a>
+  </div>
+  <div class="menu__ctas" style="--i:7">
+    <a class="btn btn--light" href="donate.html"><span class="btn__roll"><span>Give</span></span></a>
+    <a class="btn btn--glass" href="https://youtube.com/@atlabo" target="_blank" rel="noopener"><span class="btn__roll"><span>Watch live</span></span></a>
+  </div>
+  <div class="menu__foot" style="--i:8">
+    <p><a href="https://www.google.com/maps/search/?api=1&amp;query=4575+Stonegate+Industrial+Blvd+Stone+Mountain+GA+30083" target="_blank" rel="noopener">4575 Stonegate Industrial Blvd<br>Stone Mountain, GA 30083</a></p>
+    <div class="socials">
+        <a href="https://youtube.com/@atlabo" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15.1V8.9L15.5 12l-5.8 3.1Z"/></svg></a>
+        <a href="https://www.facebook.com/share/1Gqcz2eiwk/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3a21 21 0 0 0-2.3-.1c-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1Z"/></svg></a>
+        <a href="https://www.instagram.com/aboeotc" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a>
+      </div>
+  </div>
+</div>
+<!-- /chrome:header -->
 
-    <!-- Main Content: Split Layout -->
-    <main class="relative min-h-screen pt-32 pb-24 px-6 md:px-12 max-w-[1800px] mx-auto">
-        
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-32 items-start">
-            
-            <!-- Left Column: Vision & Trust -->
-            <div class="lg:sticky lg:top-32 gsap-fade-up">
-                <p class="text-brand-red uppercase tracking-[0.3em] text-xs mb-8 font-sans font-medium">Stewardship</p>
-                <h1 class="font-serif text-6xl md:text-7xl lg:text-8xl leading-[0.95] mb-8">
-                    A Heart for <br> <span class="italic text-brand-red">Giving.</span>
-                </h1>
-                
-                <p class="text-white/60 text-lg leading-relaxed mb-12 max-w-xl">
-                    "Each of you should give what you have decided in your heart to give, not reluctantly or under compulsion, for God loves a cheerful giver." <br>
-                    <span class="text-white/40 text-sm mt-2 block">— 2 Corinthians 9:7</span>
-                </p>
+<main id="main">
 
-                <!-- Impact Stats / Visuals -->
-                <div class="grid grid-cols-2 gap-4 mb-12">
-                    <div class="bg-brand-charcoal p-6 rounded-2xl border border-white/5">
-                        <i data-lucide="home" class="w-8 h-8 text-brand-red mb-4"></i>
-                        <h3 class="font-serif text-2xl mb-1">Building</h3>
-                        <p class="text-xs text-white/50 uppercase tracking-widest">Finishing Work</p>
-                    </div>
-                    <div class="bg-brand-charcoal p-6 rounded-2xl border border-white/5">
-                        <i data-lucide="globe" class="w-8 h-8 text-brand-red mb-4"></i>
-                        <h3 class="font-serif text-2xl mb-1">Mission</h3>
-                        <p class="text-xs text-white/50 uppercase tracking-widest">Global Outreach</p>
-                    </div>
-                </div>
+  <!-- Give: a sentence you can change, then the checkout page -->
+  <section class="give-hero" data-hero aria-labelledby="give-title" id="give">
+    <div class="give-hero__media" aria-hidden="true">
+      <img src="assets/img/chandelier-1200.webp" srcset="assets/img/chandelier-800.webp 800w, assets/img/chandelier-1200.webp 1200w, assets/img/chandelier-1600.webp 1600w, assets/img/chandelier-2000.webp 1920w" alt="" fetchpriority="high" decoding="async" sizes="100vw" data-parallax=".08">
+    </div>
+    <div class="container give-hero__inner">
+      <div class="give-hero__top">
+        <h1 class="label" id="give-title" data-reveal>Give to the cathedral</h1>
+        <p class="give-hero__lede" data-reveal style="--d:.15s">Your offering keeps the cathedral serving, raises up our children in the faith, and reaches churches, monasteries and families in need.</p>
+      </div>
 
-                <div class="flex items-center gap-6 text-sm text-white/40">
-                    <div class="flex items-center gap-2">
-                        <i data-lucide="lock" class="w-4 h-4 text-brand-red"></i> 256-bit SSL Secure
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <i data-lucide="shield-check" class="w-4 h-4 text-brand-red"></i> Verified
-                    </div>
-                </div>
+      <form class="gs" data-give action="checkout.html" method="get" novalidate>
+        <fieldset class="gs__line" data-reveal style="--d:.1s">
+          <legend class="sr-only">Your gift</legend>
+          <span class="gs__w">I’d like to give</span>
+          <label class="gs__tok gs__amt">
+            <span class="sr-only">Amount in US dollars</span>
+            <span class="gs__cur" aria-hidden="true">$</span><span class="gs__field"><input name="amount" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" size="1" value="100" data-give-amount><span class="gs__mirror" aria-hidden="true" data-give-mirror>100</span></span>
+          </label>
+          <span class="gs__w">as my</span>
+          <span class="gs__pick">
+            <button class="gs__tok" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="gs-for" data-give-open><span class="sr-only">Gift for: </span><span class="gs__roll" data-give-word>tithe</span><svg class="gs__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <span class="gs__menu" id="gs-for" role="radiogroup" aria-label="What is your gift for?" data-give-menu>
+                <label class="gs__opt">
+                  <input type="radio" name="for" value="tithe" data-name="Tithe" data-word="tithe" data-am="አስራት" data-form="Tithe" data-desc="A tenth of what God has given you, offered back through His Church." checked>
+                  <span class="gs__opt-t">Tithe <span class="geez" lang="am">አስራት</span></span>
+                  <span class="gs__opt-d">A tenth of what God has given you, offered back through His Church.</span>
+                </label>
+                <label class="gs__opt">
+                  <input type="radio" name="for" value="monthly" data-name="Monthly contribution" data-word="monthly contribution" data-am="ወርሀዊ አስተዋጽዖ" data-form="Monthly Contribution Due" data-desc="The regular monthly gift that sustains the life of the parish.">
+                  <span class="gs__opt-t">Monthly contribution <span class="geez" lang="am">ወርሀዊ አስተዋጽዖ</span></span>
+                  <span class="gs__opt-d">The regular monthly gift that sustains the life of the parish.</span>
+                </label>
+                <label class="gs__opt">
+                  <input type="radio" name="for" value="oblation" data-name="Oblation" data-word="oblation" data-am="መባዕ" data-form="Oblation" data-desc="An offering brought to the church in thanksgiving or for a feast.">
+                  <span class="gs__opt-t">Oblation <span class="geez" lang="am">መባዕ</span></span>
+                  <span class="gs__opt-d">An offering brought to the church in thanksgiving or for a feast.</span>
+                </label>
+                <label class="gs__opt">
+                  <input type="radio" name="for" value="pledge" data-name="Pledge" data-word="pledge" data-am="ቃል የተገባ" data-form="Pledge Fulfillment" data-desc="Completing a pledge you have made to the church.">
+                  <span class="gs__opt-t">Pledge <span class="geez" lang="am">ቃል የተገባ</span></span>
+                  <span class="gs__opt-d">Completing a pledge you have made to the church.</span>
+                </label>
+                <label class="gs__opt">
+                  <input type="radio" name="for" value="vow" data-name="Vow" data-word="vow" data-am="ስዕለት" data-form="Vow" data-desc="Fulfilling a vow made in prayer.">
+                  <span class="gs__opt-t">Vow <span class="geez" lang="am">ስዕለት</span></span>
+                  <span class="gs__opt-d">Fulfilling a vow made in prayer.</span>
+                </label>
+                <label class="gs__opt">
+                  <input type="radio" name="for" value="fithat" data-name="Fithat" data-word="fithat offering" data-am="ፍትሀት" data-form="Wake" data-desc="An offering for prayers for the departed.">
+                  <span class="gs__opt-t">Fithat <span class="geez" lang="am">ፍትሀት</span></span>
+                  <span class="gs__opt-d">An offering for prayers for the departed.</span>
+                </label>
+            </span>
+          </span>
+          <button class="gs__tok gs__freq" type="button" aria-pressed="false" data-give-freq><span class="sr-only">Give every month: </span><span class="gs__roll" data-give-freq-word>once</span></button>
+        </fieldset>
+
+        <div class="gs__foot" data-reveal style="--d:.3s">
+          <div class="gs__more">
+            <div class="gs__presets" role="group" aria-label="Suggested amounts">
+              <button type="button" data-amt="25">$25</button>
+              <button type="button" data-amt="50">$50</button>
+              <button type="button" data-amt="100" aria-pressed="true">$100</button>
+              <button type="button" data-amt="250">$250</button>
+              <button type="button" data-amt="500">$500</button>
+              <button type="button" class="gs__tithe-btn" aria-expanded="false" aria-controls="gs-tithe" data-give-tithe-btn>Work out a tithe</button>
             </div>
-
-            <!-- Right Column: The Payment Card -->
-            <div class="gsap-fade-left">
-                <div class="bg-brand-charcoal rounded-3xl p-6 md:p-10 border border-white/10 shadow-2xl relative overflow-hidden">
-                    
-                    <!-- Decorative BG -->
-                    <div class="absolute top-0 right-0 w-64 h-64 bg-brand-red/5 rounded-full blur-3xl -mr-32 -mt-32 pointer-events-none"></div>
-
-                    <form class="relative z-10 space-y-8">
-                        
-                        <!-- Header -->
-                        <div class="flex justify-between items-center border-b border-white/10 pb-6">
-                            <h3 class="font-serif text-2xl">Secure Donation</h3>
-                            <div class="flex gap-2">
-                                <i data-lucide="credit-card" class="w-5 h-5 text-white/50"></i>
-                            </div>
-                        </div>
-
-                        <!-- 1. Purpose Selection -->
-                        <div>
-                            <label class="text-xs font-bold uppercase tracking-widest text-brand-red mb-3 block">Purpose of Payment</label>
-                            <div class="relative">
-                                <select class="form-input appearance-none cursor-pointer">
-                                    <option value="tithe">Tithe (አስራት)</option>
-                                    <option value="building">Building Finishing Work (የህንጻ የመጨረሻ ምዕራፍ ስራ)</option>
-                                    <option value="monthly">Monthly Contribution Due (ወርሀዊ አስተዋጽዖ)</option>
-                                    <option value="oblation">Oblation (መባዕ)</option>
-                                    <option value="pledge">Pledge Fulfillment (ቃል የተገባ)</option>
-                                    <option value="vow">Vow (ስዕለት)</option>
-                                    <option value="wake">Wake (ፍትሀት)</option>
-                                </select>
-                                <i data-lucide="chevron-down" class="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-white/50 pointer-events-none"></i>
-                            </div>
-                        </div>
-
-                        <!-- 2. Amount -->
-                        <div>
-                            <label class="text-xs font-bold uppercase tracking-widest text-brand-red mb-3 block">Donation Amount</label>
-                            <div class="grid grid-cols-4 gap-2 mb-4">
-                                <button type="button" class="give-btn py-3 rounded-lg border border-white/10 text-sm font-bold hover:bg-white/5 transition-colors">$50</button>
-                                <button type="button" class="give-btn py-3 rounded-lg border border-white/10 text-sm font-bold hover:bg-white/5 transition-colors active">$100</button>
-                                <button type="button" class="give-btn py-3 rounded-lg border border-white/10 text-sm font-bold hover:bg-white/5 transition-colors">$250</button>
-                                <button type="button" class="give-btn py-3 rounded-lg border border-white/10 text-sm font-bold hover:bg-white/5 transition-colors">$500</button>
-                            </div>
-                            <div class="relative">
-                                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-white/50 font-serif">$</span>
-                                <input type="number" placeholder="Other Amount" class="form-input pl-8">
-                            </div>
-                            <p class="text-[10px] text-white/30 mt-2 uppercase tracking-wide">*Do not include currency symbol</p>
-                        </div>
-
-                        <!-- 3. Billing Info -->
-                        <div>
-                            <label class="text-xs font-bold uppercase tracking-widest text-brand-red mb-3 block">Billing Information</label>
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-                                <input type="text" placeholder="First Name" class="form-input">
-                                <input type="text" placeholder="Last Name" class="form-input">
-                            </div>
-                            <input type="text" placeholder="Street Address" class="form-input mb-4">
-                            <div class="grid grid-cols-2 gap-4">
-                                <div class="relative">
-                                    <select class="form-input appearance-none">
-                                        <option value="" disabled selected>Select State</option>
-                                        <option>Alabama</option>
-                                        <option>Alaska</option>
-                                        <option>Georgia</option>
-                                        <option>New York</option>
-                                        <!-- Add other states as needed -->
-                                    </select>
-                                    <i data-lucide="chevron-down" class="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-white/50 pointer-events-none"></i>
-                                </div>
-                                <input type="text" placeholder="Zip Code" class="form-input">
-                            </div>
-                        </div>
-
-                        <!-- 4. Payment Details -->
-                        <div>
-                            <label class="text-xs font-bold uppercase tracking-widest text-brand-red mb-3 block">Credit Card Details</label>
-                            <div class="space-y-4">
-                                <div class="relative">
-                                    <input type="text" placeholder="Card Number" class="form-input pl-12">
-                                    <i data-lucide="credit-card" class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-white/50"></i>
-                                </div>
-                                <div class="grid grid-cols-3 gap-4">
-                                    <div class="relative col-span-1">
-                                         <select class="form-input appearance-none text-sm">
-                                            <option value="" disabled selected>Month</option>
-                                            <option>01 - Jan</option>
-                                            <option>02 - Feb</option>
-                                            <option>03 - Mar</option>
-                                            <option>04 - Apr</option>
-                                            <option>05 - May</option>
-                                            <option>06 - Jun</option>
-                                            <option>07 - Jul</option>
-                                            <option>08 - Aug</option>
-                                            <option>09 - Sep</option>
-                                            <option>10 - Oct</option>
-                                            <option>11 - Nov</option>
-                                            <option>12 - Dec</option>
-                                        </select>
-                                    </div>
-                                    <div class="relative col-span-1">
-                                         <select class="form-input appearance-none text-sm">
-                                            <option value="" disabled selected>Year</option>
-                                            <option>2025</option>
-                                            <option>2026</option>
-                                            <option>2027</option>
-                                            <option>2028</option>
-                                            <option>2029</option>
-                                            <option>2030</option>
-                                        </select>
-                                    </div>
-                                    <div class="relative col-span-1">
-                                        <input type="text" placeholder="CVV" class="form-input text-center">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Submit -->
-                        <button type="button" class="w-full bg-brand-red text-white py-5 rounded-xl font-bold uppercase tracking-widest hover:bg-white hover:text-brand-dark transition-all duration-300 shadow-lg shadow-brand-red/20 group">
-                            Complete Donation <i data-lucide="arrow-right" class="w-4 h-4 ml-2 inline-block group-hover:translate-x-1 transition-transform"></i>
-                        </button>
-
-                    </form>
-                </div>
-
-                <!-- Footer Note -->
-                <p class="text-center text-xs text-white/30 mt-8 leading-relaxed max-w-md mx-auto">
-                    MH AGMK Cathedral EOTC is a non-profit organization. Your donation is tax-deductible. A receipt will be sent to the email address provided.
-                </p>
+            <div class="gs__tithe" id="gs-tithe" data-give-tithe hidden>
+              <label for="gs-income">What you received this month</label>
+              <div class="gs__tithe-row">
+                <span aria-hidden="true">$</span><input id="gs-income" type="text" inputmode="decimal" autocomplete="off" placeholder="0" data-give-income>
+                <button type="button" data-give-tenth>Give a tenth: <b data-give-tenth-amt>$0</b></button>
+              </div>
             </div>
-
+            <p class="gs__desc" aria-live="polite"><span data-give-desc>A tenth of what God has given you, offered back through His Church.</span></p>
+          </div>
+          <div class="gs__go">
+            <button class="btn gs__cta" type="submit"><span class="btn__roll"><span data-give-cta>Continue with $100</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            <p class="gs__trust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><span>Secure checkout · about a minute</span></p>
+          </div>
         </div>
-    </main>
+      </form>
+    </div>
+  </section>
 
-    <!-- Footer -->
-    <footer id="contact" class="bg-brand-dark text-brand-cream pt-24 pb-12 rounded-t-[3rem] mt-[-2rem] relative z-20">
-        <div class="max-w-7xl mx-auto px-6 md:px-12">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mb-20">
-                <div>
-                    <h2 class="font-serif text-6xl md:text-7xl mb-6">You belong<br><span class="text-white italic">here.</span></h2>
-                </div>
-                <div class="flex flex-col justify-end items-start md:items-end">
-                    <p class="text-brand-accent mb-6 max-w-sm md:text-right">Sign up for our weekly newsletter to stay updated on events, news, and inspiration.</p>
-                    <form class="flex w-full max-w-sm border-b border-white/20 pb-2">
-                        <input type="email" placeholder="Email Address" class="bg-transparent w-full outline-none placeholder-white/30 text-white">
-                        <button type="button" class="text-sm font-bold uppercase tracking-widest text-brand-red hover:text-white transition-colors">Send</button>
-                    </form>
-                </div>
-            </div>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 border-t border-white/10 pt-12">
-                <div>
-                    <h4 class="font-bold mb-4 text-white">Visit</h4>
-                    <p class="text-white/60 text-sm leading-relaxed">
-                        4575 Stonegate Industrial Blvd,<br>Stone Mountain, GA 30083<br>Sundays @ 10AM
-                    </p>
-                </div>
-                <div>
-                    <h4 class="font-bold mb-4 text-white">Connect</h4>
-                    <ul class="text-white/60 text-sm space-y-2">
-                        <li><a target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/aboeotc" class="hover:text-brand-red transition-colors">Instagram</a></li>
-                        <li><a target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/share/1Gqcz2eiwk/?mibextid=wwXIfr" class="hover:text-brand-red transition-colors">Facebook</a></li>
-                        <li><a target="_blank" rel="noopener noreferrer" href="https://youtube.com/@atlabo" class="hover:text-brand-red transition-colors">YouTube</a></li>
-                        <li><a href="donate.html" class="hover:text-brand-red transition-colors">Donate</a></li>
-                        <li><a href="contactus.html" class="hover:text-brand-red transition-colors">Contact Us</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="font-bold mb-4 text-white">Contact</h4>
-                    <p class="text-white/60 text-sm leading-relaxed">hello@atlabo.church<br>(555) 123-4567</p>
-                </div>
-                <div class="col-span-2 md:col-span-1 flex justify-start md:justify-end items-end">
-                    <p class="text-white/20 text-xs">© 2026 ATLABO Cathedral.</p>
-                </div>
-            </div>
-            
-            <!-- Footer Watermark -->
-            <div class="mt-20 pt-10 border-t border-white/5 flex justify-center items-center gap-0 select-none pointer-events-none">
-                 <span class="text-[12vw] leading-none font-serif font-bold text-white/5 tracking-tighter -mr-[1.8vw]">ATL</span>
-                 
-                 <!-- Cross Styled as Text -->
-                 <div class="w-[15vw] h-[20vw] flex items-center justify-center opacity-5">
-                    <!-- 
-                        CSS Filter Explanation:
-                        grayscale(100%): Removes original color
-                        contrast(1.5) & brightness(200%): Pushes the grey cross to white
-                        mix-blend-screen: Removes the black background
-                    -->
-                    <img src="cross.png" class="w-full h-full object-contain scale-140 mix-blend-screen grayscale contrast-150 brightness-200" alt="Cross">
-                 </div>
-                 
-                 <span class="text-[12vw] leading-none font-serif font-bold text-white/5 tracking-tighter -ml-[1.8vw]">ABO</span>
-            </div>
+  <!-- Where it goes -->
+  <section class="section" aria-labelledby="uses-title">
+    <div class="container">
+      <div class="times-head">
+        <div>
+          <h2 class="h2" id="uses-title" data-split>Faith handed on, and help for those in need.</h2>
         </div>
-    </footer>
+        <div class="times-head__aside" data-reveal style="--d:.15s">
+          <p>Your gifts support the worship of the cathedral, the teaching of our children, and care for those in need, here and in Ethiopia.</p>
+        </div>
+      </div>
+      <div class="gift-uses" data-stagger=".08">
+        <figure class="gift-use">
+          <div class="gift-use__media" data-reveal-img><img src="assets/img/altar-feast-1200.webp" srcset="assets/img/altar-feast-800.webp 800w, assets/img/altar-feast-1200.webp 1200w, assets/img/altar-feast-1600.webp 1600w, assets/img/altar-feast-2000.webp 1920w" sizes="(min-width: 1000px) 25vw, 50vw" alt="" loading="lazy" decoding="async"></div>
+          <figcaption>
+            <span class="gift-use__n geez" aria-hidden="true">፩</span>
+            <h3>Worship and the sacraments</h3>
+            <p>The Divine Liturgy, the feasts of the year and the care of the cathedral.</p>
+          </figcaption>
+        </figure>
+        <figure class="gift-use">
+          <div class="gift-use__media" data-reveal-img><img src="assets/img/blue-choir-singing-1200.webp" srcset="assets/img/blue-choir-singing-800.webp 450w, assets/img/blue-choir-singing-1200.webp 675w, assets/img/blue-choir-singing-1600.webp 900w, assets/img/blue-choir-singing-2000.webp 1080w" sizes="(min-width: 1000px) 25vw, 50vw" alt="" loading="lazy" decoding="async"></div>
+          <figcaption>
+            <span class="gift-use__n geez" aria-hidden="true">፪</span>
+            <h3>Sunday School and youth</h3>
+            <p>Teaching children and young people the faith, and Ethiopian history, language and culture.</p>
+          </figcaption>
+        </figure>
+        <figure class="gift-use">
+          <div class="gift-use__media" data-reveal-img><img src="assets/img/kebero-icons-1200.webp" srcset="assets/img/kebero-icons-800.webp 535w, assets/img/kebero-icons-1200.webp 802w, assets/img/kebero-icons-1600.webp 1080w" sizes="(min-width: 1000px) 25vw, 50vw" alt="" loading="lazy" decoding="async"></div>
+          <figcaption>
+            <span class="gift-use__n geez" aria-hidden="true">፫</span>
+            <h3>The Church in Ethiopia</h3>
+            <p>Assistance for churches and monasteries in Ethiopia.</p>
+          </figcaption>
+        </figure>
+        <figure class="gift-use">
+          <div class="gift-use__media" data-reveal-img><img src="assets/img/family-baby-1200.webp" srcset="assets/img/family-baby-800.webp 450w, assets/img/family-baby-1200.webp 675w, assets/img/family-baby-1600.webp 900w, assets/img/family-baby-2000.webp 1080w" sizes="(min-width: 1000px) 25vw, 50vw" alt="" loading="lazy" decoding="async"></div>
+          <figcaption>
+            <span class="gift-use__n geez" aria-hidden="true">፬</span>
+            <h3>Families in need</h3>
+            <p>Help for less fortunate families in our community.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
 
-    <script>
-        if (window.lucide) lucide.createIcons();
-        if (window.gsap && window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
+  <!-- Ways to give -->
+  <section class="section bg-ink" id="ways" aria-labelledby="ways-title">
+    <div class="container">
+      <div class="times-head">
+        <div>
+          <h2 class="h2" id="ways-title" data-split>Online, at church, or through the office.</h2>
+        </div>
+      </div>
+      <ul class="ways" data-stagger=".06">
+        <li class="ways__row">
+          <span class="ways__n">01</span>
+          <h3>Online</h3>
+          <div class="ways__body"><p>Give by card at any time. Choose your gift above, then check out in about a minute.</p><a class="link-arrow" href="#give">Choose your gift <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a></div>
+        </li>
+        <li class="ways__row">
+          <span class="ways__n">02</span>
+          <h3>At church</h3>
+          <div class="ways__body"><p>Bring your offering to any service at the cathedral, 4575 Stonegate Industrial Blvd.</p><a class="link-arrow" href="services.html#times">Service times <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        </li>
+        <li class="ways__row">
+          <span class="ways__n">03</span>
+          <h3>Pledges and vows</h3>
+          <div class="ways__body"><p>The church office can help you make or fulfil a pledge or a vow, or arrange your monthly contribution.</p><a class="link-arrow" href="contactus.html?topic=giving#message">Contact the office <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        </li>
+        <li class="ways__row">
+          <span class="ways__n">04</span>
+          <h3>A record of your gifts</h3>
+          <div class="ways__body"><p>For a record of what you have given, or any other question about giving, contact the church office.</p><a class="link-arrow" href="contactus.html?topic=giving#message">Ask the office <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        </li>
+      </ul>
+    </div>
+  </section>
 
-        // --- Navbar Color Logic ---
-        const nav = document.getElementById("navbar");
-        const menuBtn = document.getElementById("menu-btn");
-        
-	        function updateNav() {
-	            if (!nav) return;
-	            // NOTE: classList.add() cannot take a single string containing spaces.
-	            nav.classList.add('bg-brand-dark', 'text-white');
-	            if (window.scrollY > 50) {
-	                nav.classList.add('py-4');
-	                nav.classList.remove('py-6');
-	            } else {
-	                nav.classList.add('py-6');
-	                nav.classList.remove('py-4');
-	            }
-	        }
-	        window.addEventListener("scroll", updateNav, { passive: true });
-	        updateNav();
+  <!-- Verse -->
+  <section class="section bg-red" aria-label="Scripture">
+    <div class="container">
+      <blockquote class="quote quote--xl" data-split>“Freely you have received; freely give.”</blockquote>
+      <p class="quote-cite" data-reveal>Matthew 10:8</p>
+    </div>
+  </section>
 
-        // --- Animations ---
-        if (window.gsap) {
-            const canScrollAnimate = !!window.ScrollTrigger;
+</main>
 
-            gsap.utils.toArray('.gsap-fade-up').forEach(element => {
-                gsap.from(element, canScrollAnimate ? {
-                    scrollTrigger: { trigger: element, start: "top 85%" },
-                    y: 40, opacity: 0, duration: 1, ease: "power3.out"
-                } : {
-                    y: 40, opacity: 0, duration: 1, ease: "power3.out", delay: 0.1
-                });
-            });
-
-            const fadeLeftEl = document.querySelector(".gsap-fade-left");
-            if (fadeLeftEl) {
-                gsap.from(fadeLeftEl, canScrollAnimate ? {
-                    scrollTrigger: { trigger: fadeLeftEl, start: "top 85%" },
-                    x: 50, opacity: 0, duration: 1, ease: "power3.out", delay: 0.2
-                } : {
-                    x: 50, opacity: 0, duration: 1, ease: "power3.out", delay: 0.2
-                });
-            }
-        }
-
-        // --- Giving Widget Logic ---
-        const giveBtns = document.querySelectorAll('.give-btn');
-        giveBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                giveBtns.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-            });
-        });
-
-        // --- Menu Logic ---
-        const closeMenuBtn = document.getElementById('close-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        const mobileLinks = document.querySelectorAll('.mobile-link');
-        let isMenuOpen = false;
-        requestAnimationFrame(() => mobileMenu?.classList.remove('invisible'));
-
-        function openMenu() {
-            if (!mobileMenu) return;
-            isMenuOpen = true;
-            mobileMenu.removeAttribute("data-preload");
-            mobileMenu.style.pointerEvents = "auto";
-            mobileMenu.removeAttribute("data-preload");
-            mobileMenu.style.pointerEvents = "auto";
-mobileMenu.classList.remove('invisible');
-mobileMenu.classList.remove('translate-x-full');
-            document.body.classList.add('overflow-hidden');
-            document.documentElement.classList.add('overflow-hidden');
-
-            const bigLinks = mobileMenu.querySelectorAll('.menu-item-lg');
-            const colLinks = mobileMenu.querySelectorAll('.menu-col');
-            const allItems = [...bigLinks, ...colLinks];
-
-            if (typeof gsap !== 'undefined') {
-                gsap.fromTo(allItems.length ? allItems : mobileLinks,
-                    { y: 30, opacity: 0 },
-                    { y: 0, opacity: 1, duration: 0.6, stagger: 0.05, delay: 0.2, ease: "power2.out" }
-                );
-            }
-        }
-        function closeMenu() {
-            isMenuOpen = false;
-            mobileMenu.classList.add('translate-x-full');
-            document.body.classList.remove('overflow-hidden');
-            document.documentElement.classList.remove('overflow-hidden');
-            updateNav();
-        }
-        if (menuBtn) menuBtn.addEventListener('click', openMenu);
-        if (closeMenuBtn) closeMenuBtn.addEventListener('click', closeMenu);
-        mobileLinks.forEach(link => link.addEventListener('click', closeMenu));
-
-        // --- Custom Cursor ---
-        const cursorDot = document.querySelector('.cursor-dot');
-        const cursorOutline = document.querySelector('.cursor-outline');
-        if (cursorDot && cursorOutline) {
-            window.addEventListener('mousemove', (e) => {
-                cursorDot.style.left = `${e.clientX}px`; cursorDot.style.top = `${e.clientY}px`;
-                gsap.to(cursorOutline, { x: e.clientX, y: e.clientY, duration: 0.15 });
-            });
-            document.querySelectorAll('a, button, input, select').forEach(el => {
-                el.addEventListener('mouseenter', () => gsap.to(cursorOutline, { scale: 1.5, opacity: 0.5 }));
-                el.addEventListener('mouseleave', () => gsap.to(cursorOutline, { scale: 1, opacity: 1 }));
-            });
-        }
-
-    </script>
+<!-- chrome:footer -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-cta">
+      <h2 data-split>Worship with us this Sunday.</h2>
+      <div class="row">
+        <a class="btn btn--light" href="contactus.html"><span class="btn__roll"><span>Visit us</span></span></a>
+        <a class="btn btn--outline" href="https://youtube.com/@atlabo" target="_blank" rel="noopener"><span class="btn__roll"><span>Watch live</span></span></a>
+      </div>
+    </div>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="ATLABO home"><span class="brand__cross" aria-hidden="true"></span><span>ATLABO</span></a>
+        <span class="geez" lang="am">መካነ ሕይወት አቡነ ገብረ መንፈስ ቅዱስ ካቴድራል</span>
+        <p>Mekane Hiwot Abune Gebre Menfes Kidus Cathedral, a parish of the Ethiopian Orthodox Tewahedo Church serving Atlanta since 2010.</p>
+      </div>
+      <div>
+        <h3>Visit</h3>
+        <p>4575 Stonegate Industrial Blvd<br>Stone Mountain, GA 30083</p>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=4575+Stonegate+Industrial+Blvd+Stone+Mountain+GA+30083" target="_blank" rel="noopener">Get directions</a>
+        <a href="services.html#times">Service times</a>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <a href="aboutus.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="sermons/sermons.html">Sermons</a>
+        <a href="gallery/gallery.html">Gallery</a>
+        <a href="blog/blog.html">Blog</a>
+        <a href="donate.html">Give</a>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <a href="tel:+16786093682">(678) 609-3682</a>
+        <a href="mailto:pr@atlantaabo.org">pr@atlantaabo.org</a>
+        <a href="contactus.html#message">Send a message</a>
+        <div style="margin-top:14px"><div class="socials">
+        <a href="https://youtube.com/@atlabo" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15.1V8.9L15.5 12l-5.8 3.1Z"/></svg></a>
+        <a href="https://www.facebook.com/share/1Gqcz2eiwk/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3a21 21 0 0 0-2.3-.1c-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1Z"/></svg></a>
+        <a href="https://www.instagram.com/aboeotc" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a>
+      </div></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Mekane Hiwot Abune Gebre Menfes Kidus Cathedral EOTC</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </div>
+  <div class="wordmark" aria-hidden="true"><div class="wordmark__inner">ATL<span class="wordmark__cross"></span>ABO</div></div>
+</footer>
+<!-- /chrome:footer -->
+<!-- chrome:scripts -->
+<script src="assets/js/liturgical.js" defer></script>
+<script src="assets/js/atlabo.js" defer></script>
+<!-- /chrome:scripts -->
 </body>
 </html>

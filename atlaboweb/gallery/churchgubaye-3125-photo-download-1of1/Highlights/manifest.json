@@ -1,5 +1,9 @@
 {
-  "title": "church gubaye - 3.1.25",
+  "title": "Church Gubaye",
+  "page": "church-gubaye-3-1-25",
+  "display_date": "March 1, 2025",
+  "sort": "2025-03-01",
+  "description": "Highlights from the church gubaye.",
   "credit": "mareshots",
   "count": 126,
   "images": [
@@ -129,7 +133,5 @@
     "FA218B98-43E1-4E84-ACE7-C20BD4FF2E3E.jpeg",
     "FB98181F-C615-46E6-A43B-E724550FBF8D.jpeg",
     "FC8FCC53-124E-4248-94D5-41BEC94B0923.jpeg"
-  ],
-  "display_date": "March 1, 2025",
-  "description": "Highlights from church gubaye on March 1, 2025."
+  ]
 }

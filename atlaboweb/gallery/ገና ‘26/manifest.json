@@ -1,5 +1,9 @@
 {
-  "title": "ገና '26",
+  "title": "Genna 2026",
+  "page": "gena-26",
+  "display_date": "January 2026",
+  "sort": "2026-01-07",
+  "description": "Genna, the feast of the Nativity, at the cathedral.",
   "credit": "mareshots",
   "count": 217,
   "images": [
@@ -220,7 +224,5 @@
     "97-_DSC0252.jpg",
     "98-_DSC0378.jpg",
     "99-_DSC0417.jpg"
-  ],
-  "display_date": "Gena 2026",
-  "description": "Highlights from Gena 2026 celebrations."
+  ]
 }

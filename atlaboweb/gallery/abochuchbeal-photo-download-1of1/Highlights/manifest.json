@@ -1,5 +1,9 @@
 {
-  "title": "abo chuch beal",
+  "title": "Abo Chuch Beal",
+  "page": "abo-chuch-beal",
+  "display_date": "",
+  "sort": "2024-10-01",
+  "description": "Highlights from Abo Chuch Beal.",
   "credit": "mareshots",
   "count": 159,
   "images": [
@@ -162,7 +166,5 @@
     "FE3C47C7-2936-412F-87A8-750070425319.jpeg",
     "FE57495B-3FB3-415A-9264-3C3F24CFF02C.jpeg",
     "FF4A5697-EE62-41D1-99A8-7250C143DB9F.jpeg"
-  ],
-  "display_date": "Church Feast Collection",
-  "description": "Highlights from abo chuch beal."
+  ]
 }

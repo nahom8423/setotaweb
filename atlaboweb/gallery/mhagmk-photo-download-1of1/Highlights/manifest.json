@@ -1,5 +1,9 @@
 {
-  "title": "mhagmk highlights",
+  "title": "Cathedral Highlights",
+  "page": "mhagmk-gallery",
+  "display_date": "",
+  "sort": "2025-04-01",
+  "description": "Moments from services and feasts at the cathedral.",
   "credit": "mareshots",
   "count": 203,
   "images": [
@@ -206,7 +210,5 @@
     "FE5E754B-2BCE-4B5A-932D-7055688355A5.jpeg",
     "FF36C421-1EFC-4936-B881-78CFE3607BDF.jpeg",
     "FF564A6C-3865-46FD-B620-4CE364195D68.jpeg"
-  ],
-  "display_date": "MHAGMK Collection",
-  "description": "Highlights from MHAGMK gatherings."
+  ]
 }
