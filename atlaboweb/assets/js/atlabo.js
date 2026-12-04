@@ -10,7 +10,9 @@
   window.__atlabo = true;
   var root = document.documentElement;
   root.classList.add("js");
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // The site animates the same on every computer, the way Rocky Creek's site does. To follow the
+  // visitor's "reduce motion" setting again, set this back to window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  var reduce = false;
   var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   var base = root.getAttribute("data-base") || "";
   var $ = function (s, c) { return (c || document).querySelector(s); };

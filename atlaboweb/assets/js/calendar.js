@@ -32,7 +32,9 @@
   var fmtShort = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
   var fmtWd = new Intl.DateTimeFormat("en-US", { weekday: "short", timeZone: "UTC" });
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // The site animates the same on every computer, the way Rocky Creek's site does. To follow the
+  // visitor's "reduce motion" setting again, set this back to window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  var reduce = false;
   var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
   /* ---------- Pictures ---------- */

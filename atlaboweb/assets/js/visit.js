@@ -8,7 +8,9 @@
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
   var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // The site animates the same on every computer, the way Rocky Creek's site does. To follow the
+  // visitor's "reduce motion" setting again, set this back to window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  var reduce = false;
   var wide = window.matchMedia("(min-width: 1000px)");
 
   /* ---------- the candle ---------- */

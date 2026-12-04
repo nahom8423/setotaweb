@@ -76,7 +76,7 @@ table { border-collapse: collapse; }
 
 /* ---------- Base ---------- */
 html { scroll-padding-top: calc(var(--header-h) + 12px); }
-@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+html { scroll-behavior: smooth; }
 body {
   font-family: var(--font);
   font-size: 17px;
@@ -1433,30 +1433,6 @@ html:has(body.canvas-page), body.canvas-page { height: 100%; overflow: hidden; o
 .hero__media img { animation: heroZoom 2.4s var(--ease) both; }
 @keyframes heroZoom { from { transform: scale(1.14); } to { transform: none; } }
 
-/* Reduced motion. Windows turns this on whenever "Animation effects" is off (Settings > Accessibility >
-   Visual effects), which is common: performance settings, remote desktop, virtual machines.
-   It asks for less MOVEMENT, not a frozen page: nothing slides, zooms, wipes or drifts, but fades,
-   hovers and colour changes stay. Scroll-linked scenes are switched off in the scripts. */
-@media (prefers-reduced-motion: reduce) {
-  .js [data-reveal], .js [data-reveal="scale"] { transform: none !important; }
-  .js [data-reveal-img] { clip-path: none !important; opacity: 0; transition: opacity 1s var(--ease); transition-delay: var(--d, 0s); }
-  .js [data-reveal-img].is-in { opacity: 1; }
-  .js [data-reveal-img] img { transform: none !important; }
-  .js [data-split] .split-word > span { transform: none !important; opacity: 0; transition: opacity 0.8s var(--ease); transition-delay: calc(var(--d, 0s) + var(--wi, 0) * 0.06s); }
-  .js [data-split].is-in .split-word > span { opacity: 1; }
-  /* animations that move become plain fades (a spinner and drawn tick are left as they are) */
-  @keyframes gsPop { from { opacity: 0.4; } }
-  @keyframes gsIn { from { opacity: 0; } }
-  @keyframes calDay { from { opacity: 0; } }
-  @keyframes lineUp { from { opacity: 0; } }
-  @keyframes fadeUp { from { opacity: 0; } }
-  @keyframes heroZoom { from { opacity: 1; } }
-  @keyframes coIn { from { opacity: 0; } }
-  @keyframes dockIn { from { opacity: 0; } }
-  @keyframes cfTime { from { opacity: 0; } }
-  @keyframes panelImg { from { opacity: 1; } }
-  @keyframes vt-in { from { opacity: 0; } }
-}
 
 /* ---------- Small screens ---------- */
 @media (max-width: 759px) {
@@ -1611,10 +1587,6 @@ html:has(body.canvas-page), body.canvas-page { height: 100%; overflow: hidden; o
   .co__method { flex-direction: row; align-items: center; }
   .co__done-cta .btn { flex: 1 1 100%; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .co__view:not([hidden]), .co__feeline:not([hidden]), .co__mock:not([hidden]) { animation: none; }
-  .co__check circle, .co__check path { animation: none; stroke-dashoffset: 0; }
-}
 @media print {
   .co__sum, .co__done-cta, .co__note, .skip-link { display: none !important; }
   .co { display: block; }
@@ -1662,7 +1634,6 @@ html:has(body.canvas-page), body.canvas-page { height: 100%; overflow: hidden; o
 .sx-deck__cap { position: absolute; left: 0; right: 0; bottom: 0; display: grid; gap: 4px; justify-items: center; text-align: center; min-height: 52px; }
 .sx-deck__cap b { font-size: clamp(17px, 1.3vw, 20px); font-weight: 700; color: #fff; letter-spacing: -0.01em; }
 .sx-deck__cap span { font-size: 15px; color: var(--on-dark-3); }
-@media (prefers-reduced-motion: reduce) { .sx-deck__stack { transition: none; } .sx-deck__card { transition-property: opacity, filter, box-shadow; } .sx-deck__card img { transition: none; } }
 .sx-head__title { max-width: 11ch; font-size: clamp(54px, 9.6vw, 156px); line-height: 0.9; letter-spacing: -0.05em; }
 .sx-head__lede { max-width: 30em; padding-bottom: 0.5em; font-size: clamp(17px, 1.3vw, 19px); line-height: 1.55; }
 
@@ -2012,7 +1983,6 @@ html:has(body.canvas-page), body.canvas-page { height: 100%; overflow: hidden; o
 .ab-person h3 { margin-top: 16px; font-family: var(--font-geez); font-size: 18px; font-weight: 600; line-height: 1.45; color: var(--ink); }
 .ab-person p { margin-top: 4px; font-size: 15px; color: var(--muted); }
 .ab-lead__ask { margin-top: 40px; }
-@media (prefers-reduced-motion: reduce) { .ab-grow { height: auto; } .ab-grow__sticky { position: relative; height: 86vh; } }
 
 /* ==========================================================================
    Home: hero tucks into a frame on scroll, "Coming up" with a picture that follows the row
@@ -2060,9 +2030,6 @@ html:has(body.canvas-page), body.canvas-page { height: 100%; overflow: hidden; o
   .yr__list:hover .yr__row:not(.is-on) .yr__what, .yr__list:focus-within .yr__row:not(.is-on) .yr__what { color: #b9b9b5; }
   .yr__row.is-on .yr__what { translate: 14px 0; }
   .yr__row.is-on .yr__in { color: var(--red); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero { clip-path: none; }
 }
 
 /* ---------- Moving between pages: the header stays put and only the page underneath changes ---------- */
@@ -2154,7 +2121,6 @@ html:has(body.canvas-page), body.canvas-page { height: 100%; overflow: hidden; o
 .bg-ink .split .lede, .bg-ink address { color: #fff; }
 .vz-faq { margin-top: 0; }
 .vz-faq .acc__num { font-size: 32px; font-weight: 600; line-height: 1; letter-spacing: 0; }
-@media (prefers-reduced-motion: reduce) { .vz-hero { transition: none; } }
 
 /* ==========================================================================
    Fathers of confession (confession.html, father.html)

@@ -11,7 +11,8 @@
   "use strict";
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Animates the same on every computer; see the note in atlabo.js to follow "reduce motion" again
+  var reduce = false;
 
   /* ---------- Lightbox ---------- */
   var lb = $("[data-lightbox]");

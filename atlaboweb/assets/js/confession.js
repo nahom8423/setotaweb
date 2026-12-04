@@ -143,7 +143,7 @@
     $$("[data-path]").forEach(function (b) {
       b.addEventListener("click", function () {
         setMode(b.getAttribute("data-path"));
-        $("#fathers").scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+        $("#fathers").scrollIntoView({ behavior: "smooth" });
       });
     });
     if (location.hash === "#join") setMode("join");
@@ -246,7 +246,7 @@
         if (!on) return;
         // keep the chosen day in view inside the strip, without moving the page
         var r = b.getBoundingClientRect(), p = daysEl.getBoundingClientRect();
-        if (r.left < p.left || r.right > p.right) daysEl.scrollBy({ left: r.left - p.left - 2, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+        if (r.left < p.left || r.right > p.right) daysEl.scrollBy({ left: r.left - p.left - 2, behavior: "smooth" });
       });
       timesEl.innerHTML = x.s.times.map(function (m) {
         return '<button type="button" class="cf-time" role="option" aria-selected="false" data-m="' + m + '">' + fmtTime(m) + "</button>";

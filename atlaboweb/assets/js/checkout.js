@@ -27,7 +27,9 @@
 
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // The site animates the same on every computer, the way Rocky Creek's site does. To follow the
+  // visitor's "reduce motion" setting again, set this back to window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  var reduce = false;
   var money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
   var short = function (n) { return n % 1 ? money.format(n) : money.format(n).replace(/\.00$/, ""); };
   var set = function (sel, text) { $$(sel).forEach(function (el) { el.textContent = text; }); };
