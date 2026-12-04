@@ -19,6 +19,7 @@
 <link rel="stylesheet" href="../assets/css/atlabo.css">
 <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__atlabo)document.documentElement.classList.add("reveal-all")},3000);</script>
 <!-- /chrome:head -->
+<link rel="stylesheet" href="../assets/css/blog.css">
 </head>
 <body data-page="blog">
 <!-- chrome:header -->
@@ -85,46 +86,55 @@
   The post comes from posts-data.js (Amharic) and blog-i18n.js (English).
 -->
 <main id="main" data-blog-post>
+  <div class="readbar" aria-hidden="true" data-readbar></div>
   <article>
-    <header class="phead post-head">
-      <div class="container container--narrow">
-        <nav class="crumbs" aria-label="Breadcrumb">
-          <a href="blog.html">Blog</a>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
-          <span data-p="crumb">Post</span>
+    <header class="bpost-head">
+      <div class="container">
+        <nav class="bcrumbs" aria-label="Breadcrumb" data-reveal>
+          <a href="blog.html" data-p="crumb-home">Blog</a>
+          <span aria-hidden="true">/</span>
+          <span data-p="meta" class="nums"></span>
         </nav>
-        <p class="scard__meta post-meta" data-p="meta"></p>
-        <h1 class="h1 post-title" data-p="title">Loading the post…</h1>
-        <div class="post-tools">
+        <h1 class="bpost-title" data-p="title">Loading the post…</h1>
+        <p class="bpost-alt" data-p="alt" hidden></p>
+        <div class="bpost-tools" data-reveal style="--d:.2s">
           <div class="lang-toggle" role="group" aria-label="Reading language">
             <button type="button" data-lang="en" aria-pressed="true">English</button>
             <button type="button" data-lang="am" aria-pressed="false" lang="am">አማርኛ</button>
+            <button type="button" data-lang="both" aria-pressed="false">Both</button>
           </div>
-          <button class="btn btn--sm btn--outline-dark" type="button" data-share><span class="btn__roll"><span>Share</span></span></button>
-          <p class="form-note" data-share-status role="status"></p>
+          <button class="bshare" type="button" data-share>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>
+            <span>Share</span>
+          </button>
+          <p class="bshare-status" data-share-status role="status"></p>
         </div>
       </div>
     </header>
 
     <div class="container">
-      <figure class="post-cover" data-reveal-img><img data-p="cover" src="../assets/img/og-image.jpg" alt="" decoding="async"></figure>
+      <figure class="bcover arch" data-reveal-img><img data-p="cover" src="../assets/img/og-image.jpg" alt="" decoding="async"></figure>
     </div>
 
-    <div class="container container--narrow">
-      <div class="prose" data-p="body"></div>
-      <div class="post-foot">
-        <a class="link-arrow link-arrow--back" href="blog.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> <span data-p="back-label">Back to the blog</span></a>
+    <div class="container">
+      <div class="bprose" data-p="body"></div>
+      <div class="bend">
+        <svg class="bend__mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M17 3h6v14h14v6H23v14h-6V23H3v-6h14z" fill="currentColor"/></svg>
+        <div class="bend__row">
+          <a class="btn btn--ink" href="blog.html"><span class="btn__roll"><span data-p="back-label">Back to the blog</span></span></a>
+          <button class="bshare" type="button" data-share><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>Share</span></button>
+        </div>
       </div>
     </div>
   </article>
 
-  <section class="section bg-mist" aria-labelledby="next-title" data-p="next-wrap" hidden>
+  <section class="section blist blist--next" aria-labelledby="next-title" data-p="next-wrap" hidden>
     <div class="container">
-      <div class="section-head">
+      <div class="blist__head">
         <h2 class="h2" id="next-title" data-p="next-title">Read this next.</h2>
-        <a class="link-arrow" href="blog.html">All posts <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="link-arrow" href="blog.html"><span data-p="all-label">All posts</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
-      <div class="grid-3" data-p="next"></div>
+      <ol class="bl" data-p="next"></ol>
     </div>
   </section>
 </main>

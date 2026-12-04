@@ -111,13 +111,13 @@ window.BLOG_TRANSLATIONS = {
     ]
   },
   "post8": {
-    "title_en": "Hosanna and Aryaam!",
-    "excerpt_en": "Our Lord and Savior Jesus Christ, a few days before he was to save mankind from eternal death, entered Jerusalem on his donkey and colt to fulfill the prophecies spoken by the prophets and the example in the Old Testament. When his disciples and a large crowd sang \"Hosanna and Aryaam\" and testified that he is the heavenly savior...",
+    "title_en": "Hosanna in the highest!",
+    "excerpt_en": "Our Lord and Savior Jesus Christ, a few days before he was to save mankind from eternal death, entered Jerusalem on his donkey and colt to fulfill the prophecies spoken by the prophets and the example in the Old Testament. When his disciples and a large crowd sang \"Hosanna in the highest\" and testified that he is the heavenly savior...",
     "readTime_en": "3 min read",
     "date_en": "Recent Post",
     "author_en": "Church Team",
     "content_en": [
-      "Our Lord Jesus Christ, a few days before he was to save mankind from eternal death, entered Jerusalem on his donkey and colt in order to fulfill the prophecies of the prophets and the example in the Old Testament. His disciples and a large crowd welcomed him by singing \"Hosanna and Aryaam\" and testifying that he is the heavenly savior. Hosanna means save now.",
+      "Our Lord Jesus Christ, a few days before he was to save mankind from eternal death, entered Jerusalem on his donkey and colt in order to fulfill the prophecies of the prophets and the example in the Old Testament. His disciples and a large crowd welcomed him by singing \"Hosanna in the highest\" and testifying that he is the heavenly savior. Hosanna means save now.",
       "In order to fulfill the prophecy spoken by the prophet in Zechariah 9:9, he told two of his disciples, \"Go to the village ahead of you, and there you will find a donkey and a colt tied, untie them and bring them to me\" Matthew 21:2. Just as the donkey was forced from its saddle not to eat the green grass, not to drink the clean water, just as it was tied, the human being fell under the rule of Satan for five thousand five hundred years, lost his freedom, his grace was rejected, his dignity was wretched, and he was trampled under the feet of demons.",
       "The prophet previously said about Christ's liberation, \"He has sent me to preach release to the captives, and recovery of sight to the blind, and to set the oppressed free.\" In order to fulfill the words of Isaiah 61:1, he said, \"Free them and bring them to me.\"",
       "What you bind on earth will be bound in heaven. What you loose on earth will be loosed in heaven...” It refers to the responsibility given to the apostles who gave them priesthood authority and the priests who will rise after them to free people from the bonds of sin and bring them to God and bring them into the kingdom of God.",
@@ -128,7 +128,7 @@ window.BLOG_TRANSLATIONS = {
       "Palm is a symbol of peace, happiness, victory. When Abraham conquered Kolodogomer, he took a palm frond and thanked God. When Judith defeated Holniphoros, she held a palm frond and declared her victory. The time was near when our Lord and Savior Jesus Christ would defeat Satan and the devil, and he would liberate and save mankind from Satan's rule.",
       "The Pharisees, who saw a large number of people in front and behind, even children, praising Hosa and Ayalu, were burning with zeal. When they are worried about their own glory, the Lord's glory cannot be seen. People who care about their own honor, knowledge and fame do not see God's glory. Therefore they cannot thank Him. Not only was their ungratefulness, but they burned with zeal for the praise of others. And rebuke your disciples to stop those who are praising.",
       "Even today, it is common to see pharisee-like people who put their own honor before the glory of God, who are full of violence and deception, who are tax pharisees, from the temple to the mercy seat. Although the scribes, Pharisees and teachers wanted to stop the children from praising the disciples, the Lord told them that if they were silent, the stones would cry out.",
-      "On this day, he wants us to free ourselves from sin and wrongdoing and come to him, just as he made her free from the bondage of sin and injustice. Just like the people who gave honor to our Lord when they were in Aryaam, we should always line up to honor and praise God.",
+      "On this day, he wants us to free ourselves from sin and wrongdoing and come to him, just as he made her free from the bondage of sin and injustice. Just like the people who honored our Lord with \"Hosanna in the highest,\" we should always line up to honor and praise God.",
       "\"Give thanks to God, and proclaim his good name among the nations, and say that his name is exalted.\" Give thanks to God for he has done a great work. Proclaim this in all the earth\" Isaiah 12:4 says, \"Let us praise his name and inherit his glory."
     ]
   },

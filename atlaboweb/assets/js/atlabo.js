@@ -21,16 +21,28 @@
   var lerp = function (a, b, t) { return a + (b - a) * t; };
   var easeOut = function (t) { return 1 - Math.pow(1 - t, 3); };
   var vh = window.innerHeight, vw = window.innerWidth;
+  // Phones and tablets: the scroll effects below run as CSS scroll-linked animations (see "Scroll scenes on
+  // touch screens" in atlabo.css). Safari on iPhone moves those with the finger, off the main thread, where
+  // the JavaScript versions could only update 60 times a second and lagged a little behind the page.
+  // Mouse and trackpad computers keep the JavaScript versions, which also smooth the movement out.
+  var sda = !finePointer && !!(window.CSS && CSS.supports && CSS.supports("animation-timeline: view()") && CSS.supports("view-timeline-name: --a"));
+  if (sda) root.classList.add("sda");
 
   /* ---------- Header: transparent over the hero, hides on scroll down ---------- */
   var header = $(".site-header");
   var heroEl = $("[data-hero]");
   var menuEl = $("#menu");
   var lastY = window.scrollY;
+  // Phones and small tablets: the header is see-through over the photo at the very top and turns solid white as
+  // soon as the page moves, with no dark glass in between (that colour swap is what flashed at the top)
+  var solidHeader = window.matchMedia("(max-width: 999px)");
   function updateHeader() {
     if (!header) return;
     var y = window.scrollY;
-    if (heroEl) {
+    if (heroEl && solidHeader.matches) {
+      header.classList.toggle("is-over", y <= 24);
+      header.classList.remove("is-tinted");
+    } else if (heroEl) {
       var over = y < heroEl.offsetHeight - header.offsetHeight - 8;
       header.classList.toggle("is-over", over);
       // Once the page moves under a transparent header, give it a dark glass
@@ -49,6 +61,7 @@
   if (header) {
     header.addEventListener("focusin", function () { header.classList.remove("is-hidden"); });
     updateHeader();
+    if (solidHeader.addEventListener) solidHeader.addEventListener("change", updateHeader);
   }
 
   /* ---------- Menu overlay ---------- */
@@ -174,6 +187,15 @@
   if (heroEl && !reduce) {
     var heroMedia = $(".hero__media, .pbanner__media", heroEl);
     var heroCopy = $(".hero__content, .pbanner .container", heroEl);
+    if (sda) {
+      // CSS moves the photo and the copy; how far the copy drifts depends on the hero's height
+      var heroSize = function () {
+        heroEl.style.setProperty("--hero-drift", (heroEl.offsetHeight * (window.innerWidth < 760 ? 0.04 : 0.14)).toFixed(1) + "px");
+      };
+      heroSize();
+      window.addEventListener("resize", heroSize);
+      heroMedia = heroCopy = null;
+    }
     scenes.push(function () {
       var h = heroEl.offsetHeight;
       var y = clamp(window.scrollY, 0, h);
@@ -209,6 +231,10 @@
       var a = (ph.getAttribute("data-from") || "0,0").split(",");
       return { x: parseFloat(a[0]) || 0, y: parseFloat(a[1]) || 0 };
     });
+    if (sda) {
+      photos.forEach(function (ph, i) { ph.style.setProperty("--fx", from[i].x); ph.style.setProperty("--fy", from[i].y); });
+      return;
+    }
     var smooth = function (t) { return t * t * (3 - 2 * t); };
     var cur = 0;
     scenes.push(function () {
@@ -232,6 +258,14 @@
   $$("[data-parallax]").forEach(function (el) {
     if (reduce) return;
     var f = parseFloat(el.getAttribute("data-parallax")) || 0.1;
+    if (sda) {
+      // CSS slides it from -reach to +reach while its frame crosses the screen
+      el.parentElement.classList.add("sda-px");
+      var reach = function () { el.style.setProperty("--px-reach", (f * (window.innerHeight + el.parentElement.offsetHeight) / 2).toFixed(1) + "px"); };
+      reach();
+      window.addEventListener("resize", reach);
+      return;
+    }
     scenes.push(function () {
       var r = el.parentElement.getBoundingClientRect();
       if (r.bottom < -200 || r.top > window.innerHeight + 200) return false;
@@ -243,7 +277,7 @@
 
   // Footer wordmark rises into place as the page ends.
   var wm = $(".wordmark__inner");
-  if (wm && !reduce) {
+  if (wm && !reduce && !sda) {
     var wmTarget = 0, wmCur = 60;
     scenes.push(function () {
       var r = wm.parentElement.getBoundingClientRect();
@@ -475,18 +509,46 @@
       presets.forEach(function (b) { b.setAttribute("aria-pressed", String(Number(b.getAttribute("data-amt")) === amt)); });
       cta.textContent = amt ? "Continue with " + money.format(amt) + (giveMonthly ? " a month" : "") : "Choose an amount";
     };
+    // When a choice makes the sentence or the note under it longer or shorter, the parts below slide to
+    // their new place instead of jumping there. Each part is measured before and after, then eased back.
+    var heroTop = $(".give-hero__top"), gsLine = $(".gs__line", giveForm), gsFoot = $(".gs__foot", giveForm);
+    var gsMore = $(".gs__more", giveForm), gsGo = $(".gs__go", giveForm);
+    var glide = function (change) {
+      var parts = [heroTop, gsLine, gsFoot, gsMore, gsGo].filter(Boolean);
+      var before = parts.map(function (el) { return el.getBoundingClientRect().top; });
+      change();
+      var moved = parts.map(function (el, i) { return before[i] - el.getBoundingClientRect().top; });
+      parts.forEach(function (el, i) {
+        // the note and the button sit inside the foot, so they only add their own movement to the foot's
+        var d = moved[i] - ((el === gsMore || el === gsGo) ? moved[2] : 0);
+        if (Math.abs(d) < 1 || !el.animate) return;
+        el.animate([{ transform: "translate3d(0," + d.toFixed(1) + "px,0)" }, { transform: "translate3d(0,0,0)" }],
+          { duration: 650, easing: "cubic-bezier(0.16, 1, 0.3, 1)" });
+      });
+    };
+    // each word of the purpose is its own piece, so "monthly contribution" wraps like the rest of the sentence
+    var setWords = function (el, text) {
+      el.textContent = "";
+      text.split(" ").forEach(function (w, i) {
+        if (i) el.appendChild(document.createTextNode(" "));
+        var sp = document.createElement("span");
+        sp.className = "gs__wd"; sp.style.setProperty("--wi", i); sp.textContent = w;
+        el.appendChild(sp);
+      });
+    };
     var syncPurpose = function (animate) {
       var pick = purpose();
-      word.textContent = pick.getAttribute("data-word");
-      descEl.textContent = pick.getAttribute("data-desc");
-      if (animate) { replay(word, "is-in"); replay(descEl, "is-in"); }
+      var apply = function () {
+        setWords(word, pick.getAttribute("data-word"));
+        descEl.textContent = pick.getAttribute("data-desc");
+      };
+      if (animate) { glide(apply); replay(word, "is-in"); replay(descEl, "is-in"); } else apply();
     };
     var setMonthly = function (on, animate) {
       giveMonthly = on;
       freqBtn.setAttribute("aria-pressed", String(on));
-      freqWord.textContent = on ? "every month" : "once";
-      if (animate) replay(freqWord, "is-in");
-      syncAmount();
+      var apply = function () { freqWord.textContent = on ? "every month" : "once"; syncAmount(); };
+      if (animate) { glide(apply); replay(freqWord, "is-in"); } else apply();
     };
 
     // ?for=tithe&amount=50&freq=monthly comes back from the checkout's "Change" link and from other pages
@@ -510,7 +572,7 @@
 
     // purpose menu
     var menuOpen = false;
-    var setMenu = function (open, focusBack) {
+    var setMenu = function (open, focusBack, focusList) {
       menuOpen = open;
       menu.classList.toggle("is-open", open);
       pickBtn.setAttribute("aria-expanded", String(open));
@@ -518,22 +580,28 @@
         // open upward when there is not enough room below the word
         // open toward whichever side has room; on a short window, the list scrolls inside itself
         menu.classList.remove("is-up");
-        menu.style.maxHeight = "";
-        if (window.innerWidth > 599) {
-          var br = pickBtn.getBoundingClientRect();
-          var top = header ? Math.max(0, header.getBoundingClientRect().bottom) : 0;
-          var below = window.innerHeight - br.bottom - 24, above = br.top - top - 24;
-          var need = menu.scrollHeight;
-          var up = below < need && above > below;
-          menu.classList.toggle("is-up", up);
-          var room = up ? above : below;
-          if (room < need) menu.style.maxHeight = Math.max(160, room) + "px";
+        menu.style.maxHeight = menu.style.top = menu.style.bottom = "";
+        var br = pickBtn.getBoundingClientRect();
+        var top = header ? Math.max(0, header.getBoundingClientRect().bottom) : 0;
+        var below = window.innerHeight - br.bottom - 24, above = br.top - top - 24;
+        var need = menu.scrollHeight;
+        var up = below < need && above > below;
+        menu.classList.toggle("is-up", up);
+        var room = up ? above : below;
+        if (room < need) menu.style.maxHeight = Math.max(160, room) + "px";
+        // on phones the list hangs from the whole sentence, so place it against the word's own line
+        if (getComputedStyle(menu.parentNode).position === "static") {
+          var lr = menu.offsetParent.getBoundingClientRect();
+          if (up) { menu.style.top = "auto"; menu.style.bottom = (lr.bottom - br.top + 10) + "px"; }
+          else menu.style.top = (br.bottom - lr.top + 10) + "px";
         }
-        var c = purpose(); setTimeout(function () { c.focus({ preventScroll: true }); }, 40);
+        // keyboard users land on the current choice; a tap leaves focus alone, because a focused form
+        // control makes Safari on iPhone draw a solid bar behind its toolbar
+        if (focusList) { var c = purpose(); setTimeout(function () { c.focus({ preventScroll: true }); }, 40); }
       }
       else if (focusBack) pickBtn.focus();
     };
-    pickBtn.addEventListener("click", function () { setMenu(!menuOpen); });
+    pickBtn.addEventListener("click", function (e) { setMenu(!menuOpen, false, e.detail === 0); });
     menu.addEventListener("change", function () { syncPurpose(true); });
     // a pointer click chooses and closes; arrow keys move through the list, Enter or Space chooses
     menu.addEventListener("click", function (e) { if (e.detail > 0 && e.target.closest(".gs__opt")) setTimeout(function () { setMenu(false, true); }, 0); });
@@ -549,7 +617,7 @@
     // tithe helper: a tenth of what you received
     titheBtn.addEventListener("click", function () {
       var open = titheBox.hidden;
-      titheBox.hidden = !open;
+      glide(function () { titheBox.hidden = !open; });
       titheBtn.setAttribute("aria-expanded", String(open));
       if (open) incomeIn.focus();
     });

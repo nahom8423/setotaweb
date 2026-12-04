@@ -226,12 +226,20 @@ strong, b { font-weight: 700; color: var(--ink); }
   background: rgba(255, 255, 255, 0.9);
   -webkit-backdrop-filter: saturate(1.6) blur(16px); backdrop-filter: saturate(1.6) blur(16px);
   box-shadow: 0 1px 0 var(--line);
-  transition: opacity 0.35s ease;
+  transition: opacity 0.35s ease, background-color 0.35s ease;
 }
 .site-header.is-over { color: #fff; }
-.site-header.is-over::before { opacity: 0; }
+.site-header.is-over::before { opacity: 0; background: rgba(18, 18, 18, 0.72); }
 .site-header.is-over.is-tinted::before { opacity: 1; background: rgba(18, 18, 18, 0.72); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08); }
 .site-header.is-hidden { transform: translateY(-104%); }
+/* phones and small tablets: see-through over the photo at the very top, then a solid white bar as soon as the
+   page moves (atlabo.js drops is-over there after 24px and never sets is-tinted). The bar fades from white to
+   clear, so going back to the top no longer flashes. */
+@media (max-width: 999px) {
+  .site-header::before { background: #fff; box-shadow: 0 1px 0 var(--line); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  /* fully clear, not just faded out: Safari tints the strip above the page from the header's own colour */
+  .site-header.is-over::before { background: rgba(255, 255, 255, 0); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
 .site-header__inner { position: relative; height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 
 .brand { display: inline-flex; align-items: center; gap: 11px; font-weight: 900; font-size: 21px; letter-spacing: 0.035em; line-height: 1; }
@@ -285,9 +293,12 @@ strong, b { font-weight: 700; color: var(--ink); }
 .menu-scrim {
   position: fixed; inset: 0; z-index: 69; background: rgba(12, 12, 12, 0.3);
   -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
-  opacity: 0; visibility: hidden; transition: opacity 0.45s ease, visibility 0s linear 0.45s;
+  opacity: 0; visibility: hidden; transition: opacity 0.45s ease, visibility 0s linear 0.45s, translate 0s linear 0.45s;
+  /* parked above the screen while closed: Safari on iPhone tints its toolbars from fixed layers at the
+     screen's edges, even invisible ones */
+  translate: 0 -300vh;
 }
-.menu-scrim.is-open { opacity: 1; visibility: visible; transition: opacity 0.6s ease, visibility 0s; }
+.menu-scrim.is-open { opacity: 1; visibility: visible; translate: 0 0; transition: opacity 0.6s ease, visibility 0s, translate 0s; }
 .menu {
   --pad: 8px; --btn: 48px;
   position: fixed; z-index: 70; top: var(--mt, 14px); right: var(--mr, 14px);
@@ -297,12 +308,13 @@ strong, b { font-weight: 700; color: var(--ink); }
   box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.55);
   visibility: hidden;
   clip-path: inset(var(--pad) var(--pad) calc(100% - var(--pad) - var(--btn)) calc(100% - var(--pad) - var(--btn)) round calc(var(--btn) / 2));
-  transition: clip-path 0.55s var(--ease-io) 0.08s, background-color 0.3s ease 0.3s, visibility 0s linear 0.65s;
+  transition: clip-path 0.55s var(--ease-io) 0.08s, background-color 0.3s ease 0.3s, visibility 0s linear 0.65s, translate 0s linear 0.65s;
+  translate: 0 -300vh; /* parked above the screen once closed, like the scrim */
 }
 .menu::-webkit-scrollbar { display: none; }
 .menu.is-open {
-  visibility: visible; background: #1f1f1f; clip-path: inset(0 0 0 0 round 30px);
-  transition: clip-path 0.8s var(--ease), background-color 0.45s ease, visibility 0s;
+  visibility: visible; background: #1f1f1f; clip-path: inset(0 0 0 0 round 30px); translate: 0 0;
+  transition: clip-path 0.8s var(--ease), background-color 0.45s ease, visibility 0s, translate 0s;
 }
 .menu__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: var(--btn); padding-left: 14px; }
 .menu__status { display: flex; align-items: center; gap: 9px; min-width: 0; font-size: 13.5px; font-weight: 600; color: rgba(255, 255, 255, 0.7); }
@@ -408,8 +420,10 @@ strong, b { font-weight: 700; color: var(--ink); }
 .dot { display: none; }
 
 /* ---------- Sticky photo scatter (after rockycreek.church's home scene) ---------- */
-.scatter { position: relative; height: 140vh; height: 140svh; background: var(--paper); }
-.scatter__sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: grid; place-items: center; }
+.scatter { position: relative; height: 140vh; background: var(--paper); }
+/* 100vh is the full screen with Safari's toolbar tucked away, so the panel still fills the screen once the
+   toolbar shrinks; while the toolbar shows, the photos simply run on underneath it */
+.scatter__sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; display: grid; place-items: center; }
 .scatter__copy { position: relative; z-index: 2; text-align: center; max-width: min(46vw, 700px); }
 .scatter__copy h2 { font-size: clamp(32px, 4vw, 60px); }
 .scatter__copy p { margin: 20px auto 0; max-width: 30em; }
@@ -424,16 +438,19 @@ strong, b { font-weight: 700; color: var(--ink); }
 .sp-3 { width: min(22vw, 32vh); aspect-ratio: 3 / 2; bottom: 4%; left: 0; right: 0; margin-inline: auto; }
 .sp-4 { width: min(13vw, 24vh); aspect-ratio: 3 / 4; bottom: 26%; right: 6%; }
 .sp-5 { width: min(18vw, 30vh); aspect-ratio: 6 / 5; top: 9%; right: 10%; }
+/* Phones: laid out like rockycreek.church on a phone. Two photos above the heading, three hanging off the
+   edges below the button, nothing crowding the words, and no paragraph (the About page tells that story). */
 @media (max-width: 767px) {
-  .scatter__copy { max-width: 85vw; }
-  .scatter__copy h2 { font-size: clamp(28px, 7.6vw, 40px); }
-  .scatter__copy p { font-size: 16px; }
-  .scatter__photo { border-radius: 12px; }
-  .sp-1 { width: 32vw; top: 7%; left: 5%; }
-  .sp-2 { width: 34vw; bottom: 5%; left: -7%; }
-  .sp-3 { width: 44vw; bottom: 1%; }
-  .sp-4 { width: 30vw; bottom: 6%; right: -7%; }
-  .sp-5 { width: 42vw; top: 5%; right: 5%; }
+  .scatter__copy { max-width: 86vw; }
+  .scatter__copy h2 { font-size: clamp(28px, 8.4vw, 40px); line-height: 1.12; }
+  .scatter__copy p { display: none; }
+  .scatter__copy .btn { margin-top: 22px; }
+  .scatter__photo { border-radius: 15px; box-shadow: none; }
+  .sp-1 { width: 34vw; aspect-ratio: 1; top: 9%; left: 7%; }
+  .sp-5 { width: 43vw; aspect-ratio: 6 / 5; top: 6.5%; right: 6vw; }
+  .sp-2 { width: 34vw; aspect-ratio: 3 / 4; bottom: 4.5%; left: -5vw; }
+  .sp-3 { width: 45vw; aspect-ratio: 3 / 2; bottom: 0.7%; left: 23vw; right: auto; margin-inline: 0; }
+  .sp-4 { width: 33vw; aspect-ratio: 7 / 10; bottom: 5.5%; right: -5vw; }
 }
 
 /* ---------- Service times: big-type list ---------- */
@@ -1027,6 +1044,22 @@ a.tile:hover { transform: translateY(-5px); box-shadow: var(--shadow); border-co
 @keyframes gsIn { 0% { transform: translateY(0.5em); opacity: 0; filter: blur(6px); } 100% { transform: none; opacity: 1; filter: none; } }
 .gs__line:focus-within .gs__w { color: rgba(255, 255, 255, 0.32); }
 
+/* The purpose word wraps like ordinary text: left-aligned, the arrow right after the last word, and each
+   word underlined on its own line, so "monthly contribution" reads as part of the sentence on a phone */
+.gs__pick > .gs__tok { display: inline-block; max-width: 100%; text-align: left; }
+.gs__pick > .gs__tok::after { display: none; }
+.gs__pick > .gs__tok .gs__roll { display: inline; }
+.gs__wd {
+  display: inline-block;
+  text-decoration: underline; text-decoration-thickness: max(3px, 0.045em); text-underline-offset: 0.1em;
+  text-decoration-skip-ink: none; text-decoration-color: rgba(255, 255, 255, 0.3); transition: text-decoration-color 0.3s ease;
+}
+.gs__pick > .gs__tok:hover .gs__wd { text-decoration-color: rgba(255, 255, 255, 0.85); }
+.gs__pick > .gs__tok[aria-expanded="true"] .gs__wd, .gs__pick > .gs__tok:focus-visible .gs__wd { text-decoration-color: var(--red-bright); }
+.gs__pick > .gs__tok .gs__roll.is-in { animation: none; }
+.gs__pick > .gs__tok .gs__roll.is-in .gs__wd { animation: gsIn 0.6s var(--ease) both; animation-delay: calc(var(--wi, 0) * 0.07s); }
+.gs__pick > .gs__tok .gs__chev { display: inline-block; vertical-align: 0.14em; }
+
 /* purpose menu */
 .gs__pick { position: relative; display: inline; }
 .gs__menu {
@@ -1095,7 +1128,12 @@ a.tile:hover { transform: translateY(-5px); box-shadow: var(--shadow); border-co
 @media (max-width: 599px) {
   .give-hero { min-height: 0; }
   .gs__line { line-height: 1.12; }
-  .gs__menu { position: fixed; left: 10px; right: 10px; top: auto; bottom: 10px; width: auto; max-height: 72vh; overflow: auto; transform: translateY(24px); transform-origin: 50% 100%; }
+  /* the list drops from the sentence itself, full width of the column; it used to be a sheet fixed to the
+     bottom of the screen, which made Safari on iPhone paint a solid bar behind its toolbar */
+  .gs__line { position: relative; }
+  .gs__pick { position: static; }
+  .gs__menu { left: 0; right: 0; width: auto; transform-origin: 50% 0; }
+  .gs__menu.is-up { transform-origin: 50% 100%; }
   .gs__presets button { height: 40px; padding: 0 15px; font-size: 14.5px; }
   .gs__cta { width: 100%; }
   .gs__go { justify-items: stretch; }
@@ -1665,7 +1703,7 @@ html:has(body.canvas-page), body.canvas-page { height: 100%; overflow: hidden; o
 .sx-search__input::-webkit-search-cancel-button, .sp-find input::-webkit-search-cancel-button { -webkit-appearance: none; width: 18px; height: 18px; cursor: pointer; opacity: 0.7; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6 6 18'/%3E%3C/svg%3E") center / 18px no-repeat; }
 .sx-search__key { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid rgba(255, 255, 255, 0.24); border-radius: 7px; font: 600 14px var(--font); color: var(--on-dark-3); transition: opacity 0.25s ease; }
 .sx-search:focus-within .sx-search__key { opacity: 0; }
-@media (hover: none) { .sx-search__key { display: none; } }
+@media (hover: none), (max-width: 767px) { .sx-search__key { display: none; } }
 
 .sx-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding-block: 8px; border-bottom: 1px solid var(--line-dark); }
 .sx-tabs, .sx-view { position: relative; isolation: isolate; display: flex; flex-wrap: wrap; gap: 2px 10px; }
@@ -2032,8 +2070,11 @@ html:has(body.canvas-page), body.canvas-page { height: 100%; overflow: hidden; o
   .yr__row.is-on .yr__in { color: var(--red); }
 }
 
-/* ---------- Moving between pages: the header stays put and only the page underneath changes ---------- */
-@view-transition { navigation: auto; }
+/* ---------- Moving between pages: the header stays put and only the page underneath changes ----------
+   Mouse and trackpad computers only. On iPhone, Safari's page-change snapshot showed the old page (an open
+   menu) through the new one and made the headline animations play twice, so phones swap pages straight away,
+   the way Safari's own back swipe does. */
+@media (hover: hover) and (pointer: fine) { @view-transition { navigation: auto; } }
 .site-header { view-transition-name: site-header; }
 ::view-transition-group(site-header) { animation-duration: 0.4s; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
 /* the old page stays solid underneath while the new one settles in on top, so nothing white shows through */
@@ -2253,3 +2294,101 @@ html:has(body.canvas-page), body.canvas-page { height: 100%; overflow: hidden; o
 .cf-closed { margin-top: 22px; font-weight: 600; color: var(--red); }
 .cf-ics { margin-top: 10px; }
 .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ---------- Scroll scenes on touch screens ----------
+   atlabo.js adds .sda on phones and tablets whose browser can tie CSS animations to the scroll.
+   Safari on iPhone (iOS 26.4 and later) runs these with the finger, off the main thread, so they keep
+   pace with the page. Each one matches the JavaScript scene it replaces; mice and trackpads keep those. */
+
+/* Each timeline below has view-timeline-inset: 0 so it measures the whole screen, not the screen minus
+   the header's scroll padding */
+/* overflow: hidden makes a box a scroll container, and a timeline would then follow that box (which never
+   scrolls) instead of the page; clip cuts off the same overflow without that */
+.sda :is(.site-footer, .pbanner, .band, .give-hero) { overflow: clip; }
+
+/* Hero: the photo drifts down at a third of the scroll speed while the copy lifts away and fades.
+   exit-crossing runs from the hero's top at the top of the screen to its bottom there. */
+.sda [data-hero] { view-timeline: --atl-hero block; view-timeline-inset: 0px; }
+.sda [data-hero] :is(.hero__media, .pbanner__media) {
+  animation: atl-hero-media linear both; animation-timeline: --atl-hero; animation-range: exit-crossing 0% exit-crossing 100%;
+}
+.sda [data-hero] :is(.hero__content, .pbanner .container) {
+  animation: atl-hero-copy linear both; animation-timeline: --atl-hero; animation-range: exit-crossing 0% exit-crossing 100%;
+}
+@keyframes atl-hero-media { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, 32%, 0); } }
+@keyframes atl-hero-copy {
+  0% { transform: translate3d(0, 0, 0); opacity: 1; }
+  75% { opacity: 0; }
+  100% { transform: translate3d(0, var(--hero-drift, 0px), 0); opacity: 0; }
+}
+
+/* Parallax photos (data-parallax): slide against the scroll while their frame crosses the screen */
+.sda .sda-px { view-timeline: --atl-px block; view-timeline-inset: 0px; }
+.sda .sda-px > [data-parallax] {
+  animation: atl-px linear both; animation-timeline: --atl-px; animation-range: cover 0% cover 100%;
+}
+@keyframes atl-px {
+  from { transform: translate3d(0, calc(-1 * var(--px-reach, 0px)), 0); }
+  to { transform: translate3d(0, var(--px-reach, 0px), 0); }
+}
+
+/* Photo scatter: grows out of the top-centre between the section's top at 3/4 down the screen and just after it pins */
+.sda [data-scatter] { view-timeline: --atl-scatter block; view-timeline-inset: 0px; }
+.sda [data-scatter] .scatter__photos {
+  animation: atl-cluster cubic-bezier(0.45, 0, 0.55, 1) both; animation-timeline: --atl-scatter; animation-range: cover 25vh cover 106vh;
+}
+.sda [data-scatter] .scatter__photo {
+  animation: atl-scatter cubic-bezier(0.45, 0, 0.55, 1) both; animation-timeline: --atl-scatter; animation-range: cover 25vh cover 106vh;
+}
+@keyframes atl-cluster {
+  from { opacity: 0; transform: translate3d(0, -45%, 0) scale(0.001); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes atl-scatter {
+  from { transform: translate3d(calc(var(--fx, 0) * 1vw), calc(var(--fy, 0) * 1%), 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
+/* Footer wordmark rises into place as the page ends */
+.sda .wordmark { view-timeline: --atl-wm block; view-timeline-inset: 0px; }
+.sda .wordmark__inner {
+  animation: atl-wm cubic-bezier(0.33, 1, 0.68, 1) both; animation-timeline: --atl-wm; animation-range: entry 0% entry calc(100% + 120px);
+}
+@keyframes atl-wm { from { transform: translate3d(0, 60%, 0); } to { transform: translate3d(0, 0, 0); } }
+
+/* ---------- Phones: easier to read ----------
+   Stronger greys for the small print (dates, labels, captions) and nothing important below 13.5px.
+   Laptops keep the lighter look. */
+@media (max-width: 767px) {
+  :root { --muted: #626262; --on-dark-2: rgba(244, 244, 244, 0.78); --on-dark-3: rgba(244, 244, 244, 0.62); }
+  .btn--sm { font-size: 13.5px; }
+  .menu__status, .menu__foot { font-size: 14px; }
+  .footer-bottom { font-size: 14.5px; }
+  .reel__cap span, .reel-hint { font-size: 14px; }
+  .scard__dur { font-size: 13px; }
+  .gs__opt-d { font-size: 14.5px; }
+  .gs__trust, .co__secure, .fld__hint, .ccard__cap, .canvas-intro__credit { font-size: 14px; }
+  .co__method small, .co__mock-note, .cal__up-date small { font-size: 13.5px; }
+  .cal__up-name .geez { font-size: 14px; }
+  .cf-day__note, .cf-day__mon .geez { font-size: 14px; }
+}
+
+/* ---------- Full-screen photos run on under Safari's toolbar ----------
+   On iPhone, 100svh ends where Safari's floating toolbar begins, so the white or grey section after a
+   full-screen photo sat behind the see-through toolbar and read as a solid band. --tb is the toolbar's
+   height (0 on computers): each photo grows by it, and its words and buttons are lifted by the same
+   amount so they stay clear of the toolbar while the photo shows through it. */
+:root { --tb: 0px; }
+/* plus 56px for the home-bar strip under the toolbar, which even 100lvh stops short of
+   (the min() turns that into 0 where there is no toolbar, so desktops are untouched) */
+@supports (height: 1lvh) { :root { --tb: calc(100lvh - 100svh + min((100lvh - 100svh) * 100, 56px)); } }
+.hero { min-height: calc(max(100svh, 680px) + var(--tb)); }
+.hero__content { padding-bottom: calc(76px + clamp(36px, 5vw, 72px) + var(--tb)); }
+.hero__bar { bottom: var(--tb); }
+.give-hero { min-height: calc(100svh + var(--tb)); padding-bottom: calc(clamp(36px, 4.4vw, 64px) + var(--tb)); }
+.vz-hero { min-height: calc(max(100svh, 680px) + var(--tb)); padding-bottom: var(--tb); }
+
+/* Pages that open on a full photo: when a flick back to the top bounces past the edge, show dark behind the
+   photo instead of a white strip (the body keeps its own paper colour; only the area outside it changes).
+   The footer is dark too, so the bounce at the bottom matches as well. */
+html:has([data-hero]) { background: var(--ink); }

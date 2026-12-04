@@ -158,6 +158,8 @@
     }
 
     var search = $("[data-sermon-search]", archive);
+    // the full hint does not fit on a phone
+    if (search && window.innerWidth < 480) search.placeholder = "Search sermons";
     var empty = $("[data-sermon-empty]", archive);
     var status = $("[data-sermon-status]", archive);
     var tabs = $$("[data-filter]", archive);

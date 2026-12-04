@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="../assets/css/atlabo.css">
 <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__atlabo)document.documentElement.classList.add("reveal-all")},3000);</script>
 <!-- /chrome:head -->
+<link rel="stylesheet" href="../assets/css/blog.css">
 </head>
 <body data-page="blog">
 <!-- chrome:header -->
@@ -83,11 +84,15 @@
 
 <main id="main" data-blog-index>
 
-  <section class="phead" aria-labelledby="blog-title">
+  <section class="bhero" aria-labelledby="blog-title">
     <div class="container">
-      <h1 class="h1" id="blog-title" data-split style="--d:.1s">Words of life.</h1>
-      <div class="phead__row">
-        <p class="lede measure" data-reveal style="--d:.3s">Reflections on the Gospel and the feasts of the Church. Each post is written in Amharic, with an English translation.</p>
+      <div class="bhero__top" data-reveal>
+        <span class="label">The ATLABO blog</span>
+        <span class="label nums" data-blog-count></span>
+      </div>
+      <h1 class="bhero__title" id="blog-title"><span class="bhero__en" data-split style="--d:.1s">Words of life.</span><span class="bhero__geez" lang="am" data-reveal style="--d:.45s">የሕይወት ቃል</span></h1>
+      <div class="bhero__row">
+        <p class="lede measure" data-reveal style="--d:.3s">Reflections on the Gospel and the feasts of the Church. Each one is written in Amharic, with an English translation beside it.</p>
         <div class="lang-toggle" role="group" aria-label="Reading language" data-reveal style="--d:.4s">
           <button type="button" data-lang="en" aria-pressed="true">English</button>
           <button type="button" data-lang="am" aria-pressed="false" lang="am">አማርኛ</button>
@@ -96,26 +101,24 @@
     </div>
   </section>
 
-  <section class="section section--flush-top section--short-bottom" aria-label="Featured post" data-blog-featured-wrap>
+  <section class="blead-wrap" aria-label="Latest post" data-blog-featured-wrap>
     <div class="container" data-blog-featured></div>
   </section>
 
-  <section class="section bg-mist" aria-labelledby="posts-title">
+  <section class="section blist" aria-labelledby="posts-title">
     <div class="container">
-      <div class="section-head">
-        <h2 class="h2" id="posts-title" data-split>All posts.</h2>
-      </div>
-      <div class="toolbar" data-reveal>
-        <label class="search">
+      <div class="blist__head">
+        <h2 class="h2" id="posts-title" data-split>Every reflection.</h2>
+        <label class="bsearch" data-reveal>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
           <span class="sr-only">Search the blog</span>
-          <input class="input" type="search" placeholder="Search the blog" autocomplete="off" data-blog-search>
+          <input type="search" placeholder="Search the blog" autocomplete="off" data-blog-search>
         </label>
       </div>
-      <div class="grid-3" data-blog-grid></div>
-      <p class="empty" data-blog-empty hidden></p>
+      <ol class="bl" data-blog-grid></ol>
+      <p class="bl-empty" data-blog-empty hidden></p>
       <p class="sr-only" data-blog-status aria-live="polite"></p>
-      <noscript><p class="empty">The blog needs JavaScript to show its posts.</p></noscript>
+      <noscript><p class="bl-empty">The blog needs JavaScript to show its posts.</p></noscript>
     </div>
   </section>
 
