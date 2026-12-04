@@ -1433,9 +1433,29 @@ html:has(body.canvas-page), body.canvas-page { height: 100%; overflow: hidden; o
 .hero__media img { animation: heroZoom 2.4s var(--ease) both; }
 @keyframes heroZoom { from { transform: scale(1.14); } to { transform: none; } }
 
+/* Reduced motion. Windows turns this on whenever "Animation effects" is off (Settings > Accessibility >
+   Visual effects), which is common: performance settings, remote desktop, virtual machines.
+   It asks for less MOVEMENT, not a frozen page: nothing slides, zooms, wipes or drifts, but fades,
+   hovers and colour changes stay. Scroll-linked scenes are switched off in the scripts. */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
-  .js [data-reveal], .js [data-reveal-img], .js [data-reveal-img] img, .js [data-split] .split-word > span { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+  .js [data-reveal], .js [data-reveal="scale"] { transform: none !important; }
+  .js [data-reveal-img] { clip-path: none !important; opacity: 0; transition: opacity 1s var(--ease); transition-delay: var(--d, 0s); }
+  .js [data-reveal-img].is-in { opacity: 1; }
+  .js [data-reveal-img] img { transform: none !important; }
+  .js [data-split] .split-word > span { transform: none !important; opacity: 0; transition: opacity 0.8s var(--ease); transition-delay: calc(var(--d, 0s) + var(--wi, 0) * 0.06s); }
+  .js [data-split].is-in .split-word > span { opacity: 1; }
+  /* animations that move become plain fades (a spinner and drawn tick are left as they are) */
+  @keyframes gsPop { from { opacity: 0.4; } }
+  @keyframes gsIn { from { opacity: 0; } }
+  @keyframes calDay { from { opacity: 0; } }
+  @keyframes lineUp { from { opacity: 0; } }
+  @keyframes fadeUp { from { opacity: 0; } }
+  @keyframes heroZoom { from { opacity: 1; } }
+  @keyframes coIn { from { opacity: 0; } }
+  @keyframes dockIn { from { opacity: 0; } }
+  @keyframes cfTime { from { opacity: 0; } }
+  @keyframes panelImg { from { opacity: 1; } }
+  @keyframes vt-in { from { opacity: 0; } }
 }
 
 /* ---------- Small screens ---------- */
@@ -1642,7 +1662,7 @@ html:has(body.canvas-page), body.canvas-page { height: 100%; overflow: hidden; o
 .sx-deck__cap { position: absolute; left: 0; right: 0; bottom: 0; display: grid; gap: 4px; justify-items: center; text-align: center; min-height: 52px; }
 .sx-deck__cap b { font-size: clamp(17px, 1.3vw, 20px); font-weight: 700; color: #fff; letter-spacing: -0.01em; }
 .sx-deck__cap span { font-size: 15px; color: var(--on-dark-3); }
-@media (prefers-reduced-motion: reduce) { .sx-deck__stack, .sx-deck__card { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .sx-deck__stack { transition: none; } .sx-deck__card { transition-property: opacity, filter, box-shadow; } .sx-deck__card img { transition: none; } }
 .sx-head__title { max-width: 11ch; font-size: clamp(54px, 9.6vw, 156px); line-height: 0.9; letter-spacing: -0.05em; }
 .sx-head__lede { max-width: 30em; padding-bottom: 0.5em; font-size: clamp(17px, 1.3vw, 19px); line-height: 1.55; }
 
@@ -2054,9 +2074,6 @@ html:has(body.canvas-page), body.canvas-page { height: 100%; overflow: hidden; o
 ::view-transition-old(root) { animation: none; }
 ::view-transition-new(root) { animation: 0.45s cubic-bezier(0.16, 1, 0.3, 1) both vt-in; }
 @keyframes vt-in { from { opacity: 0; transform: translateY(14px); } }
-@media (prefers-reduced-motion: reduce) {
-  @view-transition { navigation: none; }
-}
 
 /* ==========================================================================
    Visit us

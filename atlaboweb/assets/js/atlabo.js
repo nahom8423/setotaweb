@@ -142,7 +142,8 @@
     });
   });
   var revealables = $$("[data-reveal], [data-reveal-img], [data-split]");
-  if ("IntersectionObserver" in window && !reduce) {
+  // with reduced motion the reveals still run; the CSS makes them fades in place
+  if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); }
@@ -397,8 +398,8 @@
         p.classList.remove("is-leaving");
         if (j === i) {
           p.hidden = false;
-          if (!reduce) { p.classList.remove("is-entering"); void p.offsetWidth; p.classList.add("is-entering"); }
-        } else if (p === prev && !reduce && i !== current) {
+          p.classList.remove("is-entering"); void p.offsetWidth; p.classList.add("is-entering"); // a crossfade either way
+        } else if (p === prev && i !== current) {
           // the card that was showing fades out on top while the new one comes in
           p.classList.add("is-leaving");
           p._leave = setTimeout(function () { p.hidden = true; p.classList.remove("is-leaving"); }, 380);
@@ -482,7 +483,7 @@
       giveMonthly = on;
       freqBtn.setAttribute("aria-pressed", String(on));
       freqWord.textContent = on ? "every month" : "once";
-      if (animate && !reduce) replay(freqWord, "is-in");
+      if (animate) replay(freqWord, "is-in");
       syncAmount();
     };
 
@@ -501,7 +502,7 @@
       b.addEventListener("click", function () {
         amountIn.value = b.getAttribute("data-amt");
         syncAmount();
-        if (!reduce) replay(amtTok, "is-pop");
+        replay(amtTok, "is-pop");
       });
     });
 
@@ -531,11 +532,11 @@
       else if (focusBack) pickBtn.focus();
     };
     pickBtn.addEventListener("click", function () { setMenu(!menuOpen); });
-    menu.addEventListener("change", function () { syncPurpose(!reduce); });
+    menu.addEventListener("change", function () { syncPurpose(true); });
     // a pointer click chooses and closes; arrow keys move through the list, Enter or Space chooses
     menu.addEventListener("click", function (e) { if (e.detail > 0 && e.target.closest(".gs__opt")) setTimeout(function () { setMenu(false, true); }, 0); });
     menu.addEventListener("keydown", function (e) {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); var t = e.target; if (t.matches("input")) { t.checked = true; syncPurpose(!reduce); } setMenu(false, true); }
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); var t = e.target; if (t.matches("input")) { t.checked = true; syncPurpose(true); } setMenu(false, true); }
       if (e.key === "Escape") { e.preventDefault(); setMenu(false, true); }
       if (e.key === "Tab") setMenu(false);
     });
@@ -560,9 +561,9 @@
       if (!inc) { incomeIn.focus(); return; }
       amountIn.value = String(Math.round(inc * 10) / 100);
       var t = $('input[name="for"][value="tithe"]', giveForm);
-      if (!t.checked) { t.checked = true; syncPurpose(!reduce); }
+      if (!t.checked) { t.checked = true; syncPurpose(true); }
       syncAmount();
-      if (!reduce) replay(amtTok, "is-pop");
+      replay(amtTok, "is-pop");
     };
     $("[data-give-tenth]", giveForm).addEventListener("click", useTenth);
 

@@ -153,7 +153,7 @@
       : e1.monthAm + " " + e1.yearGeez + " – " + e2.monthAm + " " + e2.yearGeez;
 
     var html = '<div class="cal__dows" aria-hidden="true">' + DOW.map(function (d) { return "<span>" + d + "</span>"; }).join("") + "</div>";
-    html += '<div class="cal__days' + (dir && !reduce ? (dir > 0 ? " is-next" : " is-prev") : "") + '">';
+    html += '<div class="cal__days' + (dir ? (dir > 0 ? " is-next" : " is-prev") : "") + '">';
     var lead = first.getUTCDay(), i = 0;
     for (var a = lead; a > 0; a--) html += dayCell(CAL.addDays(first, -a), true, i++);
     for (var n = 1; n <= count; n++) html += dayCell(CAL.utc(view.y, view.m + 1, n), false, i++);
